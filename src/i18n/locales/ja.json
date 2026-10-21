@@ -1,0 +1,604 @@
+{
+  "app": {
+    "title": "SmoothScroll",
+    "tagline_on": "スムーススクロールが有効です",
+    "tagline_off": "ネイティブスクロールが有効です"
+  },
+  "section": {
+    "scrolling": "スクロール",
+    "animation": "アニメーション",
+    "direction": "方向",
+    "behavior": "動作",
+    "excluded_apps": "除外アプリ",
+    "monitor_profiles": "モニタープロファイル",
+    "profiles": "スクロールプロファイル",
+    "app_profiles": "アプリ別の割り当て",
+    "language": "言語",
+    "theme": "外観",
+    "touchpad": "高精度タッチパッド",
+    "game_mode": "ゲームモード",
+    "about": "情報",
+    "advanced_scroll": "詳細スクロール"
+  },
+  "sidebar": {
+    "tabs_aria": "設定タブ"
+  },
+  "permission": {
+    "title": "アクセシビリティ権限が必要",
+    "body": "SmoothScrollはマウスホイールイベントを取得し、滑らかなアニメーションで再送信するためにAccessibility権限が必要です。System Settings → Privacy & Security → Accessibility を開き、SmoothScrollを有効にしてください。",
+    "macos_subtitle": "SmoothScrollにはアクセシビリティの権限が必要です",
+    "macos_body": "システム設定 → プライバシーとセキュリティ → アクセシビリティを開き、SmoothScrollをオンにしてください。これにより、SmoothScrollがマウスホイールのイベントを取得してスムーズにできるようになります。",
+    "windows_subtitle": "SmoothScrollにはアクセシビリティの権限が必要です",
+    "open": "権限をリクエスト",
+    "check_now": "許可したばかりです — 今すぐ確認",
+    "checking": "確認中…",
+    "still_denied": "まだ許可されていません。システム設定でSmoothScrollがオンになっていることを確認してください。",
+    "polling": "権限が付与されたら自動で検知して続行します。",
+    "linux_checking": "システム要件を確認中…",
+    "linux_retry": "セットアップ後に再確認",
+    "linux_retry_hint": "上記のコマンドを実行した後、「再確認」をクリックしてください",
+    "linux_uinput_title": "アクセス権限が必要です",
+    "linux_uinput_body": "SmoothScrollはスクロールのスムージングのために/dev/uinputへのアクセスが必要です。\n\n以下のコマンドを実行してログアウトしてください：\n\n  sudo gpasswd -a $USER input\n  sudo bash -c 'echo \"KERNEL==\\\"uinput\\\", GROUP=\\\"input\\\", MODE=\\\"0660\\\", OPTIONS+=\\\"static_node=uinput\\\"\" > /etc/udev/rules.d/99-smoothscroll.rules'\n  sudo udevadm control --reload-rules\n\n再ログイン後、SmoothScrollを再起動してください。",
+    "linux_uinput_hint": "上記のコマンドを実行した後、ログアウトして再度ログインし、その後SmoothScrollを再起動してください。",
+    "linux_uinput_subtitle": "SmoothScrollは/dev/uinputへのアクセスが必要です",
+    "linux_wayland_subtitle": "Waylandで実行中 - uinputアクセスが必要です",
+    "linux_x11_subtitle": "X11で実行中",
+    "linux_flatpak_title": "SmoothScrollはFlatpakに対応していません",
+    "linux_flatpak_subtitle": "SmoothScrollはFlatpakサンドボックス内では実行できません",
+    "linux_flatpak_body": "Flatpakサンドボックスはスクロール傍受に必要な/dev/uinputへのアクセスをブロックします。.debまたは.AppImageからSmoothScrollをインストールしてください。",
+    "linux_flatpak_hint": ".debまたは.AppImageからSmoothScrollをインストールしてください。",
+    "platform_error": "プラットフォームの状態を確認できませんでした。SmoothScrollを再起動してください。",
+    "session_label": "セッション:",
+    "wayland_hint": "Waylandでは追加のセットアップが必要な場合があります"
+  },
+  "feel": {
+    "anim": {
+      "snappy": "キビキビ",
+      "balanced": "バランス",
+      "glide": "グライド",
+      "dreamy": "夢幻"
+    },
+    "step": {
+      "fine": "繊細",
+      "standard": "標準",
+      "bold": "大胆",
+      "huge": "巨大"
+    },
+    "accel": {
+      "flat": "フラット",
+      "gentle": "穏やか",
+      "responsive": "レスポンシブ",
+      "aggressive": "アグレッシブ"
+    }
+  },
+  "cheatsheet": {
+    "title": "キーボードショートカット",
+    "toggle": "このパネルを表示/非表示",
+    "toggle_alt": "同じ — 代替",
+    "toggle_smoothing": "スムーススクロールの ON/OFF",
+    "close": "ダイアログ/このパネルを閉じる",
+    "tab": "コントロール間でフォーカスを移動",
+    "space_slider": "スライダー値を切替 (フォーカス時)",
+    "arrows": "スライダーを段階的に調整",
+    "hint": "どこでも ? を押すとこのパネルが開きます"
+  },
+  "whatsnew": {
+    "title": "新機能",
+    "dismiss": "了解",
+    "version_label": "バージョン {{version}}",
+    "tagline": "前回 SmoothScroll を開いてからの変更点です。",
+    "view_changelog": "完全な更新履歴を表示",
+    "section_added": "追加",
+    "section_fixed": "修正",
+    "section_performance": "パフォーマンス",
+    "section_changed": "変更",
+    "minor_fixes_only": "いくつかのバグ修正と小さな改善。"
+  },
+  "backup": {
+    "title": "バックアップと復元",
+    "description": "設定を JSON ファイルに書き出すか、バックアップから復元します。新しいマシンへの移行時に便利です。",
+    "export": "設定を書き出し",
+    "import": "設定を読み込み",
+    "exported_to": "設定を {{path}} に書き出しました",
+    "export_error": "設定を書き出せませんでした",
+    "imported": "設定を読み込みました。再読み込み中…",
+    "import_error": "バックアップファイルを解析できませんでした。SmoothScroll から書き出されたものか確認してください。",
+    "confirm_import": "読み込むと現在の設定が上書きされます。続行しますか?"
+  },
+  "apppicker": {
+    "title": "アプリを選択",
+    "search": "実行中のアプリを検索…",
+    "empty": "一致するものがありません。別の名前を試してください。",
+    "loading": "実行中のアプリを読み込み中…",
+    "refresh": "更新"
+  },
+  "onboarding_intro": {
+    "title": "SmoothScroll へようこそ",
+    "body": "1分以内にホイールが滑らかに感じられるようになります。下から経路を選んでください。",
+    "just_smooth": "とりあえずスムーズに (推奨)",
+    "guided": "私に合わせて調整 (3つの簡単なステップ)",
+    "skip": "スキップ — 後で設定する"
+  },
+  "stats": {
+    "title": "あなたの統計 (ローカルのみ)",
+    "description": "これらの数値はあなたのデバイスにのみ保存されます。何もアップロードされません。",
+    "sessions": "セッション数",
+    "using_for": "使用期間",
+    "reset": "統計をリセット",
+    "confirm_reset": "ローカルに保存されたすべての統計を消去します。続行しますか?",
+    "today": "今日のスクロール統計",
+    "distance": "距離",
+    "active_time": "アクティブ",
+    "notches": "ノッチ",
+    "top_apps": "上位アプリ",
+    "peak_velocity": "最高速度",
+    "profile_switches": "プロファイル切り替え",
+    "notches_sec": "ノッチ/秒"
+  },
+  "battery": {
+    "low_hint": "バッテリーが少なくなっています。スムーススクロールはわずかにCPUを使います — 一時的にオフにすることを検討してください。"
+  },
+  "tabs": {
+    "scroll": {
+      "label": "スクロール",
+      "title": "スクロール",
+      "description": "スクロールを有効化し、ステップサイズ、イージング、方向、外観を調整します。"
+    },
+    "devices": {
+      "label": "デバイス",
+      "title": "入力デバイス",
+      "description": "キーボードとタッチパッドのスムージング。"
+    },
+    "advanced": {
+      "label": "詳細",
+      "title": "詳細",
+      "description": "加速ウィンドウ、テール比、精密モディファイア、エッジオートスクロール。"
+    },
+    "apps": {
+      "label": "アプリ",
+      "title": "アプリ別",
+      "description": "特定のアプリ向けのプロファイルと除外設定。"
+    },
+    "behavior": {
+      "label": "動作",
+      "title": "動作",
+      "description": "アプリの動作、ホットキー、モーション低減。"
+    },
+    "about": {
+      "label": "情報",
+      "title": "情報",
+      "description": "バージョン、アップデート、ログ。"
+    },
+    "gamemode": {
+      "label": "ゲームモード",
+      "title": "ゲームモード",
+      "description": "既知のゲームでスムーススクロールを自動的に無効化します。"
+    },
+    "stats": {
+      "label": "統計",
+      "title": "スクロール統計",
+      "description": "日次スクロール分析とアプリ別の内訳。"
+    }
+  },
+  "presets": {
+    "slow": "遅い",
+    "default": "デフォルト",
+    "fast": "速い",
+    "snappy": "キビキビ",
+    "mac_like": "Macライク",
+    "linear": "リニア",
+    "currently": "現在：{{preset}}"
+  },
+  "settings": {
+    "step_size": {
+      "title": "ステップサイズ",
+      "desc": "ホイール1ノッチあたりのスクロールピクセル数"
+    },
+    "anim_time": {
+      "title": "アニメーション時間",
+      "desc": "各スクロール動作の継続時間"
+    },
+    "max_velocity": {
+      "title": "最大速度",
+      "desc": "加速度がピークに達する前の最大スクロール速度"
+    },
+    "accel_max": {
+      "title": "最大加速",
+      "desc": "加速倍率の上限"
+    },
+    "tail_ratio": {
+      "title": "テール/ヘッド比",
+      "desc": "値が大きいほどイーズアウトが鋭くなります"
+    },
+    "easing_toggle": {
+      "title": "スムーズイージング",
+      "desc": "各スクロール動作にイージングカーブを適用"
+    },
+    "easing_curve": {
+      "title": "イージングカーブ",
+      "desc": "減速カーブの形状",
+      "preview": "プレビュー",
+      "ExponentialOut": "Exponential Out (デフォルト)",
+      "CubicOut": "キュービックアウト",
+      "QuinticOut": "クインティックアウト",
+      "Linear": "リニア"
+    },
+    "reverse_wheel": {
+      "title": "方向を反転",
+      "desc": "スクロール方向を反転 (ナチュラルスタイル)"
+    },
+    "horizontal_smoothness": {
+      "title": "横方向ホイールをスムーズ化",
+      "desc": "物理的な横方向またはチルトホイール入力にスムージングを適用"
+    },
+    "shift_wheel_conversion": {
+      "title": "Shift + ホイールを横スクロールに変換",
+      "desc": "縦方向のShift + ホイールを横スクロールに明示的に再マッピング"
+    },
+    "wheel_output_mode": {
+      "title": "ホイール互換性",
+      "desc": "スムーズなパルス、ホイール1段階単位、ネイティブ入力から選択",
+      "smooth": "スムーズなパルス",
+      "notches": "ホイールの1段階単位を維持",
+      "raw": "ネイティブ/生"
+    },
+    "preserve_wheel_shortcuts": {
+      "title": "アプリのホイールショートカットを維持",
+      "desc": "Ctrl、Shift、Altのホイール操作をショートカットを変えずにスムーズ化"
+    },
+    "horizontal_invert": {
+      "title": "水平方向を反転",
+      "desc": "水平スクロールの方向を反転"
+    },
+    "smooth_zoom": {
+      "title": "スムーズズーム",
+      "desc": "デザインアプリでCtrl+ホイールズームにスムージングを適用"
+    },
+    "zoom_invert": {
+      "title": "ズーム方向を反転",
+      "desc": "上にスクロールするとズームアウト"
+    },
+    "global_hotkey": {
+      "title": "グローバルホットキー",
+      "desc": "どこからでも指定の組み合わせでスムーススクロールを切り替え"
+    },
+    "hotkey_accelerator": {
+      "title": "キーの組み合わせ",
+      "desc": "クリックして使いたいキーを押してください",
+      "press": "キーの組み合わせを押してください…",
+      "empty": "クリックして記録",
+      "aria": "ホットキーの組み合わせ入力",
+      "saved": "ホットキーを保存しました"
+    },
+    "start_with_os": {
+      "title": "Windowsと同時に起動",
+      "desc": "ログイン時にSmoothScrollを起動します"
+    },
+    "start_minimized": {
+      "title": "最小化された状態でトレイに起動",
+      "desc": "起動時に設定ウィンドウを非表示にします"
+    },
+    "theme": {
+      "title": "テーマ",
+      "desc": "ライト、ダーク、またはシステムに従う",
+      "Light": "ライト",
+      "Dark": "ダーク",
+      "System": "システム"
+    },
+    "auto_disable_windows_apps": {
+      "title": "Windowsアプリで自動的に無効化",
+      "desc": "ネイティブのスムーススクロールを既に備えたWindows標準アプリではスムーススクロールを一時停止します。アプリを切り替えるとSmoothScrollは自動的に再開します。"
+    },
+    "force_enable_all": {
+      "title": "全アプリにスムーズスクロールを強制",
+      "desc": "Windows ネイティブアプリの自動無効化を上書き"
+    },
+    "reduce_motion": {
+      "title": "システムの「動きを減らす」を尊重する",
+      "desc": "システムが動きの軽減を要求すると、スクロールはスムーズではなく即時になります",
+      "auto": "自動 (システムに従う)",
+      "always": "常に即時",
+      "never": "常にスムーズ",
+      "status_on": "システムの動きを減らす: ON",
+      "status_off": "システムの動きを減らす: OFF"
+    },
+    "reset_to_default": "デフォルトに戻す",
+    "touchpad": {
+      "detected": "検出済み",
+      "source": {
+        "Wheel": "マウスホイール",
+        "HighResWheel": "高解像度ホイール",
+        "Touchpad": "高精度タッチパッド"
+      },
+      "enable": {
+        "title": "タッチパッドのスムーズスクロール",
+        "desc": "オフにするとアプリ固有のタッチパッド動作が使用されます。"
+      },
+      "pixel_multiplier": {
+        "title": "ピクセル乗数",
+        "desc": "タッチパッドからの生のピクセルデルタをスケール"
+      },
+      "acceleration": {
+        "title": "加速係数",
+        "desc": "大きなフリックを強調。0で加速を無効化。"
+      }
+    },
+    "zoom_sensitivity": {
+      "title": "ズーム感度",
+      "desc": "Ctrl+ホイールのズーム速度を調整"
+    }
+  },
+  "excluded": {
+    "empty": "除外アプリはありません。スムーススクロールはどこでも有効です。",
+    "add": "アプリを追加",
+    "remove_aria": "{{name}} を削除",
+    "added": "{{name}} を除外アプリに追加しました",
+    "removed": "{{name}} を除外アプリから削除しました",
+    "dialog": {
+      "title": "アプリを除外",
+      "desc": "実行中のアプリを選ぶか、プロセス名を入力してください (.exeなし)。",
+      "filter": "絞り込み…",
+      "manual": "またはプロセス名を入力…",
+      "manual_button": "追加",
+      "cancel": "キャンセル",
+      "scanning": "プロセスをスキャン中…",
+      "no_match": "一致するプロセスがありません。"
+    }
+  },
+  "profiles": {
+    "description": "特定のアプリに割り当てられるカスタムスクロール設定。",
+    "empty": "カスタムプロファイルはまだありません。アプリ別にスクロールを調整するには作成してください。",
+    "create": "プロファイルを作成",
+    "created": "プロファイル「{{name}}」を作成しました",
+    "deleted": "プロファイル「{{name}}」を削除しました",
+    "saved": "プロファイル「{{name}}」を保存しました",
+    "delete_confirm": "プロファイル「{{name}}」を削除しますか?",
+    "delete_confirm_desc": "このプロファイルは完全に削除されます。割り当て済みのアプリは先に解除する必要があります。",
+    "delete": "削除",
+    "name_required": "プロファイル名は必須です",
+    "edit_aria": "{{name}} を編集",
+    "delete_aria": "{{name}} を削除",
+    "edit_title": "プロファイルを編集: {{name}}",
+    "assigned_to": "{{count}} 個のアプリに割り当て済み",
+    "assigned_to_plural": "{{count}} 個のアプリに割り当て済み",
+    "unassigned": "どのアプリにも割り当てられていません",
+    "create_dialog": {
+      "title": "プロファイルを作成",
+      "desc": "新しいプロファイルに名前を付けてください。次の手順で設定を編集できます。",
+      "placeholder": "例: 速い、Macライク、ゆっくり読む"
+    },
+    "field": {
+      "name": "プロファイル名",
+      "name_desc": "アプリ一覧に表示されるラベル"
+    },
+    "suggest": {
+      "title": "{{category}} におすすめ",
+      "disable": "スムージングを無効化",
+      "custom_preset": "カスタムプリセット ({{step}}px, {{ms}}ms)",
+      "use": "提案を使用",
+      "pick_manually": "手動で選ぶ"
+    },
+    "apply_preset": "プリセットを適用…",
+    "apply_preset_confirm_title": "現在の設定を置き換えますか？",
+    "apply_preset_confirm_body": "ステップサイズ、アニメーション時間、最大速度、最大加速度が上書きされます。",
+    "apply_preset_confirm": "置き換える",
+    "preset": "プリセットを適用",
+    "preset_desc": "ワンクリックのプリセットでスクロール感を上書きします。下のスライダーで微調整できます。"
+  },
+  "app_profiles": {
+    "description": "特定のアプリにおけるSmoothScrollの動作を選びます。1台のモニターへの割り当てはアプリへの割り当てより優先され、アプリへの割り当てはモニターへの割り当てより優先され、モニターへの割り当てはグローバル設定より優先されます。",
+    "empty": "アプリ別の上書きはありません。すべてのアプリがグローバル設定を使用します。",
+    "assign": "アプリを割り当て",
+    "assigned": "{{name}} → {{profile}}",
+    "removed": "{{name}} の上書きを削除しました",
+    "remove_aria": "{{name}} の上書きを削除",
+    "disabled": "無効 (パススルー)",
+    "unknown_profile": "不明なプロファイル",
+    "dialog": {
+      "title": "アプリにプロファイルを割り当て",
+      "desc": "使用するプロファイルを選び、割り当てるアプリを選択してください。",
+      "select_profile": "割り当てるプロファイル",
+      "select_monitor": "モニター",
+      "all_monitors": "すべてのモニター"
+    }
+  },
+  "monitor_profiles": {
+    "description": "特定のモニターにスクロールプロファイルを割り当てます。アプリプロファイルが常に優先されます。",
+    "global_default": "デフォルト（グローバル）"
+  },
+  "game_mode": {
+    "auto_disable": "ゲーム中は自動で無効化",
+    "status_label": "ステータス",
+    "status_active": "🎮 アクティブ — スムーススクロールを一時停止中",
+    "status_inactive": "非アクティブ",
+    "known_games": "既知のゲーム",
+    "search_placeholder": "ゲームを検索または .exe 名を入力…",
+    "loading": "アプリをスキャン中…",
+    "empty_state": "見つからない？.exe 名を入力して Enter を押してください。"
+  },
+  "errors": {
+    "autostart_failed": "自動起動の設定変更に失敗しました",
+    "hotkey_toggle_failed": "ホットキーの切り替えに失敗しました",
+    "hotkey_save_failed": "ホットキーの組み合わせを保存できませんでした",
+    "excluded_add_failed": "アプリを除外リストに追加できませんでした",
+    "excluded_remove_failed": "アプリを除外リストから削除できませんでした",
+    "profile_create_failed": "プロファイルを作成できませんでした",
+    "profile_in_use": "削除できません: プロファイルは {{count}} 個のアプリに割り当てられています",
+    "profile_in_use_plural": "削除できません: プロファイルは {{count}} 個のアプリに割り当てられています",
+    "app_profile_assign_failed": "アプリにプロファイルを割り当てられませんでした",
+    "app_profile_remove_failed": "アプリの上書きを削除できませんでした",
+    "save_failed": "設定の保存に失敗しました。変更はメモリには残りますが、保持されません。",
+    "save_ok_hotkey_failed": "設定は保存されましたが、グローバルホットキーを登録できませんでした: {{error}}",
+    "profile_update_failed": "プロファイルを保存できませんでした",
+    "profile_delete_failed": "プロファイルを削除できませんでした"
+  },
+  "language": {
+    "select_label": "表示言語",
+    "en": "English",
+    "vi": "Tiếng Việt",
+    "zh": "中文",
+    "fr": "Français",
+    "de": "Deutsch",
+    "hi": "हिन्दी",
+    "id": "Indonesia",
+    "it": "Italiano",
+    "ja": "日本語",
+    "ko": "한국어",
+    "pt-BR": "Português (Brasil)",
+    "es": "Español",
+    "tr": "Türkçe",
+    "ru": "Русский"
+  },
+  "common": {
+    "loading_settings": "設定を読み込み中…",
+    "load_failed": "設定の読み込みに失敗しました: {{error}}",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "add": "追加",
+    "close": "閉じる",
+    "load_failed_generic": "設定を読み込めませんでした。もう一度お試しください。"
+  },
+  "about": {
+    "version": "バージョン",
+    "author": "作者",
+    "open_logs": "ログフォルダを開く",
+    "rerun_setup": "セットアップウィザードを再実行",
+    "homepage": "ホームページ",
+    "homepage_url": "https://github.com/VictorCardosoOl/ScrollSuave",
+    "updates": "アップデート",
+    "check_now": "今すぐ確認",
+    "checking": "確認中…",
+    "up_to_date": "最新バージョンを使用しています。",
+    "update_available": "アップデートあり: v{{version}}",
+    "install_now": "今すぐインストール",
+    "downloading": "ダウンロード中… {{pct}}%",
+    "ready_to_restart": "アップデートをインストールしました。適用するには再起動してください。",
+    "restart_now": "今すぐ再起動",
+    "beta_badge_label": "BETA",
+    "beta_badge_tooltip": "macOSビルドは未署名で、コード署名が整うまでベータチャンネルで配信されます。",
+    "show_release_notes": "リリースノートを表示",
+    "update_check_failed": "アップデートを確認できませんでした。もう一度お試しください。",
+    "update_install_failed": "アップデートをインストールできませんでした。もう一度お試しください。"
+  },
+  "support": {
+    "title": "このプロジェクトをサポート",
+    "description": "SmoothScroll をご利用いただきありがとうございます。お役に立てたなら、コーヒーをご馳走してください:",
+    "buy_me_a_coffee": "コーヒーをおごる",
+    "or_bank_transfer": "または直接送金:",
+    "bank_account": "口座",
+    "bank_name": "銀行",
+    "copy_account": "口座番号をコピー",
+    "copied_toast": "口座番号をコピーしました",
+    "copy_failed": "コピーできませんでした。手動: {{account}}",
+    "qr_load_failed": "QRを読み込めませんでした",
+    "qr_zoom_title": "スキャンして送金",
+    "qr_alt": "銀行送金用 VietQR",
+    "donate_button": "タップして寄付",
+    "bank_vietnam": "ベトナムの銀行"
+  },
+  "forced_update": {
+    "title": "アップデートが必要です",
+    "description": "新しいバージョンが利用可能です。続けて使用するにはSmoothScrollをアップデートしてください。(現在: v{{current}} → 新規: v{{latest}})",
+    "unknown_version": "?",
+    "notes_heading": "新着情報",
+    "install": "ダウンロードしてインストール",
+    "downloading": "ダウンロード中… {{pct}}%",
+    "downloading_btn": "ダウンロード中…",
+    "installed_btn": "インストール済み",
+    "restarting": "アップデートをインストールしました。再起動中…",
+    "quit": "終了",
+    "skip": "スキップ (信頼できる端末)",
+    "error": "アップデートに失敗しました: {{message}}",
+    "error_generic": "アップデートに失敗しました。もう一度お試しください。"
+  },
+  "tray": {
+    "quick_access": "クイックアクセス",
+    "smooth_scrolling": "スムーススクロール",
+    "start_with_windows": "Windowsと同時に起動",
+    "start_with_macos": "ログイン時に起動",
+    "start_with_system": "システム起動時に開始",
+    "start_minimized": "最小化された状態で起動",
+    "actions": "アクション",
+    "open_settings": "設定を開く",
+    "excluded_apps": "除外アプリ",
+    "open_log": "ログファイルを開く",
+    "quit": "SmoothScrollを終了",
+    "status_on": "オン",
+    "status_off": "オフ",
+    "profile_label": "プロファイル",
+    "profile_default": "デフォルト（グローバル）",
+    "profile_disable": "このアプリで無効にする",
+    "profile_disabled": "無効",
+    "profile_manage": "プロファイルを管理…",
+    "current_app": {
+      "heading": "現在のアプリ",
+      "category": "カテゴリ: {{category}}",
+      "profile": "プロファイル",
+      "default": "デフォルト",
+      "disabled": "無効 (パススルー)",
+      "disable_for_this_app": "このアプリでスムージングを無効化",
+      "smoothing_on": "スムージング有効",
+      "smoothing_off": "スムージング無効"
+    }
+  },
+  "onboarding": {
+    "skip": "スキップ",
+    "back": "戻る",
+    "next": "次へ",
+    "finish": "良い感じ — 完了",
+    "step1": {
+      "title": "主に何をしますか?",
+      "subtitle": "あなたの作業に合わせたスマートなデフォルトを選択します。"
+    },
+    "step2": {
+      "title": "どんな感覚がいいですか?",
+      "subtitle": "開始時の感覚を選択してください。後で微調整できます。"
+    },
+    "step3": {
+      "title": "試してみる",
+      "subtitle": "下のエリアをスクロールしてください。良ければ完了させてください。"
+    },
+    "use_case": {
+      "Reader": {
+        "label": "リーダー",
+        "help": "記事、PDF、長いページ。"
+      },
+      "Coder": {
+        "label": "コーダー",
+        "help": "VS Code、JetBrains、ターミナル。"
+      },
+      "Designer": {
+        "label": "デザイナー",
+        "help": "Photoshop、Figma、動画編集。"
+      },
+      "General": {
+        "label": "一般",
+        "help": "様々な用途のミックス。"
+      }
+    },
+    "feel": {
+      "Glide": {
+        "label": "グライド",
+        "help": "ゆっくり、Macライク、スムーズ。"
+      },
+      "Balanced": {
+        "label": "バランス",
+        "help": "推奨デフォルト。"
+      },
+      "Snappy": {
+        "label": "キビキビ",
+        "help": "速く、慣性が少ない。"
+      }
+    }
+  },
+  "error_boundary": {
+    "title": "問題が発生しました",
+    "description": "予期しないエラーが発生しました。アプリは動作を続行しようとします。",
+    "show_details": "技術的な詳細を表示",
+    "reload": "再読み込み",
+    "report": "報告",
+    "email_subject": "[SmoothScroll] UI Error Report",
+    "unknown_error": "不明なエラー",
+    "no_stack": "スタックトレースなし"
+  }
+}

@@ -1,0 +1,56 @@
+# Rust
+target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# Node
+node_modules/
+dist/
+.vite/
+src/lib/engine-wasm/
+
+# Tauri
+src-tauri/gen/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.iml
+.claude/
+
+# Landing
+landing/.next/
+landing/out/
+landing/tsconfig.tsbuildinfo
+landing/fix.js
+landing/next-env.d.ts
+landing/test-results/
+.playwright/
+.playwright-mcp/
+
+videos/
+scripts/
+/docs/*
+!/docs/agents/
+
+.cursor/
+.superpowers/
+.agents/
+
+# Environment
+.env
+.env.local
+.env.*.local
+landing/pencil/
+
+.mimosa/
+
+# Tracked supporter updater files
+!scripts/
+scripts/*
+!scripts/update-supporters.mjs
+!scripts/update-supporters.test.mjs

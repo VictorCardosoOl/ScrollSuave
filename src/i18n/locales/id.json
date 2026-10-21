@@ -1,0 +1,604 @@
+{
+  "app": {
+    "title": "SmoothScroll",
+    "tagline_on": "Smooth scrolling sedang aktif",
+    "tagline_off": "Scrolling native sedang aktif"
+  },
+  "section": {
+    "scrolling": "Penggulungan",
+    "animation": "Animasi",
+    "direction": "Arah",
+    "behavior": "Perilaku",
+    "excluded_apps": "Aplikasi dikecualikan",
+    "monitor_profiles": "Profil Monitor",
+    "profiles": "Profil scroll",
+    "app_profiles": "Penugasan per aplikasi",
+    "language": "Bahasa",
+    "theme": "Tampilan",
+    "touchpad": "Touchpad presisi",
+    "game_mode": "Mode game",
+    "about": "Tentang",
+    "advanced_scroll": "Scroll lanjutan"
+  },
+  "sidebar": {
+    "tabs_aria": "Tab pengaturan"
+  },
+  "permission": {
+    "title": "Akses Aksesibilitas diperlukan",
+    "body": "SmoothScroll membutuhkan izin Accessibility untuk menangkap event roda mouse dan mengirim ulang dengan animasi mulus. Buka System Settings → Privacy & Security → Accessibility lalu aktifkan SmoothScroll.",
+    "macos_subtitle": "SmoothScroll membutuhkan izin Aksesibilitas",
+    "macos_body": "Buka System Settings → Privacy & Security → Accessibility dan aktifkan SmoothScroll. Ini memungkinkan SmoothScroll menangkap dan menghaluskan peristiwa roda mouse Anda.",
+    "windows_subtitle": "SmoothScroll membutuhkan izin Aksesibilitas",
+    "open": "Minta izin",
+    "check_now": "Baru saja saya izinkan — periksa sekarang",
+    "checking": "Memeriksa…",
+    "still_denied": "Masih belum diizinkan. Pastikan SmoothScroll diaktifkan di System Settings.",
+    "polling": "Saya akan mendeteksi saat Anda memberi izin dan melanjutkan.",
+    "linux_checking": "Memeriksa persyaratan sistem…",
+    "linux_retry": "Periksa Lagi Setelah Penyiapan",
+    "linux_retry_hint": "Setelah menjalankan perintah di atas, klik 'Periksa Lagi'",
+    "linux_uinput_title": "Izin akses diperlukan",
+    "linux_uinput_body": "SmoothScroll membutuhkan akses ke /dev/uinput untuk menghaluskan gulir.\n\nJalankan perintah berikut dan keluar:\n\n  sudo gpasswd -a $USER input\n  sudo bash -c 'echo \"KERNEL==\\\"uinput\\\", GROUP=\\\"input\\\", MODE=\\\"0660\\\", OPTIONS+=\\\"static_node=uinput\\\"\" > /etc/udev/rules.d/99-smoothscroll.rules'\n  sudo udevadm control --reload-rules\n\nSetelah masuk kembali, mulai ulang SmoothScroll.",
+    "linux_uinput_hint": "Setelah menjalankan perintah di atas, keluar dan masuk kembali, lalu mulai ulang SmoothScroll.",
+    "linux_uinput_subtitle": "SmoothScroll membutuhkan akses ke /dev/uinput",
+    "linux_wayland_subtitle": "Berjalan di Wayland - perlu akses uinput",
+    "linux_x11_subtitle": "Berjalan di X11",
+    "linux_flatpak_title": "SmoothScroll tidak mendukung Flatpak",
+    "linux_flatpak_subtitle": "SmoothScroll tidak dapat berjalan di sandbox Flatpak",
+    "linux_flatpak_body": "Sandbox Flatpak memblokir akses ke /dev/uinput yang diperlukan untuk intersepsi gulir. Harap instal SmoothScroll dari .deb atau .AppImage.",
+    "linux_flatpak_hint": "Harap instal SmoothScroll dari .deb atau .AppImage.",
+    "platform_error": "Tidak dapat memeriksa status platform. Silakan mulai ulang SmoothScroll.",
+    "session_label": "Sesi:",
+    "wayland_hint": "Wayland mungkin memerlukan penyiapan tambahan"
+  },
+  "feel": {
+    "anim": {
+      "snappy": "tegas",
+      "balanced": "seimbang",
+      "glide": "meluncur",
+      "dreamy": "lembut"
+    },
+    "step": {
+      "fine": "halus",
+      "standard": "standar",
+      "bold": "tebal",
+      "huge": "besar"
+    },
+    "accel": {
+      "flat": "datar",
+      "gentle": "lembut",
+      "responsive": "responsif",
+      "aggressive": "agresif"
+    }
+  },
+  "cheatsheet": {
+    "title": "Pintasan keyboard",
+    "toggle": "Tampilkan / sembunyikan panel ini",
+    "toggle_alt": "Sama — alternatif",
+    "toggle_smoothing": "Aktifkan/nonaktifkan smooth scrolling",
+    "close": "Tutup dialog / panel ini",
+    "tab": "Pindahkan fokus antar kontrol",
+    "space_slider": "Alihkan nilai slider (saat fokus)",
+    "arrows": "Sesuaikan slider langkah demi langkah",
+    "hint": "Tekan ? di mana saja untuk membuka panel ini"
+  },
+  "whatsnew": {
+    "title": "Ada apa yang baru",
+    "dismiss": "Mengerti",
+    "version_label": "Versi {{version}}",
+    "tagline": "Inilah yang berubah sejak terakhir kali Anda membuka SmoothScroll.",
+    "view_changelog": "Lihat changelog lengkap",
+    "section_added": "Ditambahkan",
+    "section_fixed": "Diperbaiki",
+    "section_performance": "Performa",
+    "section_changed": "Diubah",
+    "minor_fixes_only": "Beberapa perbaikan bug dan peningkatan kecil."
+  },
+  "backup": {
+    "title": "Cadangkan & pulihkan",
+    "description": "Ekspor pengaturan ke file JSON atau pulihkan dari cadangan. Berguna saat pindah ke mesin baru.",
+    "export": "Ekspor pengaturan",
+    "import": "Impor pengaturan",
+    "exported_to": "Pengaturan diekspor ke {{path}}",
+    "export_error": "Tidak dapat mengekspor pengaturan.",
+    "imported": "Pengaturan diimpor. Memuat ulang…",
+    "import_error": "Tidak dapat membaca file cadangan. Pastikan diekspor dari SmoothScroll.",
+    "confirm_import": "Impor akan menimpa pengaturan saat ini. Lanjutkan?"
+  },
+  "apppicker": {
+    "title": "Pilih aplikasi",
+    "search": "Cari aplikasi yang sedang berjalan…",
+    "empty": "Tidak ada yang cocok. Coba nama lain.",
+    "loading": "Memuat aplikasi yang berjalan…",
+    "refresh": "Segarkan"
+  },
+  "onboarding_intro": {
+    "title": "Selamat datang di SmoothScroll",
+    "body": "Dalam waktu kurang dari satu menit, roda Anda akan terasa selembut mentega. Pilih jalur di bawah.",
+    "just_smooth": "Hanya buat halus (disarankan)",
+    "guided": "Sesuaikan untuk saya (3 langkah cepat)",
+    "skip": "Lewati — atur nanti"
+  },
+  "stats": {
+    "title": "Statistik Anda (lokal saja)",
+    "description": "Angka-angka ini tetap di perangkat Anda. Tidak ada yang diunggah.",
+    "sessions": "Sesi",
+    "using_for": "Digunakan selama",
+    "reset": "Reset statistik",
+    "confirm_reset": "Ini akan menghapus semua statistik tersimpan secara lokal. Lanjutkan?",
+    "today": "Statistik Gulir Hari Ini",
+    "distance": "Jarak",
+    "active_time": "Aktif",
+    "notches": "Notch",
+    "top_apps": "Aplikasi Teratas",
+    "peak_velocity": "Kecepatan puncak",
+    "profile_switches": "Pergantian profil",
+    "notches_sec": "notch/detik"
+  },
+  "battery": {
+    "low_hint": "Baterai lemah. Smooth scrolling menambah sedikit beban CPU — pertimbangkan untuk menonaktifkan sementara."
+  },
+  "tabs": {
+    "scroll": {
+      "label": "Gulir",
+      "title": "Gulir",
+      "description": "Aktifkan scroll, atur ukuran langkah, easing, arah, dan tampilan."
+    },
+    "devices": {
+      "label": "Perangkat",
+      "title": "Perangkat input",
+      "description": "Penghalusan keyboard dan touchpad."
+    },
+    "advanced": {
+      "label": "Lanjutan",
+      "title": "Lanjutan",
+      "description": "Jendela akselerasi, rasio ekor, modifier presisi, dan auto-scroll tepi."
+    },
+    "apps": {
+      "label": "Aplikasi",
+      "title": "Per aplikasi",
+      "description": "Profil dan pengecualian khusus untuk aplikasi tertentu."
+    },
+    "behavior": {
+      "label": "Perilaku",
+      "title": "Perilaku",
+      "description": "Perilaku aplikasi, hotkey, dan kurangi gerakan."
+    },
+    "about": {
+      "label": "Tentang",
+      "title": "Tentang",
+      "description": "Versi, pembaruan, dan log."
+    },
+    "gamemode": {
+      "label": "Mode game",
+      "title": "Mode game",
+      "description": "Nonaktifkan scroll halus secara otomatis untuk game yang dikenal."
+    },
+    "stats": {
+      "label": "Statistik",
+      "title": "Statistik Gulir",
+      "description": "Analitik gulir harian dan rincian per aplikasi."
+    }
+  },
+  "presets": {
+    "slow": "Lambat",
+    "default": "Bawaan",
+    "fast": "Cepat",
+    "snappy": "Tegas",
+    "mac_like": "Gaya Mac",
+    "linear": "Linier",
+    "currently": "Saat ini: {{preset}}"
+  },
+  "settings": {
+    "step_size": {
+      "title": "Ukuran langkah",
+      "desc": "Piksel di-scroll per detent roda"
+    },
+    "anim_time": {
+      "title": "Waktu animasi",
+      "desc": "Berapa lama setiap gerakan scroll berlangsung"
+    },
+    "max_velocity": {
+      "title": "Kecepatan maks",
+      "desc": "Kecepatan gulir maksimum sebelum akselerasi mencapai puncaknya"
+    },
+    "accel_max": {
+      "title": "Akselerasi maksimum",
+      "desc": "Batas pengganda akselerasi"
+    },
+    "tail_ratio": {
+      "title": "Rasio ekor terhadap kepala",
+      "desc": "Nilai lebih tinggi memberi kurva ease-out lebih tajam"
+    },
+    "easing_toggle": {
+      "title": "Easing halus",
+      "desc": "Terapkan kurva easing pada setiap gerakan scroll"
+    },
+    "easing_curve": {
+      "title": "Kurva easing",
+      "desc": "Bentuk kurva deselerasi",
+      "preview": "Pratinjau",
+      "ExponentialOut": "Eksponensial keluar (bawaan)",
+      "CubicOut": "Kubik keluar",
+      "QuinticOut": "Kuintik keluar",
+      "Linear": "Linier"
+    },
+    "reverse_wheel": {
+      "title": "Balik arah",
+      "desc": "Balikkan arah scroll (gaya alami)"
+    },
+    "horizontal_smoothness": {
+      "title": "Haluskan roda horizontal",
+      "desc": "Terapkan penghalusan pada input horizontal fisik atau roda miring"
+    },
+    "shift_wheel_conversion": {
+      "title": "Konversi Shift + Roda menjadi horizontal",
+      "desc": "Petakan ulang Shift + Roda vertikal secara eksplisit menjadi penggulungan horizontal"
+    },
+    "wheel_output_mode": {
+      "title": "Kompatibilitas roda",
+      "desc": "Pilih pulsa halus, langkah roda utuh, atau input native",
+      "smooth": "Pulsa halus",
+      "notches": "Pertahankan langkah roda utuh",
+      "raw": "Native/mentah"
+    },
+    "preserve_wheel_shortcuts": {
+      "title": "Pertahankan pintasan roda aplikasi",
+      "desc": "Haluskan aksi roda Ctrl, Shift, dan Alt tanpa mengubah pintasannya"
+    },
+    "horizontal_invert": {
+      "title": "Balik arah horizontal",
+      "desc": "Balik arah scroll horizontal"
+    },
+    "smooth_zoom": {
+      "title": "Zoom halus",
+      "desc": "Terapkan penghalusan pada zoom Ctrl+wheel di app desain"
+    },
+    "zoom_invert": {
+      "title": "Balik arah zoom",
+      "desc": "Scroll ke atas untuk perkecil"
+    },
+    "global_hotkey": {
+      "title": "Hotkey global",
+      "desc": "Tekan kombinasi yang dipilih di mana saja untuk mengaktifkan smooth scrolling"
+    },
+    "hotkey_accelerator": {
+      "title": "Kombinasi hotkey",
+      "desc": "Klik dan tekan tombol yang ingin digunakan",
+      "press": "Tekan kombinasi tombol…",
+      "empty": "Klik untuk merekam",
+      "aria": "Input kombinasi hotkey",
+      "saved": "Hotkey tersimpan"
+    },
+    "start_with_os": {
+      "title": "Mulai bersama Windows",
+      "desc": "Jalankan SmoothScroll saat login"
+    },
+    "start_minimized": {
+      "title": "Mulai terminimalisasi ke tray",
+      "desc": "Sembunyikan jendela pengaturan saat dijalankan"
+    },
+    "theme": {
+      "title": "Tema",
+      "desc": "Terang, gelap, atau ikuti sistem",
+      "Light": "Terang",
+      "Dark": "Gelap",
+      "System": "Sistem"
+    },
+    "auto_disable_windows_apps": {
+      "title": "Nonaktifkan otomatis di aplikasi Windows",
+      "desc": "Menjeda penggulungan halus di aplikasi Windows bawaan yang sudah memiliki penggulungan halus native. SmoothScroll akan dilanjutkan secara otomatis saat Anda berpindah aplikasi."
+    },
+    "force_enable_all": {
+      "title": "Paksa Haluskan Semua Aplikasi",
+      "desc": "Override auto-nonaktif untuk aplikasi Windows native"
+    },
+    "reduce_motion": {
+      "title": "Hormati 'Kurangi gerakan' sistem",
+      "desc": "Saat sistem meminta pengurangan gerakan, scroll menjadi langsung alih-alih halus",
+      "auto": "Otomatis (ikuti sistem)",
+      "always": "Selalu langsung",
+      "never": "Selalu halus",
+      "status_on": "Kurangi gerakan sistem: AKTIF",
+      "status_off": "Kurangi gerakan sistem: NONAKTIF"
+    },
+    "reset_to_default": "Reset ke default",
+    "touchpad": {
+      "detected": "Terdeteksi",
+      "source": {
+        "Wheel": "Roda mouse",
+        "HighResWheel": "Roda resolusi tinggi",
+        "Touchpad": "Touchpad presisi"
+      },
+      "enable": {
+        "title": "Smooth scrolling touchpad",
+        "desc": "Matikan untuk menggunakan perilaku touchpad bawaan aplikasi."
+      },
+      "pixel_multiplier": {
+        "title": "Pengganda piksel",
+        "desc": "Skala delta piksel mentah dari touchpad"
+      },
+      "acceleration": {
+        "title": "Faktor akselerasi",
+        "desc": "Tingkatkan flick besar. 0 menonaktifkan akselerasi."
+      }
+    },
+    "zoom_sensitivity": {
+      "title": "Sensitivitas zoom",
+      "desc": "Atur kecepatan zoom Ctrl+Wheel"
+    }
+  },
+  "excluded": {
+    "empty": "Tidak ada aplikasi yang dikecualikan. Smooth scrolling aktif di mana-mana.",
+    "add": "Tambah aplikasi",
+    "remove_aria": "Hapus {{name}}",
+    "added": "{{name}} ditambahkan ke daftar pengecualian",
+    "removed": "{{name}} dihapus dari daftar pengecualian",
+    "dialog": {
+      "title": "Kecualikan aplikasi",
+      "desc": "Pilih aplikasi yang berjalan atau ketik nama prosesnya (tanpa .exe).",
+      "filter": "Saring…",
+      "manual": "Atau ketik nama proses…",
+      "manual_button": "Tambah",
+      "cancel": "Batal",
+      "scanning": "Memindai proses…",
+      "no_match": "Tidak ada proses yang cocok."
+    }
+  },
+  "profiles": {
+    "description": "Pengaturan scroll khusus yang dapat ditugaskan ke aplikasi tertentu.",
+    "empty": "Belum ada profil khusus. Buat satu untuk menyetel perilaku scroll per aplikasi.",
+    "create": "Buat profil",
+    "created": "Profil \"{{name}}\" dibuat",
+    "deleted": "Profil \"{{name}}\" dihapus",
+    "saved": "Profil \"{{name}}\" disimpan",
+    "delete_confirm": "Hapus profil \"{{name}}\"?",
+    "delete_confirm_desc": "Profil ini akan dihapus permanen. Aplikasi yang ditugaskan harus dilepas terlebih dahulu.",
+    "delete": "Hapus",
+    "name_required": "Nama profil wajib diisi",
+    "edit_aria": "Edit {{name}}",
+    "delete_aria": "Hapus {{name}}",
+    "edit_title": "Edit profil: {{name}}",
+    "assigned_to": "Ditugaskan ke {{count}} aplikasi",
+    "assigned_to_plural": "Ditugaskan ke {{count}} aplikasi",
+    "unassigned": "Tidak ditugaskan ke aplikasi apa pun",
+    "create_dialog": {
+      "title": "Buat profil",
+      "desc": "Beri nama profil baru. Anda dapat mengedit pengaturannya berikutnya.",
+      "placeholder": "mis. Cepat, Gaya Mac, Bacaan Lambat"
+    },
+    "field": {
+      "name": "Nama profil",
+      "name_desc": "Label ramah yang ditampilkan di daftar aplikasi"
+    },
+    "suggest": {
+      "title": "Disarankan untuk {{category}}",
+      "disable": "Nonaktifkan penghalusan",
+      "custom_preset": "Preset khusus ({{step}}px, {{ms}}ms)",
+      "use": "Gunakan saran",
+      "pick_manually": "Pilih manual"
+    },
+    "apply_preset": "Terapkan preset…",
+    "apply_preset_confirm_title": "Ganti pengaturan saat ini?",
+    "apply_preset_confirm_body": "Ini akan menimpa ukuran langkah, waktu animasi, kecepatan maksimum, dan akselerasi maksimum.",
+    "apply_preset_confirm": "Ganti",
+    "preset": "Terapkan preset",
+    "preset_desc": "Ganti nuansa scroll dengan preset sekali klik. Sesuaikan slider di bawah untuk penyetelan lebih lanjut."
+  },
+  "app_profiles": {
+    "description": "Pilih perilaku SmoothScroll di aplikasi tertentu. Binding pada satu monitor mengalahkan binding aplikasi; binding aplikasi mengalahkan binding monitor; binding monitor mengalahkan bawaan global.",
+    "empty": "Tidak ada penggantian per aplikasi. Semua aplikasi menggunakan pengaturan global Anda.",
+    "assign": "Tugaskan aplikasi",
+    "assigned": "{{name}} → {{profile}}",
+    "removed": "Penggantian untuk {{name}} dihapus",
+    "remove_aria": "Hapus penggantian untuk {{name}}",
+    "disabled": "Dinonaktifkan (pass-through)",
+    "unknown_profile": "Profil tidak dikenal",
+    "dialog": {
+      "title": "Tugaskan profil ke aplikasi",
+      "desc": "Pilih profil yang akan digunakan, lalu pilih aplikasi yang akan ditugaskan.",
+      "select_profile": "Profil yang akan ditugaskan",
+      "select_monitor": "Monitor",
+      "all_monitors": "Semua monitor"
+    }
+  },
+  "monitor_profiles": {
+    "description": "Tetapkan profil gulir ke monitor tertentu. Profil aplikasi selalu diutamakan.",
+    "global_default": "Default (global)"
+  },
+  "game_mode": {
+    "auto_disable": "Nonaktifkan otomatis di game",
+    "status_label": "Status",
+    "status_active": "🎮 Aktif — smooth scrolling dijeda",
+    "status_inactive": "Nonaktif",
+    "known_games": "Game yang dikenal",
+    "search_placeholder": "Cari game atau ketik nama .exe…",
+    "loading": "Memindai aplikasi…",
+    "empty_state": "Tidak ketemu? Ketik nama .exe lalu tekan Enter."
+  },
+  "errors": {
+    "autostart_failed": "Gagal mengubah pengaturan autostart",
+    "hotkey_toggle_failed": "Gagal mengaktifkan hotkey",
+    "hotkey_save_failed": "Gagal menyimpan kombinasi hotkey",
+    "excluded_add_failed": "Gagal menambahkan aplikasi ke daftar pengecualian",
+    "excluded_remove_failed": "Gagal menghapus aplikasi dari daftar pengecualian",
+    "profile_create_failed": "Gagal membuat profil",
+    "profile_in_use": "Tidak dapat menghapus: profil ditugaskan ke {{count}} aplikasi",
+    "profile_in_use_plural": "Tidak dapat menghapus: profil ditugaskan ke {{count}} aplikasi",
+    "app_profile_assign_failed": "Gagal menugaskan profil ke aplikasi",
+    "app_profile_remove_failed": "Gagal menghapus penggantian aplikasi",
+    "save_failed": "Gagal menyimpan pengaturan. Perubahan disimpan di memori tetapi tidak akan persisten.",
+    "save_ok_hotkey_failed": "Pengaturan berhasil disimpan, tetapi hotkey global tidak dapat didaftarkan: {{error}}",
+    "profile_update_failed": "Profil gagal disimpan",
+    "profile_delete_failed": "Profil gagal dihapus"
+  },
+  "language": {
+    "select_label": "Bahasa tampilan",
+    "en": "English",
+    "vi": "Tiếng Việt",
+    "zh": "中文",
+    "fr": "Français",
+    "de": "Deutsch",
+    "hi": "हिन्दी",
+    "id": "Indonesia",
+    "it": "Italiano",
+    "ja": "日本語",
+    "ko": "한국어",
+    "pt-BR": "Português (Brasil)",
+    "es": "Español",
+    "tr": "Türkçe",
+    "ru": "Русский"
+  },
+  "common": {
+    "loading_settings": "Memuat pengaturan…",
+    "load_failed": "Gagal memuat pengaturan: {{error}}",
+    "cancel": "Batal",
+    "save": "Simpan",
+    "add": "Tambah",
+    "close": "Tutup",
+    "load_failed_generic": "Pengaturan gagal dimuat. Silakan coba lagi."
+  },
+  "about": {
+    "version": "Versi",
+    "author": "Pembuat",
+    "open_logs": "Buka folder log",
+    "rerun_setup": "Jalankan ulang wizard pengaturan",
+    "homepage": "Beranda",
+    "homepage_url": "https://github.com/VictorCardosoOl/ScrollSuave",
+    "updates": "Pembaruan",
+    "check_now": "Periksa sekarang",
+    "checking": "Memeriksa…",
+    "up_to_date": "Anda menjalankan versi terbaru.",
+    "update_available": "Pembaruan tersedia: v{{version}}",
+    "install_now": "Pasang sekarang",
+    "downloading": "Mengunduh… {{pct}}%",
+    "ready_to_restart": "Pembaruan dipasang. Mulai ulang untuk menerapkan.",
+    "restart_now": "Mulai ulang",
+    "beta_badge_label": "BETA",
+    "beta_badge_tooltip": "Build macOS tidak ditandatangani dan berjalan di kanal beta hingga penandatanganan kode disiapkan.",
+    "show_release_notes": "Lihat catatan rilis",
+    "update_check_failed": "Gagal memeriksa pembaruan. Silakan coba lagi.",
+    "update_install_failed": "Gagal memasang pembaruan. Silakan coba lagi."
+  },
+  "support": {
+    "title": "Dukung proyek ini",
+    "description": "Terima kasih sudah pakai SmoothScroll. Kalau berguna, kamu bisa traktir saya kopi:",
+    "buy_me_a_coffee": "Traktir kopi",
+    "or_bank_transfer": "Atau transfer bank langsung:",
+    "bank_account": "Rekening",
+    "bank_name": "Bank",
+    "copy_account": "Salin nomor rekening",
+    "copied_toast": "Nomor rekening disalin",
+    "copy_failed": "Gagal menyalin. Manual: {{account}}",
+    "qr_load_failed": "QR gagal dimuat",
+    "qr_zoom_title": "Pindai untuk transfer",
+    "qr_alt": "VietQR untuk transfer bank",
+    "donate_button": "Ketuk di sini untuk donasi",
+    "bank_vietnam": "Bank Vietnam"
+  },
+  "forced_update": {
+    "title": "Pembaruan diperlukan",
+    "description": "Versi baru tersedia. Anda harus memperbarui SmoothScroll untuk terus menggunakannya. (Sekarang: v{{current}} → Baru: v{{latest}})",
+    "unknown_version": "?",
+    "notes_heading": "Apa yang baru",
+    "install": "Unduh & pasang",
+    "downloading": "Mengunduh… {{pct}}%",
+    "downloading_btn": "Mengunduh…",
+    "installed_btn": "Terpasang",
+    "restarting": "Pembaruan dipasang. Memulai ulang…",
+    "quit": "Keluar",
+    "skip": "Lewati (perangkat tepercaya)",
+    "error": "Pembaruan gagal: {{message}}",
+    "error_generic": "Pembaruan gagal. Silakan coba lagi."
+  },
+  "tray": {
+    "quick_access": "Akses Cepat",
+    "smooth_scrolling": "Gulir Halus",
+    "start_with_windows": "Mulai bersama Windows",
+    "start_with_macos": "Mulai saat Login",
+    "start_with_system": "Mulai dengan sistem",
+    "start_minimized": "Mulai terminimalisasi",
+    "actions": "Aksi",
+    "open_settings": "Buka Pengaturan",
+    "excluded_apps": "Aplikasi Dikecualikan",
+    "open_log": "Buka File Log",
+    "quit": "Keluar SmoothScroll",
+    "status_on": "AKTIF",
+    "status_off": "NONAKTIF",
+    "profile_label": "Profil",
+    "profile_default": "Bawaan (global)",
+    "profile_disable": "Nonaktifkan untuk aplikasi ini",
+    "profile_disabled": "Dinonaktifkan",
+    "profile_manage": "Kelola profil…",
+    "current_app": {
+      "heading": "Aplikasi saat ini",
+      "category": "Kategori: {{category}}",
+      "profile": "Profil",
+      "default": "Bawaan",
+      "disabled": "Dinonaktifkan (pass-through)",
+      "disable_for_this_app": "Nonaktifkan penghalusan untuk aplikasi ini",
+      "smoothing_on": "Penghalusan aktif",
+      "smoothing_off": "Penghalusan dinonaktifkan"
+    }
+  },
+  "onboarding": {
+    "skip": "Lewati",
+    "back": "Kembali",
+    "next": "Berikutnya",
+    "finish": "Bagus — selesai",
+    "step1": {
+      "title": "Apa yang biasanya Anda lakukan?",
+      "subtitle": "Kami akan memilih default cerdas untuk pekerjaan Anda."
+    },
+    "step2": {
+      "title": "Bagaimana rasa yang Anda inginkan?",
+      "subtitle": "Pilih rasa awal. Anda dapat menyetel ulang nanti."
+    },
+    "step3": {
+      "title": "Coba dulu",
+      "subtitle": "Scroll area di bawah. Kalau terasa pas, selesaikan."
+    },
+    "use_case": {
+      "Reader": {
+        "label": "Pembaca",
+        "help": "Artikel, PDF, halaman panjang."
+      },
+      "Coder": {
+        "label": "Pemrogram",
+        "help": "VS Code, JetBrains, terminal."
+      },
+      "Designer": {
+        "label": "Desainer",
+        "help": "Photoshop, Figma, editor video."
+      },
+      "General": {
+        "label": "Umum",
+        "help": "Campuran segalanya."
+      }
+    },
+    "feel": {
+      "Glide": {
+        "label": "Meluncur",
+        "help": "Lambat, gaya mac, halus."
+      },
+      "Balanced": {
+        "label": "Seimbang",
+        "help": "Default yang disarankan."
+      },
+      "Snappy": {
+        "label": "Tegas",
+        "help": "Cepat dengan sedikit inersia."
+      }
+    }
+  },
+  "error_boundary": {
+    "title": "Terjadi kesalahan",
+    "description": "Terjadi kesalahan tak terduga. Aplikasi akan mencoba untuk melanjutkan.",
+    "show_details": "Tampilkan detail teknis",
+    "reload": "Muat ulang",
+    "report": "Laporkan",
+    "email_subject": "[SmoothScroll] UI Error Report",
+    "unknown_error": "Kesalahan tidak dikenal",
+    "no_stack": "Tidak ada jejak tumpukan"
+  }
+}

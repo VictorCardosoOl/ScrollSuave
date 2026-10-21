@@ -1,0 +1,604 @@
+{
+  "app": {
+    "title": "SmoothScroll",
+    "tagline_on": "Cuộn mượt đang bật",
+    "tagline_off": "Đang dùng cuộn gốc của hệ thống"
+  },
+  "section": {
+    "scrolling": "Cuộn",
+    "animation": "Hoạt ảnh",
+    "direction": "Hướng",
+    "behavior": "Hành vi",
+    "excluded_apps": "Ứng dụng loại trừ",
+    "monitor_profiles": "Hồ sơ màn hình",
+    "profiles": "Hồ sơ cuộn",
+    "app_profiles": "Cuộn theo ứng dụng",
+    "language": "Ngôn ngữ",
+    "theme": "Giao diện",
+    "touchpad": "Touchpad chính xác",
+    "game_mode": "Chế độ game",
+    "about": "Giới thiệu",
+    "advanced_scroll": "Cuộn nâng cao"
+  },
+  "sidebar": {
+    "tabs_aria": "Tab cài đặt"
+  },
+  "permission": {
+    "title": "Cần quyền Trợ năng",
+    "body": "SmoothScroll cần quyền Accessibility để bắt sự kiện cuộn chuột và phát lại với hiệu ứng mượt. Mở System Settings → Privacy & Security → Accessibility và bật SmoothScroll.",
+    "macos_subtitle": "SmoothScroll cần quyền Trợ năng",
+    "macos_body": "Mở Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Trợ năng rồi bật SmoothScroll. Điều này cho phép SmoothScroll ghi nhận và làm mượt các sự kiện con lăn chuột của bạn.",
+    "windows_subtitle": "SmoothScroll cần quyền Trợ năng",
+    "open": "Yêu cầu quyền",
+    "check_now": "Tôi vừa cấp xong — kiểm tra ngay",
+    "checking": "Đang kiểm tra…",
+    "still_denied": "Vẫn chưa được cấp. Hãy chắc chắn SmoothScroll đã BẬT trong System Settings.",
+    "polling": "Đang theo dõi quyền. Tôi sẽ tự tiếp tục khi được cấp.",
+    "linux_checking": "Đang kiểm tra yêu cầu hệ thống…",
+    "linux_retry": "Kiểm tra lại sau khi thiết lập",
+    "linux_retry_hint": "Sau khi chạy các lệnh ở trên, hãy nhấn 'Kiểm tra lại'",
+    "linux_uinput_title": "Yêu cầu quyền truy cập",
+    "linux_uinput_body": "SmoothScroll cần quyền truy cập /dev/uinput để làm mượt cuộn.\n\nChạy các lệnh sau và đăng xuất:\n\n  sudo gpasswd -a $USER input\n  sudo bash -c 'echo \"KERNEL==\\\"uinput\\\", GROUP=\\\"input\\\", MODE=\\\"0660\\\", OPTIONS+=\\\"static_node=uinput\\\"\" > /etc/udev/rules.d/99-smoothscroll.rules'\n  sudo udevadm control --reload-rules\n\nSau khi đăng nhập lại, khởi động lại SmoothScroll.",
+    "linux_uinput_hint": "Sau khi chạy các lệnh trên, đăng xuất và đăng nhập lại, sau đó khởi động lại SmoothScroll.",
+    "linux_uinput_subtitle": "SmoothScroll cần quyền truy cập /dev/uinput",
+    "linux_wayland_subtitle": "Đang chạy trên Wayland - cần quyền truy cập uinput",
+    "linux_x11_subtitle": "Đang chạy trên X11",
+    "linux_flatpak_title": "SmoothScroll không hỗ trợ Flatpak",
+    "linux_flatpak_subtitle": "SmoothScroll không thể chạy trong sandbox Flatpak",
+    "linux_flatpak_body": "Flatpak sandbox chặn truy cập /dev/uinput cần thiết cho việc chặn cuộn. Vui lòng cài đặt SmoothScroll từ .deb hoặc .AppImage.",
+    "linux_flatpak_hint": "Vui lòng cài đặt SmoothScroll từ .deb hoặc .AppImage.",
+    "platform_error": "Không thể kiểm tra trạng thái nền tảng. Vui lòng khởi động lại SmoothScroll.",
+    "session_label": "Phiên:",
+    "wayland_hint": "Wayland có thể cần thiết lập thêm"
+  },
+  "feel": {
+    "anim": {
+      "snappy": "tức thì",
+      "balanced": "cân bằng",
+      "glide": "lướt nhẹ",
+      "dreamy": "êm đềm"
+    },
+    "step": {
+      "fine": "tinh tế",
+      "standard": "tiêu chuẩn",
+      "bold": "đậm",
+      "huge": "khổng lồ"
+    },
+    "accel": {
+      "flat": "phẳng",
+      "gentle": "nhẹ nhàng",
+      "responsive": "linh hoạt",
+      "aggressive": "mạnh mẽ"
+    }
+  },
+  "cheatsheet": {
+    "title": "Phím tắt",
+    "toggle": "Hiện / ẩn bảng phím tắt này",
+    "toggle_alt": "Tương tự — phím thay thế",
+    "toggle_smoothing": "Bật/tắt cuộn mượt",
+    "close": "Đóng hộp thoại / bảng này",
+    "tab": "Di chuyển focus giữa các ô",
+    "space_slider": "Chuyển giá trị slider (khi đang focus)",
+    "arrows": "Điều chỉnh slider từng bước",
+    "hint": "Bấm ? ở bất cứ đâu để mở bảng này"
+  },
+  "whatsnew": {
+    "title": "Có gì mới",
+    "dismiss": "Đã hiểu",
+    "version_label": "Phiên bản {{version}}",
+    "tagline": "Đây là những thay đổi kể từ lần bạn mở SmoothScroll trước.",
+    "view_changelog": "Xem changelog đầy đủ",
+    "section_added": "Đã thêm",
+    "section_fixed": "Đã sửa",
+    "section_performance": "Hiệu năng",
+    "section_changed": "Thay đổi",
+    "minor_fixes_only": "Một số sửa lỗi và cải thiện nhỏ."
+  },
+  "backup": {
+    "title": "Sao lưu & phục hồi",
+    "description": "Xuất cài đặt ra file JSON hoặc khôi phục từ bản sao lưu. Hữu ích khi chuyển sang máy mới.",
+    "export": "Xuất cài đặt",
+    "import": "Nhập cài đặt",
+    "exported_to": "Đã xuất cài đặt vào {{path}}",
+    "export_error": "Không xuất được cài đặt.",
+    "imported": "Đã nhập cài đặt. Đang tải lại…",
+    "import_error": "Không đọc được file sao lưu. Hãy chắc chắn file được xuất từ SmoothScroll.",
+    "confirm_import": "Việc nhập sẽ ghi đè cài đặt hiện tại. Tiếp tục?"
+  },
+  "apppicker": {
+    "title": "Chọn ứng dụng",
+    "search": "Tìm ứng dụng đang chạy…",
+    "empty": "Không có kết quả. Thử tên khác.",
+    "loading": "Đang tải danh sách ứng dụng…",
+    "refresh": "Tải lại"
+  },
+  "onboarding_intro": {
+    "title": "Chào mừng đến với SmoothScroll",
+    "body": "Chỉ trong dưới một phút, bánh xe chuột của bạn sẽ mượt như nhung. Chọn một lựa chọn bên dưới.",
+    "just_smooth": "Cứ làm mượt thôi (khuyên dùng)",
+    "guided": "Tinh chỉnh giúp tôi (3 bước nhanh)",
+    "skip": "Bỏ qua — tôi sẽ thiết lập sau"
+  },
+  "stats": {
+    "title": "Thống kê của bạn (chỉ trên máy)",
+    "description": "Các số liệu này nằm trên máy của bạn. Không có gì được tải lên.",
+    "sessions": "Số phiên",
+    "using_for": "Đã dùng",
+    "reset": "Đặt lại thống kê",
+    "confirm_reset": "Việc này sẽ xoá toàn bộ thống kê lưu trên máy. Tiếp tục?",
+    "today": "Thống kê cuộn hôm nay",
+    "distance": "Quãng đường",
+    "active_time": "Hoạt động",
+    "notches": "Nấc",
+    "top_apps": "Ứng dụng hàng đầu",
+    "peak_velocity": "Vận tốc đỉnh",
+    "profile_switches": "Lượt đổi hồ sơ",
+    "notches_sec": "nấc/giây"
+  },
+  "battery": {
+    "low_hint": "Pin yếu. Cuộn mượt tiêu tốn một chút CPU — bạn có thể tạm tắt nếu cần."
+  },
+  "tabs": {
+    "scroll": {
+      "label": "Cuộn",
+      "title": "Cuộn",
+      "description": "Bật cuộn, tinh chỉnh bước cuộn, easing, hướng và giao diện."
+    },
+    "devices": {
+      "label": "Thiết bị",
+      "title": "Thiết bị nhập",
+      "description": "Làm mượt bàn phím và touchpad."
+    },
+    "advanced": {
+      "label": "Nâng cao",
+      "title": "Nâng cao",
+      "description": "Cửa sổ tăng tốc, tỉ lệ đuôi, phím bổ trợ chính xác và tự cuộn ở mép."
+    },
+    "apps": {
+      "label": "Ứng dụng",
+      "title": "Theo ứng dụng",
+      "description": "Profile và loại trừ riêng cho từng ứng dụng."
+    },
+    "behavior": {
+      "label": "Hành vi",
+      "title": "Hành vi",
+      "description": "Hành vi ứng dụng, phím tắt và giảm chuyển động."
+    },
+    "about": {
+      "label": "Thông tin",
+      "title": "Thông tin",
+      "description": "Phiên bản, cập nhật và log."
+    },
+    "gamemode": {
+      "label": "Chế độ game",
+      "title": "Chế độ game",
+      "description": "Tự động tắt cuộn mượt cho các game đã biết."
+    },
+    "stats": {
+      "label": "Thống kê",
+      "title": "Thống kê cuộn",
+      "description": "Phân tích cuộn hàng ngày và chi tiết theo ứng dụng."
+    }
+  },
+  "presets": {
+    "slow": "Chậm",
+    "default": "Mặc định",
+    "fast": "Nhanh",
+    "snappy": "Nhanh tức thì",
+    "mac_like": "Kiểu Mac",
+    "linear": "Tuyến tính",
+    "currently": "Đang dùng: {{preset}}"
+  },
+  "settings": {
+    "step_size": {
+      "title": "Bước cuộn",
+      "desc": "Số pixel mỗi nấc lăn chuột"
+    },
+    "anim_time": {
+      "title": "Thời gian hoạt ảnh",
+      "desc": "Mỗi lần cuộn kéo dài bao lâu"
+    },
+    "max_velocity": {
+      "title": "Vận tốc tối đa",
+      "desc": "Tốc độ cuộn tối đa trước khi gia tốc đạt đỉnh"
+    },
+    "accel_max": {
+      "title": "Tăng tốc tối đa",
+      "desc": "Giới hạn hệ số tăng tốc"
+    },
+    "tail_ratio": {
+      "title": "Tỉ lệ đuôi/đầu",
+      "desc": "Số càng lớn, đường cong giảm tốc càng dốc"
+    },
+    "easing_toggle": {
+      "title": "Easing mượt",
+      "desc": "Áp dụng đường cong easing cho mỗi lần cuộn"
+    },
+    "easing_curve": {
+      "title": "Đường cong easing",
+      "desc": "Hình dạng của đường cong giảm tốc",
+      "preview": "Xem trước",
+      "ExponentialOut": "Exponential Out (mặc định)",
+      "CubicOut": "Suy giảm bậc ba",
+      "QuinticOut": "Suy giảm bậc năm",
+      "Linear": "Tuyến tính"
+    },
+    "reverse_wheel": {
+      "title": "Đảo hướng",
+      "desc": "Đảo hướng cuộn (kiểu tự nhiên)"
+    },
+    "horizontal_smoothness": {
+      "title": "Làm mượt con lăn ngang",
+      "desc": "Áp dụng làm mượt cho tín hiệu ngang vật lý hoặc con lăn nghiêng"
+    },
+    "shift_wheel_conversion": {
+      "title": "Chuyển Shift + con lăn thành cuộn ngang",
+      "desc": "Gán lại rõ ràng Shift + con lăn dọc thành cuộn ngang"
+    },
+    "wheel_output_mode": {
+      "title": "Tương thích con lăn",
+      "desc": "Chọn xung mượt, từng nấc cuộn nguyên hoặc tín hiệu gốc",
+      "smooth": "Xung mượt",
+      "notches": "Giữ nguyên từng nấc cuộn",
+      "raw": "Gốc/thô"
+    },
+    "preserve_wheel_shortcuts": {
+      "title": "Giữ nguyên phím tắt con lăn của ứng dụng",
+      "desc": "Làm mượt các thao tác con lăn Ctrl, Shift, Alt mà không đổi phím tắt"
+    },
+    "horizontal_invert": {
+      "title": "Đảo chiều cuộn ngang",
+      "desc": "Đảo chiều cuộn ngang"
+    },
+    "smooth_zoom": {
+      "title": "Zoom mượt",
+      "desc": "Áp dụng smoothing cho zoom Ctrl+Wheel trong các app thiết kế"
+    },
+    "zoom_invert": {
+      "title": "Đảo chiều zoom",
+      "desc": "Cuộn lên để thu nhỏ"
+    },
+    "global_hotkey": {
+      "title": "Phím tắt toàn cục",
+      "desc": "Nhấn tổ hợp đã chọn ở bất kỳ đâu để bật/tắt cuộn mượt"
+    },
+    "hotkey_accelerator": {
+      "title": "Tổ hợp phím tắt",
+      "desc": "Nhấn vào ô và bấm tổ hợp phím bạn muốn",
+      "press": "Bấm tổ hợp phím…",
+      "empty": "Bấm để ghi",
+      "aria": "Ô nhập tổ hợp phím tắt",
+      "saved": "Đã lưu phím tắt"
+    },
+    "start_with_os": {
+      "title": "Khởi động cùng Windows",
+      "desc": "Tự chạy SmoothScroll khi đăng nhập"
+    },
+    "start_minimized": {
+      "title": "Khởi động ẩn xuống khay",
+      "desc": "Ẩn cửa sổ cài đặt khi khởi chạy"
+    },
+    "theme": {
+      "title": "Giao diện",
+      "desc": "Sáng, tối hoặc theo hệ thống",
+      "Light": "Sáng",
+      "Dark": "Tối",
+      "System": "Theo hệ thống"
+    },
+    "auto_disable_windows_apps": {
+      "title": "Tự tắt trong các ứng dụng Windows",
+      "desc": "Tạm dừng cuộn mượt trong các ứng dụng Windows tích hợp sẵn đã có cuộn mượt riêng. SmoothScroll sẽ tự tiếp tục khi bạn chuyển sang ứng dụng khác."
+    },
+    "force_enable_all": {
+      "title": "Buộc bật mượt cho mọi ứng dụng",
+      "desc": "Ghi đè chế độ tự tắt cho các ứng dụng gốc của Windows"
+    },
+    "reduce_motion": {
+      "title": "Tôn trọng Giảm chuyển động của hệ thống",
+      "desc": "Khi hệ thống yêu cầu giảm chuyển động, cuộn sẽ tức thì thay vì mượt",
+      "auto": "Tự động (theo hệ thống)",
+      "always": "Luôn tức thì",
+      "never": "Luôn mượt",
+      "status_on": "Giảm chuyển động hệ thống: BẬT",
+      "status_off": "Giảm chuyển động hệ thống: TẮT"
+    },
+    "reset_to_default": "Đặt về mặc định",
+    "touchpad": {
+      "detected": "Đã phát hiện",
+      "source": {
+        "Wheel": "Chuột thường",
+        "HighResWheel": "Chuột độ phân giải cao",
+        "Touchpad": "Touchpad chính xác"
+      },
+      "enable": {
+        "title": "Cuộn touchpad mượt",
+        "desc": "Tắt để dùng hành vi touchpad gốc của ứng dụng."
+      },
+      "pixel_multiplier": {
+        "title": "Hệ số pixel",
+        "desc": "Điều chỉnh delta pixel thô từ touchpad"
+      },
+      "acceleration": {
+        "title": "Hệ số gia tốc",
+        "desc": "Khuếch đại cú vuốt nhanh. 0 để tắt gia tốc."
+      }
+    },
+    "zoom_sensitivity": {
+      "title": "Độ nhạy thu phóng",
+      "desc": "Điều chỉnh tốc độ thu phóng Ctrl+Wheel"
+    }
+  },
+  "excluded": {
+    "empty": "Chưa có ứng dụng nào bị loại trừ. Cuộn mượt được áp dụng ở mọi nơi.",
+    "add": "Thêm ứng dụng",
+    "remove_aria": "Xoá {{name}}",
+    "added": "Đã thêm {{name}} vào danh sách loại trừ",
+    "removed": "Đã xoá {{name}} khỏi danh sách loại trừ",
+    "dialog": {
+      "title": "Loại trừ một ứng dụng",
+      "desc": "Chọn ứng dụng đang chạy hoặc nhập tên process (không kèm .exe).",
+      "filter": "Lọc…",
+      "manual": "Hoặc nhập tên process…",
+      "manual_button": "Thêm",
+      "cancel": "Hủy",
+      "scanning": "Đang quét process…",
+      "no_match": "Không có process phù hợp."
+    }
+  },
+  "profiles": {
+    "description": "Cài đặt cuộn tuỳ chỉnh để gán cho từng ứng dụng cụ thể.",
+    "empty": "Chưa có hồ sơ tuỳ chỉnh. Tạo một hồ sơ để tinh chỉnh hành vi cuộn theo từng ứng dụng.",
+    "create": "Tạo hồ sơ",
+    "created": "Đã tạo hồ sơ \"{{name}}\"",
+    "deleted": "Đã xoá hồ sơ \"{{name}}\"",
+    "saved": "Đã lưu hồ sơ \"{{name}}\"",
+    "delete_confirm": "Xoá hồ sơ \"{{name}}\"?",
+    "delete_confirm_desc": "Hồ sơ sẽ bị xoá vĩnh viễn. Các ứng dụng đang dùng phải được gỡ trước.",
+    "delete": "Xoá",
+    "name_required": "Tên hồ sơ là bắt buộc",
+    "edit_aria": "Chỉnh sửa {{name}}",
+    "delete_aria": "Xoá {{name}}",
+    "edit_title": "Chỉnh sửa hồ sơ: {{name}}",
+    "assigned_to": "Đang dùng cho {{count}} ứng dụng",
+    "assigned_to_plural": "Đang dùng cho {{count}} ứng dụng",
+    "unassigned": "Chưa gán cho ứng dụng nào",
+    "create_dialog": {
+      "title": "Tạo hồ sơ",
+      "desc": "Đặt tên cho hồ sơ mới. Bạn sẽ chỉnh sửa cài đặt ở bước tiếp theo.",
+      "placeholder": "VD: Nhanh, Kiểu Mac, Đọc chậm"
+    },
+    "field": {
+      "name": "Tên hồ sơ",
+      "name_desc": "Tên hiển thị trong danh sách ứng dụng"
+    },
+    "suggest": {
+      "title": "Gợi ý cho {{category}}",
+      "disable": "Tắt làm mượt",
+      "custom_preset": "Hồ sơ tuỳ chỉnh ({{step}}px, {{ms}}ms)",
+      "use": "Dùng gợi ý",
+      "pick_manually": "Tự chọn"
+    },
+    "apply_preset": "Áp dụng preset…",
+    "apply_preset_confirm_title": "Thay thế cài đặt hiện tại?",
+    "apply_preset_confirm_body": "Hành động này sẽ ghi đè kích thước bước, thời gian hiệu ứng, vận tốc tối đa và gia tốc tối đa.",
+    "apply_preset_confirm": "Thay thế",
+    "preset": "Áp dụng preset",
+    "preset_desc": "Ghi đè cảm giác cuộn bằng preset một chạm. Tinh chỉnh thêm bằng các thanh trượt bên dưới."
+  },
+  "app_profiles": {
+    "description": "Chọn cách SmoothScroll hoạt động trong từng ứng dụng. Gán hồ sơ cho ứng dụng trên một màn hình sẽ thắng gán cho cả ứng dụng; gán cho cả ứng dụng thắng gán cho màn hình; gán cho màn hình thắng cài đặt chung.",
+    "empty": "Chưa có ghi đè theo ứng dụng. Mọi ứng dụng đang dùng cài đặt chung.",
+    "assign": "Gán ứng dụng",
+    "assigned": "{{name}} → {{profile}}",
+    "removed": "Đã xoá ghi đè cho {{name}}",
+    "remove_aria": "Xoá ghi đè cho {{name}}",
+    "disabled": "Tắt (giữ nguyên hệ thống)",
+    "unknown_profile": "Hồ sơ không xác định",
+    "dialog": {
+      "title": "Gán hồ sơ cho ứng dụng",
+      "desc": "Chọn hồ sơ muốn dùng, sau đó chọn ứng dụng để gán.",
+      "select_profile": "Hồ sơ áp dụng",
+      "select_monitor": "Màn hình",
+      "all_monitors": "Tất cả màn hình"
+    }
+  },
+  "monitor_profiles": {
+    "description": "Gán hồ sơ cuộn cho từng màn hình. Khi chuyển sang màn hình khác, SmoothScroll sẽ tự động chuyển theo.",
+    "global_default": "Mặc định chung"
+  },
+  "game_mode": {
+    "auto_disable": "Tự tắt khi chơi game",
+    "status_label": "Trạng thái",
+    "status_active": "🎮 Đang hoạt động — đã tạm dừng cuộn mượt",
+    "status_inactive": "Không hoạt động",
+    "known_games": "Danh sách game",
+    "search_placeholder": "Tìm game hoặc nhập tên .exe…",
+    "loading": "Đang quét ứng dụng…",
+    "empty_state": "Không thấy? Nhập tên .exe rồi nhấn Enter."
+  },
+  "errors": {
+    "autostart_failed": "Không thể thay đổi cài đặt tự khởi động",
+    "hotkey_toggle_failed": "Không thể bật/tắt phím tắt",
+    "hotkey_save_failed": "Không thể lưu tổ hợp phím tắt",
+    "excluded_add_failed": "Không thể thêm ứng dụng vào danh sách loại trừ",
+    "excluded_remove_failed": "Không thể xoá ứng dụng khỏi danh sách loại trừ",
+    "profile_create_failed": "Không thể tạo hồ sơ",
+    "profile_in_use": "Không thể xoá: hồ sơ đang được dùng cho {{count}} ứng dụng",
+    "profile_in_use_plural": "Không thể xoá: hồ sơ đang được dùng cho {{count}} ứng dụng",
+    "app_profile_assign_failed": "Không thể gán hồ sơ cho ứng dụng",
+    "app_profile_remove_failed": "Không thể xoá ghi đè ứng dụng",
+    "save_failed": "Lưu cài đặt thất bại. Thay đổi vẫn còn trong bộ nhớ nhưng sẽ không được lưu.",
+    "save_ok_hotkey_failed": "Đã lưu cài đặt, nhưng không thể đăng ký phím tắt toàn cục: {{error}}",
+    "profile_update_failed": "Không thể lưu hồ sơ",
+    "profile_delete_failed": "Không thể xóa hồ sơ"
+  },
+  "language": {
+    "select_label": "Ngôn ngữ hiển thị",
+    "en": "English",
+    "vi": "Tiếng Việt",
+    "zh": "中文",
+    "fr": "Français",
+    "de": "Deutsch",
+    "hi": "हिन्दी",
+    "id": "Indonesia",
+    "it": "Italiano",
+    "ja": "日本語",
+    "ko": "한국어",
+    "pt-BR": "Português (Brasil)",
+    "es": "Español",
+    "tr": "Türkçe",
+    "ru": "Русский"
+  },
+  "common": {
+    "loading_settings": "Đang tải cài đặt…",
+    "load_failed": "Không tải được cài đặt: {{error}}",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "add": "Thêm",
+    "close": "Đóng",
+    "load_failed_generic": "Không tải được cài đặt. Vui lòng thử lại."
+  },
+  "about": {
+    "version": "Phiên bản",
+    "author": "Tác giả",
+    "open_logs": "Mở thư mục log",
+    "rerun_setup": "Chạy lại trình hướng dẫn",
+    "homepage": "Trang chủ",
+    "homepage_url": "https://github.com/VictorCardosoOl/ScrollSuave",
+    "updates": "Cập nhật",
+    "check_now": "Kiểm tra ngay",
+    "checking": "Đang kiểm tra…",
+    "up_to_date": "Bạn đang dùng phiên bản mới nhất.",
+    "update_available": "Có bản mới: v{{version}}",
+    "install_now": "Cài đặt ngay",
+    "downloading": "Đang tải… {{pct}}%",
+    "ready_to_restart": "Đã cài đặt. Khởi động lại để áp dụng.",
+    "restart_now": "Khởi động lại",
+    "beta_badge_label": "BETA",
+    "beta_badge_tooltip": "Bản macOS chưa được ký số và chạy trên kênh beta cho đến khi có chứng chỉ Apple Developer ID.",
+    "show_release_notes": "Xem ghi chú phát hành",
+    "update_check_failed": "Không thể kiểm tra bản cập nhật. Vui lòng thử lại.",
+    "update_install_failed": "Không thể cài đặt bản cập nhật. Vui lòng thử lại."
+  },
+  "support": {
+    "title": "Ủng hộ dự án",
+    "description": "Cảm ơn bạn đã dùng SmoothScroll. Nếu thấy hữu ích, bạn có thể mời mình một ly cà phê:",
+    "buy_me_a_coffee": "Mời cà phê (Buy me a coffee)",
+    "or_bank_transfer": "Hoặc chuyển khoản trực tiếp:",
+    "bank_account": "Số tài khoản",
+    "bank_name": "Ngân hàng",
+    "copy_account": "Sao chép số tài khoản",
+    "copied_toast": "Đã sao chép số tài khoản",
+    "copy_failed": "Không sao chép được. Số tài khoản: {{account}}",
+    "qr_load_failed": "Không tải được mã QR",
+    "qr_zoom_title": "Quét để chuyển khoản",
+    "qr_alt": "Mã VietQR để chuyển khoản",
+    "donate_button": "Nhấn vào đây để Donate",
+    "bank_vietnam": "Ngân hàng Việt Nam"
+  },
+  "forced_update": {
+    "title": "Bắt buộc cập nhật",
+    "description": "Đã có phiên bản mới. Bạn cần cập nhật SmoothScroll để tiếp tục sử dụng. (Hiện tại: v{{current}} → Mới: v{{latest}})",
+    "unknown_version": "?",
+    "notes_heading": "Có gì mới",
+    "install": "Tải & cài đặt",
+    "downloading": "Đang tải… {{pct}}%",
+    "downloading_btn": "Đang tải…",
+    "installed_btn": "Đã cài đặt",
+    "restarting": "Đã cài đặt xong. Đang khởi động lại…",
+    "quit": "Thoát app",
+    "skip": "Bỏ qua (máy tin cậy)",
+    "error": "Cập nhật thất bại: {{message}}",
+    "error_generic": "Cập nhật thất bại. Vui lòng thử lại."
+  },
+  "tray": {
+    "quick_access": "Truy cập nhanh",
+    "smooth_scrolling": "Cuộn mượt",
+    "start_with_windows": "Khởi động cùng Windows",
+    "start_with_macos": "Khởi động cùng hệ thống",
+    "start_with_system": "Khởi động cùng hệ thống",
+    "start_minimized": "Khởi động ẩn",
+    "actions": "Thao tác",
+    "open_settings": "Mở cài đặt",
+    "excluded_apps": "Ứng dụng loại trừ",
+    "open_log": "Mở file log",
+    "quit": "Thoát SmoothScroll",
+    "status_on": "BẬT",
+    "status_off": "TẮT",
+    "profile_label": "Hồ sơ",
+    "profile_default": "Mặc định (global)",
+    "profile_disable": "Tắt cho ứng dụng này",
+    "profile_disabled": "Đã tắt",
+    "profile_manage": "Quản lý hồ sơ…",
+    "current_app": {
+      "heading": "Ứng dụng hiện tại",
+      "category": "Loại: {{category}}",
+      "profile": "Hồ sơ",
+      "default": "Mặc định",
+      "disabled": "Tắt (giữ nguyên hệ thống)",
+      "disable_for_this_app": "Tắt làm mượt cho ứng dụng này",
+      "smoothing_on": "Làm mượt đang bật",
+      "smoothing_off": "Làm mượt đang tắt"
+    }
+  },
+  "onboarding": {
+    "skip": "Bỏ qua",
+    "back": "Quay lại",
+    "next": "Tiếp",
+    "finish": "Tốt rồi — hoàn tất",
+    "step1": {
+      "title": "Bạn thường dùng máy để làm gì?",
+      "subtitle": "Chúng tôi sẽ chọn cài đặt phù hợp cho công việc của bạn."
+    },
+    "step2": {
+      "title": "Bạn muốn cảm giác cuộn thế nào?",
+      "subtitle": "Chọn cảm giác khởi đầu. Bạn có thể tinh chỉnh sau."
+    },
+    "step3": {
+      "title": "Thử ngay",
+      "subtitle": "Cuộn vùng bên dưới. Nếu thấy ổn, hãy hoàn tất."
+    },
+    "use_case": {
+      "Reader": {
+        "label": "Đọc",
+        "help": "Bài viết, PDF, trang dài."
+      },
+      "Coder": {
+        "label": "Lập trình",
+        "help": "VS Code, JetBrains, terminal."
+      },
+      "Designer": {
+        "label": "Thiết kế",
+        "help": "Photoshop, Figma, video editor."
+      },
+      "General": {
+        "label": "Chung",
+        "help": "Tổng hợp mọi thứ."
+      }
+    },
+    "feel": {
+      "Glide": {
+        "label": "Lướt nhẹ",
+        "help": "Chậm, kiểu Mac, mượt mà."
+      },
+      "Balanced": {
+        "label": "Cân bằng",
+        "help": "Mặc định khuyên dùng."
+      },
+      "Snappy": {
+        "label": "Tức thì",
+        "help": "Nhanh, ít quán tính."
+      }
+    }
+  },
+  "error_boundary": {
+    "title": "Đã xảy ra lỗi",
+    "description": "Đã xảy ra lỗi không mong muốn. Ứng dụng sẽ cố tiếp tục hoạt động.",
+    "show_details": "Hiện chi tiết kỹ thuật",
+    "reload": "Tải lại",
+    "report": "Báo cáo",
+    "email_subject": "[SmoothScroll] UI Error Report",
+    "unknown_error": "Lỗi không xác định",
+    "no_stack": "Không có dấu vết ngăn xếp"
+  }
+}
