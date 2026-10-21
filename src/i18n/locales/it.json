@@ -186,6 +186,7 @@
     "fast": "Veloce",
     "snappy": "Reattivo",
     "mac_like": "Stile Mac",
+    "gsap": "GSAP",
     "linear": "Lineare",
     "currently": "Attualmente: {{preset}}"
   },

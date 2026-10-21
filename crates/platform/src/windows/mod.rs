@@ -32,7 +32,7 @@ pub use hotkey::WindowsHotkey;
 pub use mouse_hook::WindowsMouseHook;
 pub use process_query::WindowsProcessQuery;
 pub use text_input_detector::is_focus_in_text_input;
-pub use timer::HighResTimerGuard;
+pub use timer::{boost_current_thread_priority, HighResTimerGuard};
 pub use wheel_emitter::{
     diagnose_native_plan, NativePlanDiagnostics, PlanError, WindowsWheelEmitter,
 };

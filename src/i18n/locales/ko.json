@@ -186,6 +186,7 @@
     "fast": "빠름",
     "snappy": "민첩",
     "mac_like": "맥 스타일",
+    "gsap": "GSAP",
     "linear": "선형",
     "currently": "현재: {{preset}}"
   },

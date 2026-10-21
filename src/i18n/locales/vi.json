@@ -186,6 +186,7 @@
     "fast": "Nhanh",
     "snappy": "Nhanh tức thì",
     "mac_like": "Kiểu Mac",
+    "gsap": "GSAP",
     "linear": "Tuyến tính",
     "currently": "Đang dùng: {{preset}}"
   },

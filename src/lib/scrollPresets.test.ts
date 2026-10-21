@@ -1,42 +1,58 @@
 import { describe, expect, it } from "vitest";
 import { PRESETS, ORDER, activePreset, type PresetKey } from "./scrollPresets";
 
-const EXPECTED_VALUES: Record<PresetKey, Record<string, number>> = {
+const EXPECTED_VALUES: Record<PresetKey, Record<string, unknown>> = {
   slow: {
     step_size_px: 80,
     animation_time_ms: 600,
     max_velocity: 10,
     acceleration_max: 4,
+    engine_timing: "windows",
   },
   default: {
     step_size_px: 144,
     animation_time_ms: 220,
     max_velocity: 20,
     acceleration_max: 10,
+    engine_timing: "windows",
   },
   fast: {
     step_size_px: 160,
     animation_time_ms: 280,
     max_velocity: 30,
     acceleration_max: 10,
+    engine_timing: "windows",
   },
   snappy: {
     step_size_px: 200,
     animation_time_ms: 200,
     max_velocity: 40,
     acceleration_max: 14,
+    engine_timing: "windows",
   },
   mac_like: {
     step_size_px: 100,
     animation_time_ms: 500,
     max_velocity: 15,
     acceleration_max: 6,
+    engine_timing: "windows",
+  },
+  gsap: {
+    step_size_px: 185,
+    animation_time_ms: 680,
+    max_velocity: 22,
+    acceleration_max: 10,
+    tail_to_head_ratio: 5,
+    animation_easing: true,
+    easing_mode: "ExponentialOut",
+    engine_timing: "gsap",
   },
   linear: {
     step_size_px: 120,
     animation_time_ms: 360,
     max_velocity: 5,
     acceleration_max: 1,
+    engine_timing: "windows",
   },
 };
 
@@ -54,6 +70,7 @@ describe("scrollPresets", () => {
       "fast",
       "snappy",
       "mac_like",
+      "gsap",
       "linear",
     ]);
   });

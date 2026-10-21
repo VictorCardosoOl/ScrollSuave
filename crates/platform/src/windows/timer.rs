@@ -5,6 +5,9 @@
 #![cfg(windows)]
 
 use windows_sys::Win32::Media::{timeBeginPeriod, timeEndPeriod};
+use windows_sys::Win32::System::Threading::{
+    GetCurrentThread, SetThreadPriority, THREAD_PRIORITY_HIGHEST,
+};
 
 pub struct HighResTimerGuard {
     period_ms: u32,
@@ -26,5 +29,13 @@ impl Drop for HighResTimerGuard {
         unsafe {
             let _ = timeEndPeriod(self.period_ms);
         }
+    }
+}
+
+/// Elevate the calling thread to `THREAD_PRIORITY_HIGHEST` so the 120fps
+/// scroll engine is never delayed by background CPU load.
+pub fn boost_current_thread_priority() {
+    unsafe {
+        let _ = SetThreadPriority(GetCurrentThread(), THREAD_PRIORITY_HIGHEST);
     }
 }

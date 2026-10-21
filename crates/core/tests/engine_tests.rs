@@ -1271,3 +1271,42 @@ fn windows_direction_reversal_pays_signed_total() {
     }
     assert_eq!(total, 0); // +144 and −144 px, exactly
 }
+
+#[test]
+fn gsap_up_and_down_are_exact_mirror_images() {
+    let mut s = AppSettings::default();
+    s.engine_timing = EngineTiming::Gsap;
+    s.step_size_px = 185;
+    s.animation_time_ms = 680;
+    s.acceleration_max = 10;
+    s.max_velocity = 22.0;
+    let eff = EffectiveSettings::from_settings(&s);
+
+    let mut up_eng = SmoothScrollEngine::new();
+    let mut down_eng = SmoothScrollEngine::new();
+
+    on_wheel(&mut up_eng, 120, 1000, &eff);
+    on_wheel(&mut up_eng, 120, 1060, &eff);
+
+    on_wheel(&mut down_eng, -120, 1000, &eff);
+    on_wheel(&mut down_eng, -120, 1060, &eff);
+
+    let mut up_pulses = Vec::new();
+    let mut down_pulses = Vec::new();
+
+    for _ in 0..120 {
+        let u = vertical_units(up_eng.step(1000.0 / 120.0, &eff));
+        let d = vertical_units(down_eng.step(1000.0 / 120.0, &eff));
+        assert_eq!(u, -d, "up and down pulses must be exact opposites on every frame");
+        up_pulses.push(u);
+        down_pulses.push(d);
+    }
+
+    let total_up: i32 = up_pulses.iter().sum();
+    let total_down: i32 = down_pulses.iter().sum();
+    assert!(total_up > 300, "expected smooth multi-frame travel, got {total_up}");
+    assert_eq!(total_up, -total_down);
+    // Verify smooth physical ramp-up (first frame does not dump everything)
+    assert!(up_pulses[0] < 30, "first frame should ramp up smoothly, got {}", up_pulses[0]);
+    assert!(up_pulses[2] >= up_pulses[0], "velocity should build up over initial frames");
+}

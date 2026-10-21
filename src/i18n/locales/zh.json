@@ -186,6 +186,7 @@
     "fast": "快速",
     "snappy": "极速",
     "mac_like": "Mac 风格",
+    "gsap": "GSAP",
     "linear": "线性",
     "currently": "当前：{{preset}}"
   },

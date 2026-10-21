@@ -186,6 +186,7 @@
     "fast": "Cepat",
     "snappy": "Tegas",
     "mac_like": "Gaya Mac",
+    "gsap": "GSAP",
     "linear": "Linier",
     "currently": "Saat ini: {{preset}}"
   },

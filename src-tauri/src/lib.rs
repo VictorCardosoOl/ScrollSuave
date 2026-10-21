@@ -44,9 +44,9 @@ pub fn run() {
     let initial_rm = platform.accessibility.reduce_motion_enabled();
 
     let refresh_hz = platform.display.primary_refresh_rate_hz();
-    let frame_ms = 1000.0 / refresh_hz as f64;
+    let frame_ms = 1000.0 / (refresh_hz.max(120) as f64);
     tracing::info!("Display refresh rate: {refresh_hz}Hz, frame interval: {frame_ms:.2}ms");
-    let timer_period: u32 = if refresh_hz <= 75 { 2 } else { 1 };
+    let timer_period: u32 = 1;
 
     #[cfg(windows)]
     let window_geom: Arc<dyn smoothscroll_platform::traits::WindowGeometry> =
@@ -146,6 +146,12 @@ pub fn run() {
     // without scheduling an unconditional startup rewrite. Schema migration,
     // when needed, is persisted synchronously by the path-aware loader.
     app_state.apply_loaded_settings(loaded_settings.clone());
+
+    // Ensure OS autostart registration matches the configured `start_with_os` setting
+    // (e.g. after first install, portable move, or installer upgrade).
+    if let Err(e) = app_state.autostart.set(loaded_settings.start_with_os) {
+        tracing::warn!(error = %e, "failed to sync autostart on startup");
+    }
 
     let engine_thread = EngineThread::spawn(app_state.clone(), frame_ms);
     edge_scroll_thread::spawn(app_state.clone());

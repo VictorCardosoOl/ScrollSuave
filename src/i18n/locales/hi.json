@@ -186,6 +186,7 @@
     "fast": "तेज़",
     "snappy": "तीव्र",
     "mac_like": "Mac-शैली",
+    "gsap": "GSAP",
     "linear": "रेखीय",
     "currently": "वर्तमान: {{preset}}"
   },

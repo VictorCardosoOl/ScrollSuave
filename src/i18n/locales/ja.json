@@ -186,6 +186,7 @@
     "fast": "速い",
     "snappy": "キビキビ",
     "mac_like": "Macライク",
+    "gsap": "GSAP",
     "linear": "リニア",
     "currently": "現在：{{preset}}"
   },

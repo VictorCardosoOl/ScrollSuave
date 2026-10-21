@@ -50,6 +50,7 @@ pub enum EngineTiming {
     Windows,
     #[default]
     Legacy,
+    Gsap,
 }
 
 pub const CURRENT_SETTINGS_SCHEMA_VERSION: u32 = 3;
@@ -447,7 +448,7 @@ impl Default for AppSettings {
             horizontal_invert: false,
             reverse_wheel_direction: false,
             direction_sync_enabled: false,
-            start_with_os: false,
+            start_with_os: true,
             start_minimized: true,
             language: "pt-BR".to_string(),
             theme: ThemeMode::System,

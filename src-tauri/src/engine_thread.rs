@@ -62,6 +62,8 @@ impl Drop for EngineThread {
 
 #[allow(unused_assignments)]
 fn worker(state: Arc<AppState>, frame_ms: f64) {
+    #[cfg(windows)]
+    smoothscroll_platform::windows::boost_current_thread_priority();
     let mut last_frame = Instant::now();
 
     loop {
@@ -98,8 +100,12 @@ fn worker(state: Arc<AppState>, frame_ms: f64) {
         }
 
         let now = Instant::now();
-        let dt_ms = now.saturating_duration_since(last_frame).as_secs_f64() * 1000.0;
-        let dt_ms = dt_ms.max(1.0);
+        let raw_dt_ms = now.saturating_duration_since(last_frame).as_secs_f64() * 1000.0;
+        let dt_ms = if raw_dt_ms < 0.5 {
+            scroll_frame_ms(frame_ms)
+        } else {
+            raw_dt_ms.min(scroll_frame_ms(frame_ms) * 2.5)
+        };
         last_frame = now;
 
         let eff = state.effective.load_full();
@@ -108,12 +114,14 @@ fn worker(state: Arc<AppState>, frame_ms: f64) {
         // The worker already sleeps on the Condvar while no work exists.
         // Every active scroll frame therefore uses the display-derived
         // interval, including the first frame after a long idle.
+        let target_ms = scroll_frame_ms(frame_ms);
         let elapsed = now.elapsed().as_secs_f64() * 1000.0;
-        let sleep_ms = scroll_frame_ms(frame_ms) - elapsed;
-        if sleep_ms > 0.5 {
-            thread::sleep(Duration::from_micros((sleep_ms * 1000.0) as u64));
-        } else {
-            thread::yield_now();
+        let sleep_ms = target_ms - elapsed;
+        if sleep_ms > 1.8 {
+            thread::sleep(Duration::from_micros(((sleep_ms - 1.2) * 1000.0) as u64));
+        }
+        while now.elapsed().as_secs_f64() * 1000.0 < target_ms {
+            std::hint::spin_loop();
         }
     }
 }

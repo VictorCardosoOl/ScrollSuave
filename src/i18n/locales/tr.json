@@ -186,6 +186,7 @@
     "fast": "Hızlı",
     "snappy": "Çevik",
     "mac_like": "Mac tarzı",
+    "gsap": "GSAP",
     "linear": "Doğrusal",
     "currently": "Şu an: {{preset}}"
   },

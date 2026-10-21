@@ -11,6 +11,7 @@ export type ThemeMode = "Light" | "Dark" | "System";
 export type RespectReduceMotion = "Auto" | "Always" | "Never";
 export type ShiftWheelBehavior = "Preserve" | "ConvertToHorizontal";
 export type WheelOutputMode = "SmoothPulses" | "PreserveWholeNotches" | "Raw";
+export type EngineTiming = "windows" | "legacy" | "gsap";
 
 export interface ModifierPassthrough {
   ctrl: boolean;
@@ -78,6 +79,7 @@ export interface AppSettings {
   hotkey_accelerator: string;
   show_tray_icon_state: boolean;
   excluded_apps: string[];
+  engine_timing?: EngineTiming;
   profiles: ScrollProfile[];
   app_profiles: Record<string, string>;
   game_mode_enabled: boolean;

@@ -187,6 +187,10 @@ pub fn save_settings<R: tauri::Runtime>(
         e.to_string()
     })?;
 
+    if let Err(e) = state.autostart.set(clamped.start_with_os) {
+        tracing::warn!(error = %e, "failed to sync autostart after save_settings");
+    }
+
     state.commit_settings(clamped.clone());
     state.enabled.store(clamped.enabled, Ordering::Relaxed);
     state.engine_signal.signal();
