@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { Check, Ban, Globe } from "lucide-react";
 import { useSettingsStore } from "@/stores/settingsStore";
+import { DISABLED_PROFILE_ID } from "@/lib/utils";
 
 interface Props {
   processName: string;
@@ -122,14 +123,14 @@ export function ProfilePickerPopover({
       <button
         type="button"
         role="option"
-        aria-selected={selectedProfileId === "__disabled__"}
+        aria-selected={selectedProfileId === DISABLED_PROFILE_ID}
         className="tray-profile-option"
         disabled={isApplying}
-        onClick={() => apply("__disabled__")}
+        onClick={() => apply(DISABLED_PROFILE_ID)}
       >
         <Ban className="h-4 w-4" />
         <span>{t("tray.profile_disable")}</span>
-        {selectedProfileId === "__disabled__" && (
+        {selectedProfileId === DISABLED_PROFILE_ID && (
           <Check className="ml-auto h-4 w-4" />
         )}
       </button>

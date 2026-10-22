@@ -187,12 +187,7 @@ export const tauri = {
     invoke<null>("set_hotkey_accelerator", { accelerator }),
 
   listRunningProcesses: () => invoke<ProcessInfo[]>("list_running_processes"),
-  addExcludedApp: (name: string) =>
-    invoke<null>("add_excluded_app", { name }),
-  removeExcludedApp: (name: string) =>
-    invoke<null>("remove_excluded_app", { name }),
 
-  getAutostart: () => invoke<boolean>("get_autostart"),
   setAutostart: (enabled: boolean) =>
     invoke<null>("set_autostart", { enabled }),
   changeLanguage: (lang: string) =>
@@ -208,12 +203,14 @@ export const tauri = {
 
   openTrayPanel: () => invoke<null>("open_tray_panel"),
   closeTrayPanel: () => invoke<null>("close_tray_panel"),
+  resizeTrayPanel: (width: number, height: number) =>
+    invoke<null>("resize_tray_panel", { width, height }),
+  resizeForUpdate: () => invoke<null>("resize_for_update"),
+  restoreWindowSize: () => invoke<null>("restore_window_size"),
   showMainWindow: () => invoke<null>("show_main_window"),
-  navigateTo: (section: string) => invoke<null>("navigate_to", { section }),
   quitApp: () => invoke<null>("quit_app"),
 
   // Profile management
-  listProfiles: () => invoke<ScrollProfile[]>("list_profiles"),
   createProfile: (name: string) => invoke<ScrollProfile>("create_profile", { name }),
   updateProfile: (profile: ScrollProfile) => invoke<null>("update_profile", { profile }),
   deleteProfile: (profileId: string) => invoke<null>("delete_profile", { profileId }),

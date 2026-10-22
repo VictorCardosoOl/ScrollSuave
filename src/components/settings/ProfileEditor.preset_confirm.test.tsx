@@ -95,6 +95,18 @@ describe("ProfileEditor dirty preset confirmation", () => {
     await user.click(screen.getByRole("button", { name: "common.save" }));
 
     await waitFor(() => expect(mocks.updateProfile).toHaveBeenCalledTimes(1));
-    expect(mocks.updateProfile).toHaveBeenCalledWith({ ...profile, ...PRESETS.snappy });
+    const {
+      step_size_px,
+      animation_time_ms,
+      max_velocity,
+      acceleration_max,
+    } = PRESETS.snappy;
+    expect(mocks.updateProfile).toHaveBeenCalledWith({
+      ...profile,
+      step_size_px,
+      animation_time_ms,
+      max_velocity,
+      acceleration_max,
+    });
   });
 });

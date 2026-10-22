@@ -34,9 +34,11 @@ function GameModeSectionInner() {
   const [catalogLoading, setCatalogLoading] = useState(false);
 
   useEffect(() => {
-    tauri.getGameModeStatus().then(setActive);
+    void tauri.getGameModeStatus().then(setActive).catch(() => undefined);
     const unlistenPromise = listen<boolean>("game-mode-changed", (e) => setActive(e.payload));
-    return () => { unlistenPromise.then((u) => u()); };
+    return () => {
+      void unlistenPromise.then((u) => u()).catch(() => undefined);
+    };
   }, []);
 
   // Icons for known games not covered by the bundled map. Backend caches by
@@ -123,10 +125,23 @@ function GameModeSectionInner() {
       setNewGame("");
       return;
     }
-    await tauri.addKnownGame(trimmed);
-    patch({ game_mode_known_apps: [...fields.game_mode_known_apps, trimmed] });
-    setNewGame("");
-    setPickerOpen(false);
+    try {
+      await tauri.addKnownGame(trimmed);
+      patch({ game_mode_known_apps: [...fields.game_mode_known_apps, trimmed] });
+      setNewGame("");
+      setPickerOpen(false);
+    } catch {
+      // ignore backend failure
+    }
+  };
+
+  const removeGame = async (name: string) => {
+    try {
+      await tauri.removeKnownGame(name);
+      patch({ game_mode_known_apps: fields.game_mode_known_apps.filter((x) => x !== name) });
+    } catch {
+      // ignore backend failure
+    }
   };
 
   return (
@@ -154,12 +169,13 @@ function GameModeSectionInner() {
                 <GameIcon name={g} iconUrl={backendIcons[g]} />
                 {g}
                 <button
+                  type="button"
+                  aria-label={t("app_profiles.remove_aria", { name: g })}
                   className="text-muted-foreground hover:text-foreground"
-                  onClick={async () => {
-                    await tauri.removeKnownGame(g);
-                    patch({ game_mode_known_apps: fields.game_mode_known_apps.filter((x) => x !== g) });
-                  }}
-                >×</button>
+                  onClick={() => void removeGame(g)}
+                >
+                  ×
+                </button>
               </span>
             ))}
           </div>

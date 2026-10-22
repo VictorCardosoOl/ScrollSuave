@@ -10,10 +10,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useSettingsStore } from "@/stores/settingsStore";
+import { DISABLED_PROFILE_ID } from "@/lib/utils";
 import { AppProfileAssignDialog, type MonitorChoice } from "./AppProfileAssignDialog";
 import { toast } from "@/components/ui/toast";
-
-const DISABLED_PROFILE_ID = "__disabled__";
 
 /** One row of the assignments list: an app-wide binding, or one scoped to a monitor. */
 interface BindingRow {

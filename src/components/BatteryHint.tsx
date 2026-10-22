@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BatteryLow, BatteryFull } from "lucide-react";
+import { BatteryLow } from "lucide-react";
 
 interface BatteryManager extends EventTarget {
   level: number;
@@ -67,11 +67,7 @@ export function BatteryHint() {
       aria-live="polite"
       className="flex items-center gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300"
     >
-      {low ? (
-        <BatteryLow className="h-3.5 w-3.5 shrink-0" />
-      ) : (
-        <BatteryFull className="h-3.5 w-3.5 shrink-0" />
-      )}
+      <BatteryLow className="h-3.5 w-3.5 shrink-0" />
       <span>{t("battery.low_hint")}</span>
     </div>
   );

@@ -4,7 +4,11 @@ import { open as openUrl } from "@tauri-apps/plugin-shell";
 import { Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { tauri } from "@/lib/tauri";
-import { parseChangelog, type ChangelogEntry } from "@/lib/changelogParser";
+import {
+  compareNumeric,
+  parseChangelog,
+  type ChangelogEntry,
+} from "@/lib/changelogParser";
 import rawChangelog from "@/lib/CHANGELOG.md?raw";
 
 const STORAGE_KEY = "ss.whatsnew.lastSeenVersion";
@@ -30,7 +34,7 @@ export function WhatsNewModal() {
       if (!v || cancelled) return;
       setVersion(v);
       const last = localStorage.getItem(STORAGE_KEY);
-      const isNewVersion = last == null || compareVersions(v, last) > 0;
+      const isNewVersion = last == null || compareNumeric(v, last) > 0;
       if (isNewVersion || manualTrigger) {
         setOpen(true);
       }
@@ -145,15 +149,4 @@ export function WhatsNewModal() {
       </div>
     </div>
   );
-}
-
-function compareVersions(a: string, b: string): number {
-  const pa = a.split(".").map((n) => parseInt(n, 10) || 0);
-  const pb = b.split(".").map((n) => parseInt(n, 10) || 0);
-  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
-    const da = pa[i] ?? 0;
-    const db = pb[i] ?? 0;
-    if (da !== db) return da - db;
-  }
-  return 0;
 }

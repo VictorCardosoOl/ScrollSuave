@@ -5,6 +5,9 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/// Sentinel profile ID representing "SmoothScroll disabled for this app".
+export const DISABLED_PROFILE_ID = "__disabled__";
+
 /// Mirror of Rust `AppSettings::canonicalize_process_name`: trim, strip a
 /// trailing ".exe", collapse whitespace, lowercase. `app_profiles` keys are
 /// stored canonical, so frontend lookups must canonicalize too.

@@ -122,9 +122,10 @@ fn payout_frac(u: f64, params: &PayoutParams, eased: bool) -> f64 {
     }
 }
 
-/// Easing only helps when windows overlap AND the window/gap ratio is not
-/// (nearly) an integer — otherwise the constant rate is already flat and
-/// easing only adds ripple. Band 0.08 is the measured optimum (see spec §5.2).
+/// Easing helps when a window is isolated (first message or no overlap) OR when
+/// windows overlap AND the window/gap ratio is not (nearly) an integer —
+/// otherwise the constant rate is already flat and easing only adds ripple.
+/// Band 0.08 is the measured optimum (see spec §5.2).
 pub fn payout_ease_for(gap_ms: f64, window_ms: f64) -> bool {
     if !(window_ms > 0.0) {
         return false;
@@ -200,8 +201,8 @@ mod tests {
 
     #[test]
     fn payout_ease_for_matches_the_measured_band() {
-        assert!(!payout_ease_for(0.0, 200.0));      // first message: constant rate
-        assert!(!payout_ease_for(250.0, 200.0));    // no overlap
+        assert!(payout_ease_for(0.0, 200.0));       // first message: eased
+        assert!(payout_ease_for(250.0, 200.0));     // no overlap: eased
         assert!(!payout_ease_for(100.0, 200.0));    // ratio exactly 2: already flat
         assert!(payout_ease_for(150.0, 200.0));     // ratio 1.33: overlapping, eased
         assert!(!payout_ease_for(200.0 / 1.05, 200.0)); // |1.05 − 1| = 0.05 < 0.08 band

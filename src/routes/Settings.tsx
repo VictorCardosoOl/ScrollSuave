@@ -19,7 +19,6 @@ import { GameModeSection } from "@/components/settings/GameModeSection";
 import { AboutSection } from "@/components/settings/AboutSection";
 import { SupportSection } from "@/components/settings/SupportSection";
 import { BackupSection } from "@/components/settings/BackupSection";
-// import { StatsTab } from "@/components/settings/StatsTab";  // Hidden until analytics feature is ready
 import { TabContent } from "@/components/settings/TabContent";
 import { OnboardingWizard } from "@/components/onboarding/OnboardingWizard";
 import { CheatSheetOverlay } from "@/components/CheatSheetOverlay";
@@ -188,16 +187,6 @@ export function SettingsPage() {
               <BehaviorSection />
             </TabContent>
           )}
-
-          {/* Stats tab hidden until analytics feature is ready */}
-          {/* {tab === "stats" && (
-            <TabContent
-              title={t("tabs.stats.title")}
-              description={t("tabs.stats.description")}
-            >
-              <StatsTab />
-            </TabContent>
-          )} */}
 
           {tab === "about" && (
             <TabContent

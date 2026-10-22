@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Keyboard, X } from "lucide-react";
+import { IS_MAC } from "@/lib/platform";
 
 /**
  * Keyboard cheat sheet — toggled by `?` (or Cmd/Ctrl+/). Lists global
@@ -37,10 +38,7 @@ export function CheatSheetOverlay() {
 
   if (!open) return null;
 
-  const isMac =
-    typeof navigator !== "undefined" &&
-    /Mac|iPhone|iPad/.test(navigator.userAgent);
-  const mod = isMac ? "⌘" : "Ctrl";
+  const mod = IS_MAC ? "⌘" : "Ctrl";
 
   const rows: { keys: string[]; label: string }[] = [
     { keys: ["?"], label: t("cheatsheet.toggle") },

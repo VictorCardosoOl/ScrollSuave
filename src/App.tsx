@@ -1,5 +1,4 @@
 import { useEffect, useReducer } from "react";
-import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { SettingsPage } from "./routes/Settings";
 import { PermissionGate } from "./components/PermissionGate";
@@ -83,7 +82,9 @@ export default function App() {
   // 4) Resize window for update modal.
   useEffect(() => {
     if (state.kind === "update-required") {
-      void invoke("resize_for_update");
+      void tauri.resizeForUpdate().catch(() => {
+        // ignore
+      });
     }
   }, [state.kind]);
 
@@ -142,7 +143,9 @@ function AppContent({ state, showSplash, dispatch }: AppContentProps) {
           currentVersion={state.currentVersion}
           canSkip={state.trusted}
           onSkip={() => {
-            void invoke("restore_window_size");
+            void tauri.restoreWindowSize().catch(() => {
+              // ignore
+            });
             dispatch({ type: "UPDATE_SKIPPED" });
           }}
         />

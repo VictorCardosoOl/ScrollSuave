@@ -35,13 +35,13 @@ interface RawEntry {
 function findAllEntries(raw: string): RawEntry[] {
   const lines = raw.split(/\r?\n/);
   const entries: RawEntry[] = [];
-  for (const line of lines) {
+  for (const [index, line] of lines.entries()) {
     const m = HEADER_RE.exec(line);
     if (m) {
       entries.push({
         version: m[1],
         date: m[3] ?? null,
-        startLine: lines.indexOf(line),
+        startLine: index,
       });
     }
   }
@@ -56,7 +56,7 @@ function stripPreRelease(version: string): string {
 }
 
 /** Numeric semver compare (1.10 > 1.9); lexical compares get that wrong. */
-function compareNumeric(a: string, b: string): number {
+export function compareNumeric(a: string, b: string): number {
   const pa = a.split(".").map((n) => parseInt(n, 10) || 0);
   const pb = b.split(".").map((n) => parseInt(n, 10) || 0);
   for (let i = 0; i < Math.max(pa.length, pb.length); i++) {

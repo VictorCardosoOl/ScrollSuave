@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/select";
 import { tauri } from "@/lib/tauri";
 import type { RespectReduceMotion } from "@/lib/tauri";
+import { IS_LINUX } from "@/lib/platform";
 import { useSettingsStore, useBehaviorFields } from "@/stores/settingsStore";
 import { HotkeyRecorderInput } from "@/components/HotkeyRecorderInput";
 import { SettingRow } from "./SettingRow";
@@ -21,7 +22,6 @@ function BehaviorSectionInner() {
   const { t } = useTranslation();
   const fields = useBehaviorFields();
   const patch = useSettingsStore((s) => s.patch);
-  const [hotkeyError, setHotkeyError] = useState<string | null>(null);
   const [osReduceMotion, setOsReduceMotion] = useState<boolean>(false);
 
   useEffect(() => {
@@ -50,7 +50,6 @@ function BehaviorSectionInner() {
   };
 
   const onHotkeyEnabledChange = async (next: boolean) => {
-    setHotkeyError(null);
     patch({ enable_global_hotkey: next });
     try {
       await tauri.setHotkeyEnabled(next);
@@ -61,7 +60,6 @@ function BehaviorSectionInner() {
   };
 
   const onHotkeyCommit = async (accel: string) => {
-    setHotkeyError(null);
     const previous = fields.hotkey_accelerator;
     patch({ hotkey_accelerator: accel });
     try {
@@ -81,8 +79,6 @@ function BehaviorSectionInner() {
     patch({ force_enable_all_apps: next });
   };
 
-  const isLinux = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
-
   return (
     <Card>
       <CardHeader>
@@ -90,67 +86,62 @@ function BehaviorSectionInner() {
       </CardHeader>
       <CardContent className="divide-y">
         {/* Hide on Linux — no Windows apps to auto-disable */}
-        {!isLinux && (
-        <>
-        <SettingRow
-          htmlFor="force-enable-all-apps"
-          title={t("settings.force_enable_all.title")}
-          description={t("settings.force_enable_all.desc")}
-        >
-          <Switch
-            id="force-enable-all-apps"
-            checked={fields.force_enable_all_apps}
-            onCheckedChange={onForceEnableAllApps}
-          />
-        </SettingRow>
-        <SettingRow
-          htmlFor="auto-disable-windows-apps"
-          title={t("settings.auto_disable_windows_apps.title")}
-          description={t("settings.auto_disable_windows_apps.desc")}
-        >
-          <Switch
-            id="auto-disable-windows-apps"
-            checked={fields.auto_disable_windows_apps}
-            onCheckedChange={onAutoDisableWindowsApps}
-          />
-        </SettingRow>
-        </>
+        {!IS_LINUX && (
+          <>
+            <SettingRow
+              htmlFor="force-enable-all-apps"
+              title={t("settings.force_enable_all.title")}
+              description={t("settings.force_enable_all.desc")}
+            >
+              <Switch
+                id="force-enable-all-apps"
+                checked={fields.force_enable_all_apps}
+                onCheckedChange={onForceEnableAllApps}
+              />
+            </SettingRow>
+            <SettingRow
+              htmlFor="auto-disable-windows-apps"
+              title={t("settings.auto_disable_windows_apps.title")}
+              description={t("settings.auto_disable_windows_apps.desc")}
+            >
+              <Switch
+                id="auto-disable-windows-apps"
+                checked={fields.auto_disable_windows_apps}
+                onCheckedChange={onAutoDisableWindowsApps}
+              />
+            </SettingRow>
+          </>
         )}
 
         {/* Global hotkey — hidden on Linux (X11 hotkey support unreliable) */}
-        {!isLinux && (
-        <>
-        <SettingRow
-          htmlFor="hotkey-toggle"
-          title={t("settings.global_hotkey.title")}
-          description={t("settings.global_hotkey.desc")}
-        >
-          <Switch
-            id="hotkey-toggle"
-            checked={fields.enable_global_hotkey}
-            onCheckedChange={onHotkeyEnabledChange}
-          />
-        </SettingRow>
+        {!IS_LINUX && (
+          <>
+            <SettingRow
+              htmlFor="hotkey-toggle"
+              title={t("settings.global_hotkey.title")}
+              description={t("settings.global_hotkey.desc")}
+            >
+              <Switch
+                id="hotkey-toggle"
+                checked={fields.enable_global_hotkey}
+                onCheckedChange={onHotkeyEnabledChange}
+              />
+            </SettingRow>
 
-        <SettingRow
-          htmlFor="hotkey-accel"
-          title={t("settings.hotkey_accelerator.title")}
-          description={t("settings.hotkey_accelerator.desc")}
-        >
-          <div className="flex flex-col items-end gap-1">
-            <HotkeyRecorderInput
-              value={fields.hotkey_accelerator}
-              onCommit={onHotkeyCommit}
-              disabled={!fields.enable_global_hotkey}
-            />
-            {hotkeyError && (
-              <span className="text-xs text-destructive max-w-[12rem] text-right">
-                {hotkeyError}
-              </span>
-            )}
-          </div>
-        </SettingRow>
-        </>
+            <SettingRow
+              htmlFor="hotkey-accel"
+              title={t("settings.hotkey_accelerator.title")}
+              description={t("settings.hotkey_accelerator.desc")}
+            >
+              <div className="flex flex-col items-end gap-1">
+                <HotkeyRecorderInput
+                  value={fields.hotkey_accelerator}
+                  onCommit={onHotkeyCommit}
+                  disabled={!fields.enable_global_hotkey}
+                />
+              </div>
+            </SettingRow>
+          </>
         )}
 
         <SettingRow

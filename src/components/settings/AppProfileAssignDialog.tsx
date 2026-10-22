@@ -20,10 +20,10 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { tauri, type MonitorInfo, type ProcessInfo, type ProfileSuggestion } from "@/lib/tauri";
+import { DISABLED_PROFILE_ID } from "@/lib/utils";
 import { Plus } from "lucide-react";
 import { useSettingsStore } from "@/stores/settingsStore";
 
-const DISABLED_PROFILE_ID = "__disabled__";
 /** Sentinel for "this binding applies to the app on every monitor". */
 const ALL_MONITORS = "__all__";
 

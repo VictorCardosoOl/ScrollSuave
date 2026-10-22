@@ -32,35 +32,52 @@ export function OnboardingWizard({ onClose }: Props) {
 
   const finish = async () => {
     if (!state.useCase || !state.feel) return;
-    await tauri.applyOnboardingPreset(state.useCase, state.feel);
-    await reload();
+    try {
+      await tauri.applyOnboardingPreset(state.useCase, state.feel);
+      await reload();
+    } catch {
+      // ignore backend failure and close wizard
+    }
     onClose();
   };
 
   // "Just smooth it" — apply General/Balanced default and finish immediately.
   const justSmoothIt = async () => {
-    await tauri.applyOnboardingPreset("General", "Balanced");
-    await reload();
+    try {
+      await tauri.applyOnboardingPreset("General", "Balanced");
+      await reload();
+    } catch {
+      // ignore backend failure and close wizard
+    }
     onClose();
   };
 
   const skip = async () => {
-    await tauri.skipOnboarding();
-    await reload();
+    try {
+      await tauri.skipOnboarding();
+      await reload();
+    } catch {
+      // ignore backend failure and close wizard
+    }
     onClose();
   };
 
   // Intro screen — quick "Why SmoothScroll" before tuning.
   if (!introSeen) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="onboarding-intro-title"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur"
+      >
         <div className="w-[600px] max-w-[90vw] rounded-xl border border-border bg-background p-8 shadow-2xl">
           <div className="mb-6 flex items-center justify-center">
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
               <Sparkles className="h-7 w-7" />
             </div>
           </div>
-          <h2 className="mb-2 text-center text-xl font-semibold">
+          <h2 id="onboarding-intro-title" className="mb-2 text-center text-xl font-semibold">
             {t("onboarding_intro.title")}
           </h2>
           <p className="mx-auto mb-6 max-w-md text-center text-sm text-muted-foreground">
@@ -97,13 +114,22 @@ export function OnboardingWizard({ onClose }: Props) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="onboarding-step-title"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur"
+    >
       <div className="w-[600px] max-w-[90vw] rounded-xl border border-border bg-background p-6 shadow-2xl">
         <header className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold">
+          <h2 id="onboarding-step-title" className="text-lg font-semibold">
             {t(`onboarding.step${state.step}.title`)}
           </h2>
-          <button className="text-xs text-muted-foreground" onClick={skip}>
+          <button
+            type="button"
+            className="text-xs text-muted-foreground"
+            onClick={skip}
+          >
             {t("onboarding.skip")}
           </button>
         </header>
@@ -116,6 +142,8 @@ export function OnboardingWizard({ onClose }: Props) {
             {USE_CASES.map((uc) => (
               <button
                 key={uc}
+                type="button"
+                aria-pressed={state.useCase === uc}
                 onClick={() => dispatch({ type: "set_use_case", value: uc })}
                 className={`block w-full rounded-md border px-3 py-2 text-left text-sm ${
                   state.useCase === uc
@@ -140,6 +168,8 @@ export function OnboardingWizard({ onClose }: Props) {
             {FEELS.map((f) => (
               <button
                 key={f}
+                type="button"
+                aria-pressed={state.feel === f}
                 onClick={() => dispatch({ type: "set_feel", value: f })}
                 className={`block w-full rounded-md border px-3 py-2 text-left text-sm ${
                   state.feel === f

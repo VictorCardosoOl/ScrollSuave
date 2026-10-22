@@ -53,13 +53,12 @@ export function ProfileEditor({ profile, onClose }: Props) {
 
   const applyPreset = (key: PresetKey) => {
     const p = PRESETS[key];
-    setDraft((d) => ({
-      ...d,
+    patch({
       step_size_px: p.step_size_px,
       animation_time_ms: p.animation_time_ms,
       max_velocity: p.max_velocity,
       acceleration_max: p.acceleration_max,
-    }));
+    });
   };
 
   const isPresetActive = (key: PresetKey): boolean => {
@@ -226,7 +225,7 @@ export function ProfileEditor({ profile, onClose }: Props) {
                 max={50}
                 step={1}
                 className="w-48"
-                onValueChange={([v]) => setDraft((d) => ({ ...d, max_velocity: v }))}
+                onValueChange={([v]) => patch({ max_velocity: v })}
               />
             </SettingRow>
 

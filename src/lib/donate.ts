@@ -1,6 +1,4 @@
 export const BMC_URL = "https://buymeacoffee.com/smoothscroll";
-export const POLAR_CHECKOUT_URL = "https://polar.sh/smoothscroll";
-export const LEMON_SQUEEZY_URL = "https://smoothscroll.lemonsqueezy.com/buy";
 export const BANK_CODE = "970454";
 export const BANK_ACCOUNT = "0947890450";
 export const BANK_HOLDER = "NGUYEN QUANG TRUONG";

@@ -9,6 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { tauri, type MonitorInfo, type MonitorProfileEntry } from "@/lib/tauri";
+import { IS_LINUX } from "@/lib/platform";
 import { useSettingsStore } from "@/stores/settingsStore";
 
 function MonitorProfilesInner() {
@@ -26,8 +27,7 @@ function MonitorProfilesInner() {
   if (!settings) return null;
 
   // Only show on Windows (monitors list is empty on other platforms)
-  const isLinux = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
-  if (isLinux || monitors.length === 0) return null;
+  if (IS_LINUX || monitors.length === 0) return null;
 
   const profiles = settings.profiles;
   const monitorProfiles = settings.monitor_profiles;

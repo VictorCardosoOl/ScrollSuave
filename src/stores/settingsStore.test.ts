@@ -359,22 +359,6 @@ describe("settingsStore", () => {
     });
   });
 
-  describe("setStartWithOsFromEvent", () => {
-    beforeEach(async () => {
-      await act(async () => {
-        await useSettingsStore.getState().load();
-      });
-    });
-
-    it("updates start_with_os from event", async () => {
-      await act(async () => {
-        useSettingsStore.getState().setStartWithOsFromEvent(false);
-      });
-
-      expect(useSettingsStore.getState().settings?.start_with_os).toBe(false);
-    });
-  });
-
   describe("profile management", () => {
     beforeEach(async () => {
       await act(async () => {

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { invoke } from "@tauri-apps/api/core";
 import type { Update } from "@tauri-apps/plugin-updater";
 import { Button } from "@/components/ui/button";
 import { tauri } from "@/lib/tauri";
@@ -45,7 +44,9 @@ export function ForcedUpdateModal({ update, currentVersion, canSkip, onSkip }: F
       }
     } catch (e) {
       console.error("forced update install failed", e);
-      void invoke("restore_window_size");
+      void tauri.restoreWindowSize().catch(() => {
+        // ignore
+      });
       setState({ kind: "error" });
     }
   };

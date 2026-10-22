@@ -1,18 +1,16 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { listen } from '@tauri-apps/api/event';
-import { invoke } from '@tauri-apps/api/core';
 import {
   MousePointer2,
-  // Monitor,
   Settings,
   Power,
 } from 'lucide-react';
 import { applyTheme } from '../lib/theme';
 import { useSettingsStore } from '@/stores/settingsStore';
 import { useForegroundApp } from '@/hooks/useForegroundApp';
-import { IS_LINUX /*, IS_MAC */ } from '@/lib/platform';
-import type { AppSettings } from '@/lib/tauri';
+import { IS_LINUX } from '@/lib/platform';
+import { tauri, type AppSettings } from '@/lib/tauri';
 import { Switch } from '@/components/ui/switch';
 import { CurrentAppCard } from './tray/CurrentAppCard';
 import { ProfilePill } from './tray/ProfilePill';
@@ -50,7 +48,18 @@ function MenuItem({
   }
 
   return (
-    <div className={`${rowClass} tray-row-action`} onClick={onClick} role="button" tabIndex={0}>
+    <div
+      className={`${rowClass} tray-row-action`}
+      onClick={onClick}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick?.();
+        }
+      }}
+      role="button"
+      tabIndex={0}
+    >
       {icon && <span className="tray-row-icon">{icon}</span>}
       <span className="tray-row-label">{label}</span>
     </div>
@@ -67,12 +76,9 @@ export function TrayPanel() {
   const setAll = useSettingsStore((s) => s.setAll);
 
   const [enabled, setEnabledState] = useState(false);
-  // HIDDEN: autostart toggle — restore together with the Start-with-OS MenuItem.
-  // const autostart = useSettingsStore((s) => s.settings?.start_with_os ?? false);
-  // const patch = useSettingsStore((s) => s.patch);
 
   useEffect(() => {
-    invoke<boolean>('get_enabled').then(setEnabledState, () => {
+    tauri.getEnabled().then(setEnabledState, () => {
       // ignore
     });
     if (!settings) void load();
@@ -115,12 +121,14 @@ export function TrayPanel() {
       if (roundedH < 50) return;
       lastSentH = roundedH;
       lastSentW = roundedW;
-      void invoke('resize_tray_panel', {
-        width: Math.round(roundedW * window.devicePixelRatio),
-        height: Math.round(roundedH * window.devicePixelRatio),
-      }).catch(() => {
-        // ignore
-      });
+      void tauri
+        .resizeTrayPanel(
+          Math.round(roundedW * window.devicePixelRatio),
+          Math.round(roundedH * window.devicePixelRatio),
+        )
+        .catch(() => {
+          // ignore
+        });
     };
     // ResizeObserver keeps the panel fitted as content changes; the rAF pass
     // below guarantees at least one measurement is reported even if the
@@ -147,23 +155,27 @@ export function TrayPanel() {
 
   const handleSetEnabled = useCallback(async (v: boolean) => {
     setEnabledState(v);
-    await invoke('set_enabled', { enabled: v });
+    await tauri.setEnabled(v).catch(() => {
+      // ignore
+    });
   }, []);
 
-  // HIDDEN: autostart handler — restore together with the Start-with-OS MenuItem.
-  // const handleSetAutostart = useCallback(async (v: boolean) => {
-  //   patch({ start_with_os: v });
-  //   await invoke('set_autostart', { enabled: v });
-  // }, [patch]);
-
   const handleOpenSettings = useCallback(async () => {
-    await invoke('close_tray_panel');
-    await invoke('show_main_window');
+    await tauri.closeTrayPanel().catch(() => {
+      // ignore
+    });
+    await tauri.showMainWindow().catch(() => {
+      // ignore
+    });
   }, []);
 
   const handleQuit = useCallback(async () => {
-    await invoke('close_tray_panel');
-    await invoke('quit_app');
+    await tauri.closeTrayPanel().catch(() => {
+      // ignore
+    });
+    await tauri.quitApp().catch(() => {
+      // ignore
+    });
   }, []);
 
   return (
@@ -203,23 +215,6 @@ export function TrayPanel() {
             onToggle={handleSetEnabled}
             icon={<MousePointer2 className="h-4 w-4" />}
           />
-          {/*
-            HIDDEN: Start with OS toggle — disabled per user request (re-enable by
-            uncommenting the block below).
-          <MenuItem
-            label={
-              IS_LINUX
-                ? t('tray.start_with_system')
-                : IS_MAC
-                  ? t('tray.start_with_macos')
-                  : t('tray.start_with_windows')
-            }
-            toggle
-            checked={autostart}
-            onToggle={handleSetAutostart}
-            icon={<Monitor className="h-4 w-4" />}
-          />
-          */}
         </div>
 
         {/* Divider */}

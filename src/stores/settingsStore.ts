@@ -3,7 +3,7 @@ import { useShallow } from "zustand/react/shallow";
 import i18n from "i18next";
 import { tauri, type AppSettings, type ScrollProfile, type ThemeMode } from "@/lib/tauri";
 import { debounce } from "@/lib/debounce";
-import { canonicalizeProcessName } from "@/lib/utils";
+import { canonicalizeProcessName, DISABLED_PROFILE_ID } from "@/lib/utils";
 import { applyTheme } from "@/lib/theme";
 import { toast } from "@/components/ui/toast";
 
@@ -23,10 +23,6 @@ interface SettingsStore {
    *  the `enabled-changed` event listener so tray/hotkey toggles propagate
    *  into the UI store immediately. */
   setEnabledFromEvent: (enabled: boolean) => void;
-  /** Update only the in-memory `start_with_os` flag without persisting.
-   *  Used by the `settings-changed` event listener so cross-panel toggles
-   *  (Behavior ↔ Tray) stay in sync. */
-  setStartWithOsFromEvent: (start_with_os: boolean) => void;
 
   // Profile management
   createProfile: (name: string) => Promise<ScrollProfile>;
@@ -182,14 +178,6 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
     set({ settings: { ...current, enabled } });
   },
 
-  setStartWithOsFromEvent: (start_with_os) => {
-    const current = get().settings;
-    if (!current) return;
-    if (current.start_with_os === start_with_os) return;
-    persistCounter++;
-    set({ settings: { ...current, start_with_os } });
-  },
-
   createProfile: async (name) => {
     const profile = await tauri.createProfile(name);
     const current = get().settings;
@@ -290,7 +278,7 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
       "WinStore.App.exe",
     ];
     for (const app of NATIVE_SEED) {
-      if (current.app_profiles[canonicalizeProcessName(app)] === "__disabled__") {
+      if (current.app_profiles[canonicalizeProcessName(app)] === DISABLED_PROFILE_ID) {
         try {
           await get().unassignAppProfile(app);
         } catch (e) {

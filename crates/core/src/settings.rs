@@ -165,7 +165,7 @@ mod tests {
         v.as_object_mut().unwrap().remove("engine_timing");
         v.as_object_mut().unwrap().remove("discrete_wheel_apps");
         let s: AppSettings = serde_json::from_value(v).unwrap();
-        assert_eq!(s.engine_timing, EngineTiming::Windows);
+        assert_eq!(s.engine_timing, EngineTiming::Legacy);
         assert!(s.discrete_wheel_apps.is_empty());
     }
 

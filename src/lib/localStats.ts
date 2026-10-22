@@ -58,16 +58,6 @@ export function bumpSession(): LocalStats {
   return next;
 }
 
-export function bumpScrolls(by: number): void {
-  if (by <= 0) return;
-  const s = loadStats();
-  saveStats({
-    ...s,
-    totalScrolls: s.totalScrolls + by,
-    lastSeenAt: Date.now(),
-  });
-}
-
 export function resetStats(): void {
   try {
     localStorage.removeItem(KEY);

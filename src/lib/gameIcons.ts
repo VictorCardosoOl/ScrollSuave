@@ -4,6 +4,7 @@
 // in src/assets/games/ + one entry here. Games absent from this map get their
 // icon extracted on the backend when installed/running, or fall back to a
 // generic gamepad icon.
+import { canonicalizeProcessName } from "@/lib/utils";
 import apexlegends from "@/assets/games/apexlegends.png";
 import ats from "@/assets/games/ats.png";
 import csgo from "@/assets/games/csgo.png";
@@ -65,6 +66,6 @@ const gameIcons: Record<string, string> = {
 };
 
 export function gameIconFor(name: string): string | null {
-  const key = name.trim().replace(/\.exe$/i, "").toLowerCase();
+  const key = canonicalizeProcessName(name);
   return gameIcons[key] ?? null;
 }

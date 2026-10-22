@@ -88,7 +88,19 @@ describe("ProfileEditor preset popover", () => {
 
     await waitFor(() => expect(mocks.updateProfile).toHaveBeenCalledTimes(1));
     const saved = mocks.updateProfile.mock.calls[0][0] as ScrollProfile;
-    expect(saved).toEqual({ ...profile, ...PRESETS.mac_like });
+    const {
+      step_size_px,
+      animation_time_ms,
+      max_velocity,
+      acceleration_max,
+    } = PRESETS.mac_like;
+    expect(saved).toEqual({
+      ...profile,
+      step_size_px,
+      animation_time_ms,
+      max_velocity,
+      acceleration_max,
+    });
     expect(
       Object.keys(saved).filter(
         (key) => saved[key as keyof ScrollProfile] !== profile[key as keyof ScrollProfile],

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { tauri, type AppCategory, type ForegroundAppContext } from "@/lib/tauri";
+import { DISABLED_PROFILE_ID } from "@/lib/utils";
 
 const CATEGORY_ICON: Record<AppCategory, LucideIcon> = {
   Browser: Globe,
@@ -52,7 +53,7 @@ export function CurrentAppCard({ ctx, refresh }: CurrentAppCardProps) {
     if (enabled) {
       await tauri.unassignAppProfile(name).catch(() => { /* ignore */ });
     } else {
-      await tauri.assignAppProfile(name, "__disabled__").catch(() => { /* ignore */ });
+      await tauri.assignAppProfile(name, DISABLED_PROFILE_ID).catch(() => { /* ignore */ });
     }
     await refresh();
   }, [ctx?.process_name, refresh]);

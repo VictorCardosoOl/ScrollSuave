@@ -9,7 +9,7 @@ description = "SmoothScroll — cross-platform smooth scrolling"
 default-run = "smoothscroll-app"
 
 [lib]
-name = "smoothscroll_app"
+name = "smoothscroll_app_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
