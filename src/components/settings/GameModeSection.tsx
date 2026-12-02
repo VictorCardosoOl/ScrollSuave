@@ -130,8 +130,8 @@ function GameModeSectionInner() {
       patch({ game_mode_known_apps: [...fields.game_mode_known_apps, trimmed] });
       setNewGame("");
       setPickerOpen(false);
-    } catch {
-      // ignore backend failure
+    } catch (err) {
+      console.error("Failed to add known game:", err);
     }
   };
 
@@ -139,8 +139,8 @@ function GameModeSectionInner() {
     try {
       await tauri.removeKnownGame(name);
       patch({ game_mode_known_apps: fields.game_mode_known_apps.filter((x) => x !== name) });
-    } catch {
-      // ignore backend failure
+    } catch (err) {
+      console.error("Failed to remove known game:", err);
     }
   };
 

@@ -166,7 +166,7 @@ jobs:
 
       - name: Refresh Cargo.lock
         if: steps.bump.outputs.skipped != 'true'
-        run: cargo update --workspace --offline || cargo update --workspace
+        run: cargo update --workspace --offline
 
       - name: Pull latest, commit + tag + push (rebase-safe)
         if: steps.bump.outputs.skipped != 'true'

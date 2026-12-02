@@ -15,6 +15,17 @@ export interface TrayLabels {
 }
 
 const labels: Record<Locale, TrayLabels> = {
+  pt: {
+    header: 'SmoothScroll',
+    status_on: 'Ativado',
+    status_off: 'Desativado',
+    smooth_scrolling: 'Rolagem Suave',
+    start_with_windows: 'Iniciar com o Windows',
+    open_settings: 'Abrir Configurações',
+    quit: 'Sair',
+    current_app: 'Chrome',
+    reopen: 'Clique para reabrir',
+  },
   en: {
     header: 'SmoothScroll',
     status_on: 'On',
@@ -51,5 +62,5 @@ const labels: Record<Locale, TrayLabels> = {
 }
 
 export function getTrayLabels(locale: Locale): TrayLabels {
-  return labels[locale]
+  return labels[locale] ?? labels.pt
 }

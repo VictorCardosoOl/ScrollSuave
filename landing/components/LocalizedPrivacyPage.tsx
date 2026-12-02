@@ -19,11 +19,11 @@ export function LocalizedPrivacyPage({ locale, dictionary: d }: LocalizedPrivacy
       <BackgroundDotGrid />
       <Navigation locale={locale} pageKind="privacy" />
       <main id="main-content" className="flex-1">
-        <article className="px-4 pt-28 pb-16">
+        <article className="px-5 sm:px-8 pt-28 pb-16">
           <div className="container">
             <div className="mx-auto max-w-3xl">
               <BackToHome locale={locale} label={p?.backToHome ?? 'Back to home'} className="mb-8" />
-              <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-balance">
+              <h1 className="text-[clamp(2rem,5.5vw,3rem)] font-bold tracking-tight text-balance">
                 {p?.title ?? 'Privacy Policy'}
               </h1>
               {p?.subtitle && (

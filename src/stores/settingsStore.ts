@@ -182,6 +182,7 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
     const profile = await tauri.createProfile(name);
     const current = get().settings;
     if (current) {
+      persistCounter++;
       set({ settings: { ...current, profiles: [...current.profiles, profile] } });
     }
     return profile;
@@ -191,6 +192,7 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
     await tauri.updateProfile(profile);
     const current = get().settings;
     if (current) {
+      persistCounter++;
       const profiles = current.profiles.map((p) => (p.id === profile.id ? profile : p));
       set({ settings: { ...current, profiles } });
     }
@@ -200,6 +202,7 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
     await tauri.deleteProfile(profileId);
     const current = get().settings;
     if (current) {
+      persistCounter++;
       const profiles = current.profiles.filter((p) => p.id !== profileId);
       set({ settings: { ...current, profiles } });
     }
@@ -214,6 +217,7 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
     );
     const current = get().settings;
     if (current) {
+      persistCounter++;
       // Backend canonicalizes the key (lowercase, no .exe); mirror that here
       // so optimistic updates land under the same key the backend writes.
       const canonical = canonicalizeProcessName(processName);
@@ -252,6 +256,7 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
     await tauri.unassignAppProfile(processName, deviceName ?? null);
     const current = get().settings;
     if (current) {
+      persistCounter++;
       const canonical = canonicalizeProcessName(processName);
       if (deviceName) {
         const app_monitor_profiles = current.app_monitor_profiles.filter(
@@ -267,8 +272,8 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
   },
 
   cleanupNativeDisabledApps: async () => {
-    const current = get().settings;
-    if (!current || current.auto_disable_windows_apps) return;
+    const initial = get().settings;
+    if (!initial || initial.auto_disable_windows_apps) return;
     const NATIVE_SEED = [
       "Notepad.exe",
       "SystemSettings.exe",
@@ -278,7 +283,8 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
       "WinStore.App.exe",
     ];
     for (const app of NATIVE_SEED) {
-      if (current.app_profiles[canonicalizeProcessName(app)] === DISABLED_PROFILE_ID) {
+      const latest = get().settings;
+      if (latest && latest.app_profiles[canonicalizeProcessName(app)] === DISABLED_PROFILE_ID) {
         try {
           await get().unassignAppProfile(app);
         } catch (e) {

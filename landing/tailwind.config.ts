@@ -1,3 +1,9 @@
+/**
+ * @author Victor Cardoso <https://github.com/VictorCardosoOl>
+ * @provenance vc_f7d89e2a_cunyha_77440146
+ * @brand BRASIL █ ARTE
+ */
+
 import type { Config } from 'tailwindcss'
 import tailwindAnimate from 'tailwindcss-animate'
 
@@ -12,12 +18,41 @@ const config: Config = {
   theme: {
     container: {
       center: true,
-      padding: '2rem',
+      padding: {
+        DEFAULT: '1.5rem',
+        sm: '2rem',
+        lg: '2.5rem',
+        xl: '3rem',
+        '2xl': '3.5rem',
+        '3xl': '4.5rem',
+        '4xl': '6rem',
+      },
       screens: {
-        '2xl': '1400px',
+        sm: '640px',
+        md: '768px',
+        lg: '1024px',
+        xl: '1280px',
+        '2xl': '1536px',
+        '3xl': '1920px',
+        '4xl': '2560px',
       },
     },
     extend: {
+      screens: {
+        '2xl': '1536px',
+        '3xl': '1920px',
+        '4xl': '2560px',
+      },
+      maxWidth: {
+        '8xl': '88rem',
+        '9xl': '96rem',
+        'screen-2xl': '1536px',
+        'screen-3xl': '1920px',
+        'screen-4xl': '2560px',
+        '3xl-screen': '1920px',
+        '4xl-screen': '2560px',
+        cinema: '2200px',
+      },
       colors: {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
@@ -62,22 +97,6 @@ const config: Config = {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
-      fontFamily: {
-        sans: [
-          'ui-sans-serif',
-          'system-ui',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          '"Segoe UI"',
-          'Roboto',
-          '"Helvetica Neue"',
-          'Arial',
-          'sans-serif',
-        ],
-      },
-      letterSpacing: {
-        tight: '-0.02em',
-      },
       keyframes: {
         'accordion-down': {
           from: { height: '0' },
@@ -89,8 +108,8 @@ const config: Config = {
         },
       },
       animation: {
-        'accordion-down': 'accordion-down 200ms cubic-bezier(0.16, 1, 0.3, 1)',
-        'accordion-up': 'accordion-up 200ms cubic-bezier(0.16, 1, 0.3, 1)',
+        'accordion-down': 'accordion-down 0.2s ease-out',
+        'accordion-up': 'accordion-up 0.2s ease-out',
       },
     },
   },

@@ -2,8 +2,8 @@ import { LocalizedFaqPage } from '@/components/LocalizedFaqPage'
 import { getDictionarySync } from '@/lib/i18n/dict'
 import { buildMetadata } from '@/lib/seo/metadata'
 
-export const metadata = buildMetadata('en', 'faq', getDictionarySync('en'))
+export const metadata = buildMetadata('pt', 'faq', getDictionarySync('pt'))
 
 export default function FaqPage() {
-  return <LocalizedFaqPage locale="en" dictionary={getDictionarySync('en')} />
+  return <LocalizedFaqPage locale="pt" dictionary={getDictionarySync('pt')} />
 }

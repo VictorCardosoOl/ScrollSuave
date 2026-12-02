@@ -21,7 +21,21 @@ const REQUIRED_KEYS: readonly (keyof AppSettings)[] = [
 function isValidSettings(value: unknown): value is AppSettings {
   if (!value || typeof value !== "object") return false;
   const obj = value as Record<string, unknown>;
-  return REQUIRED_KEYS.every((k) => k in obj);
+  if (!REQUIRED_KEYS.every((k) => k in obj)) return false;
+  return (
+    typeof obj.step_size_px === "number" &&
+    Number.isFinite(obj.step_size_px) &&
+    typeof obj.animation_time_ms === "number" &&
+    Number.isFinite(obj.animation_time_ms) &&
+    typeof obj.max_velocity === "number" &&
+    Number.isFinite(obj.max_velocity) &&
+    typeof obj.acceleration_max === "number" &&
+    Number.isFinite(obj.acceleration_max) &&
+    typeof obj.tail_to_head_ratio === "number" &&
+    Number.isFinite(obj.tail_to_head_ratio) &&
+    typeof obj.language === "string" &&
+    typeof obj.theme === "string"
+  );
 }
 
 type Status =

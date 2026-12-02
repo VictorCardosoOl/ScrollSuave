@@ -8,7 +8,7 @@ import { SearchIntentGuides } from '@/components/sections/SearchIntentGuides'
 import { intentPageBySlug, intentUrl, type IntentPage } from '@/lib/seo/intent-pages'
 import { INTENT_CONTENT_UPDATED } from '@/lib/seo/intent-links'
 
-const RELEASE_URL = 'https://github.com/quangtruong2003/SmoothScroll/releases/latest'
+const RELEASE_URL = 'https://github.com/VictorCardosoOl/ScrollSuave/releases/latest'
 
 function IntentJsonLd({ page }: { page: IntentPage }) {
   const url = intentUrl(page.slug)
@@ -40,7 +40,7 @@ function IntentJsonLd({ page }: { page: IntentPage }) {
       applicationCategory: 'UtilitiesApplication',
       isAccessibleForFree: true,
       downloadUrl: RELEASE_URL,
-      license: 'https://github.com/quangtruong2003/SmoothScroll/blob/master/LICENSE',
+      license: 'https://github.com/VictorCardosoOl/ScrollSuave/blob/master/LICENSE',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: RELEASE_URL },
     },
     {
@@ -83,15 +83,15 @@ export function IntentLandingPage({ page }: { page: IntentPage }) {
           home page: no translation of this page exists to switch to. */}
       <Navigation locale="en" pageKind="home" />
       <main id="main-content" className="relative flex-1">
-        <section className="container pb-16 pt-28 sm:pb-20">
+        <section className="container px-5 sm:px-8 pb-16 pt-28 sm:pb-20">
           <div className="mx-auto max-w-4xl">
             <BackToHome locale="en" label="Back to home" className="mb-8" />
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary">{page.eyebrow}</p>
-            <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">{page.heading}</h1>
+            <h1 className="max-w-4xl text-[clamp(2rem,5.5vw,3.75rem)] font-bold tracking-tight">{page.heading}</h1>
             <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground sm:text-xl">{page.lead}</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <DownloadCTA label="Download for Windows" />
-              <Link href="/how-it-works/" className="text-sm font-semibold text-primary hover:underline">
+              <DownloadCTA label="Download for Windows" className="w-full sm:w-auto min-h-[48px]" />
+              <Link href="/how-it-works/" className="inline-flex min-h-[44px] items-center py-2 text-sm font-semibold text-primary hover:underline">
                 See how SmoothScroll works →
               </Link>
             </div>
@@ -99,14 +99,14 @@ export function IntentLandingPage({ page }: { page: IntentPage }) {
           </div>
         </section>
 
-        <section className="container pb-14 sm:pb-16">
+        <section className="container px-5 sm:px-8 pb-14 sm:pb-16">
           <div className="mx-auto max-w-4xl rounded-2xl border bg-card/80 p-6 shadow-sm sm:p-8">
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Short answer</p>
             <p className="mt-3 text-lg leading-8">{page.answer}</p>
           </div>
         </section>
 
-        <div className="container pb-8">
+        <div className="container px-5 sm:px-8 pb-8">
           <div className="mx-auto max-w-4xl space-y-14">
             {page.sections.map((section) => (
               <section key={section.title}>

@@ -637,14 +637,6 @@ impl AppSettings {
         "WinStore.App.exe",
     ];
 
-    /// Legacy no-op. Previously seeded `NATIVE_SMOOTH_SEED` into `app_profiles`.
-    /// Kept for backward-compat in case old settings files rely on
-    /// `auto_excluded_seeded`. New behavior is runtime-only via
-    /// `auto_disable_windows_apps`.
-    pub fn seed_native_smooth_excludes(&mut self) {
-        // no-op
-    }
-
     /// True when a process name should be auto-disabled by the built-in
     /// Windows native-smooth list. Both sides are canonicalized so seed
     /// entries like "Notepad.exe" match live process names from
@@ -1114,7 +1106,6 @@ pub fn migrate_raw_settings(
     }
     settings.canonicalize_app_profile_keys_on_load();
     settings.canonicalize_app_monitor_profiles_on_load();
-    settings.seed_native_smooth_excludes();
     settings.clamp();
     settings.settings_schema_version = CURRENT_SETTINGS_SCHEMA_VERSION;
 

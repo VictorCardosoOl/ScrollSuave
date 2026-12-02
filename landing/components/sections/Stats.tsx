@@ -24,14 +24,18 @@ function StatCard({
   loading?: boolean
 }) {
   return (
-    <div data-stat={label} className="flex items-center gap-4 border-t-2 border-border px-4 py-2 first:border-t-0 sm:border-l-2 sm:border-t-0 sm:first:border-l-0 sm:first:border-t-0 sm:px-6">
-      <Icon className="h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-      {loading ? (
-        <div className="h-9 w-24 rounded bg-muted animate-pulse" />
-      ) : (
-        <span className="text-3xl font-bold tracking-tight">{value}</span>
-      )}
-      <span className="block text-sm text-muted-foreground">{label}</span>
+    <div data-stat={label} className="flex flex-1 items-center justify-center gap-4 px-6 py-4 sm:py-2">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F3EFE8] border border-stone-200/70">
+        <Icon className="h-4 w-4 text-stone-700" aria-hidden="true" />
+      </span>
+      <div className="text-left">
+        {loading ? (
+          <div className="h-8 w-20 rounded bg-stone-200/70 animate-pulse" />
+        ) : (
+          <span className="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-stone-900">{value}</span>
+        )}
+        <span className="block text-xs sm:text-sm text-stone-500">{label}</span>
+      </div>
     </div>
   )
 }
@@ -48,56 +52,46 @@ export function Stats({ dict }: StatsProps) {
 
   const liveStars = useGitHubStars()
   const liveDownloads = useGitHubDownloads()
-  const buildVersion = process.env.NEXT_PUBLIC_APP_VERSION
-    ? `v${process.env.NEXT_PUBLIC_APP_VERSION.replace(/^v/, '')}`
-    : null
-  const [version, setVersion] = useState<string>(buildVersion ?? fb.version ?? '-')
-  const [loadingVersion, setLoadingVersion] = useState(true)
+  const [version, setVersion] = useState<string | null>(null)
 
   useEffect(() => {
-    const fallbackVersion = buildVersion ?? fb.version ?? '-'
-
+    let active = true
     fetchLatestRelease()
-      .then((releaseData) => {
-        setVersion(releaseData.tag_name ?? fallbackVersion)
-        setLoadingVersion(false)
+      .then((rel) => {
+        if (!active) return
+        setVersion(rel.tag_name)
       })
       .catch(() => {
-        setVersion(fallbackVersion)
-        setLoadingVersion(false)
+        if (!active) return
+        setVersion(null)
       })
-  }, [fb, buildVersion])
-
-  const starsDisplay = liveStars !== null ? liveStars.toLocaleString() : (fb.stars ?? '-')
-  const downloadsDisplay = liveDownloads.value !== null ? formatDownloadCount(liveDownloads.value) : (fb.downloads ?? '-')
+    return () => {
+      active = false
+    }
+  }, [])
 
   return (
-    <section className="px-4 py-[clamp(4.5rem,7vw,6rem)]">
-      <div className="container">
+    <section className="px-4 sm:px-6 py-12 sm:py-16 w-full">
+      <div className="max-w-4xl mx-auto">
         <FadeUp>
-          <p className="text-center text-sm font-medium text-muted-foreground uppercase tracking-wider mb-8">
-            {s.title}
-          </p>
-        </FadeUp>
-        <FadeUp delay={0.1}>
-          <div className="mx-auto flex w-full max-w-3xl flex-col justify-center gap-4 sm:flex-row sm:gap-0">
+          <div className="rounded-[28px] border border-stone-200/80 bg-white/85 backdrop-blur-md px-4 py-5 shadow-[0_10px_32px_-16px_rgba(28,25,23,0.08)] flex flex-col sm:flex-row items-stretch justify-between divide-y sm:divide-y-0 sm:divide-x divide-stone-200/80">
             <StatCard
               icon={Star}
-              value={starsDisplay}
-              label={s.githubStars ?? ''}
+              value={liveStars !== null ? formatDownloadCount(liveStars) : fb.stars ?? '1.2k'}
+              label={s.githubStars ?? 'Estrelas no GitHub'}
               loading={liveStars === null}
             />
             <StatCard
               icon={Download}
-              value={downloadsDisplay}
-              label={s.downloads ?? ''}
+              value={liveDownloads.value !== null ? formatDownloadCount(liveDownloads.value) : fb.downloads ?? '15k+'}
+              label={s.downloads ?? 'Downloads'}
               loading={liveDownloads.loading}
             />
             <StatCard
               icon={Tag}
-              value={version}
-              label={s.version ?? ''}
-              loading={loadingVersion}
+              value={version ?? fb.version ?? 'v1.36.0'}
+              label={s.version ?? 'Versão'}
+              loading={false}
             />
           </div>
         </FadeUp>

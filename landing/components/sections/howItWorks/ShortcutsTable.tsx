@@ -15,28 +15,51 @@ export function ShortcutsTable({ shortcuts }: ShortcutsTableProps) {
   return (
     <section
       id="shortcuts"
-      className="py-16 sm:py-24 px-4 border-t scroll-mt-24"
+      className="py-16 sm:py-24 px-5 sm:px-8 border-t scroll-mt-24"
     >
       <div className="container max-w-5xl">
         <FadeUp>
           <div className="flex items-center gap-3 mb-3">
-            <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/20">
+            <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/20">
               <Keyboard className="h-5 w-5" />
             </div>
-            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+            <h2 className="text-[clamp(1.75rem,4.5vw,2.5rem)] font-bold tracking-tight">
               {shortcuts.title}
             </h2>
           </div>
         </FadeUp>
         <FadeUp delay={0.05}>
-          <p className="text-lg text-muted-foreground max-w-2xl">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl">
             {shortcuts.subtitle}
           </p>
         </FadeUp>
 
         <FadeUp delay={0.1}>
-          <div className="mt-8 overflow-x-auto rounded-xl border bg-card">
-            <table className="w-full text-sm min-w-[480px]">
+          {/* Layout em Cards para Mobile (< 640px) — sem scroll horizontal */}
+          <ul className="mt-8 space-y-3 sm:hidden" aria-label={shortcuts.title}>
+            {rows.map((row, idx) => (
+              <li
+                key={idx}
+                className="rounded-xl border bg-card p-4 space-y-2.5"
+              >
+                <div className="font-medium text-sm text-foreground">
+                  {row.action}
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-border/60">
+                  <KeysDisplay value={row.keys ?? ''} />
+                  {row.scope && (
+                    <span className="text-xs text-muted-foreground">
+                      {row.scope}
+                    </span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          {/* Tabela Semântica para Tablet & Desktop (>= 640px) */}
+          <div className="hidden sm:block mt-8 overflow-x-auto rounded-xl border bg-card">
+            <table className="w-full text-sm">
               <thead>
                 <tr className="border-b bg-muted/30 text-xs uppercase tracking-wider text-muted-foreground">
                   <th className="text-left font-medium px-4 sm:px-5 py-3">
@@ -45,7 +68,7 @@ export function ShortcutsTable({ shortcuts }: ShortcutsTableProps) {
                   <th className="text-left font-medium px-4 sm:px-5 py-3">
                     {headers.keys}
                   </th>
-                  <th className="text-left font-medium px-4 sm:px-5 py-3 hidden sm:table-cell">
+                  <th className="text-left font-medium px-4 sm:px-5 py-3">
                     {headers.scope}
                   </th>
                 </tr>
@@ -62,7 +85,7 @@ export function ShortcutsTable({ shortcuts }: ShortcutsTableProps) {
                     <td className="px-4 sm:px-5 py-3.5 align-top">
                       <KeysDisplay value={row.keys ?? ''} />
                     </td>
-                    <td className="px-4 sm:px-5 py-3.5 align-top hidden sm:table-cell text-muted-foreground">
+                    <td className="px-4 sm:px-5 py-3.5 align-top text-muted-foreground">
                       {row.scope}
                     </td>
                   </tr>

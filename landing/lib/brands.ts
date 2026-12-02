@@ -10,7 +10,6 @@ const LOCAL = (name: string) => `${BASE}/assets/brand-icons/${name}.svg`
 
 export const BRANDS: Brand[] = [
   { name: 'Windows 11',    slug: 'windows',      src: LOCAL('windows') },
-  { name: 'macOS',         slug: 'apple',        src: LOCAL('apple'),              invertOnDark: true },
   { name: 'Chrome',        slug: 'chrome',       src: LOCAL('chrome') },
   { name: 'Edge',          slug: 'edge',          src: LOCAL('edge') },
   { name: 'Firefox',       slug: 'firefox',      src: LOCAL('firefox') },

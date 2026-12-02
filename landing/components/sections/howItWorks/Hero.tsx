@@ -14,7 +14,7 @@ interface HowItWorksHeroProps {
 
 export function HowItWorksHero({ locale, hero }: HowItWorksHeroProps) {
   return (
-    <section className="relative pt-28 pb-12 px-4 overflow-hidden">
+    <section className="relative pt-28 pb-12 px-5 sm:px-8 overflow-hidden">
       <div className="container max-w-5xl">
         <BackToHome locale={locale} label={hero.backToHome ?? 'Back to home'} className="mb-8" />
 
@@ -24,28 +24,29 @@ export function HowItWorksHero({ locale, hero }: HowItWorksHeroProps) {
           </FadeUp>
 
           <FadeUp delay={0.1}>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05]">
+            <h1 className="text-[clamp(2.1rem,5.5vw,3.75rem)] font-bold tracking-tight leading-[1.05]">
               {hero.title}{' '}
               <span className="text-primary italic">{hero.titleAccent}</span>
             </h1>
           </FadeUp>
 
           <FadeUp delay={0.15}>
-            <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-xl text-muted-foreground leading-relaxed max-w-2xl">
               {hero.subtitle}
             </p>
           </FadeUp>
 
           <FadeUp delay={0.2}>
-            <div className="flex flex-col sm:flex-row gap-3 mt-2">
+            <div className="flex w-full max-w-sm sm:max-w-none flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 mt-2">
               <DownloadCTA
                 label={hero.ctaPrimary ?? 'Download'}
                 variant="brand"
                 size="xl"
+                className="w-full sm:w-auto min-h-[48px]"
               />
               <a
                 href="#shortcuts"
-                className="inline-flex items-center justify-center h-12 px-7 text-base font-medium rounded-md border border-border hover:bg-accent transition-colors"
+                className="inline-flex items-center justify-center h-12 min-h-[48px] px-7 text-base font-medium rounded-md border border-border hover:bg-accent transition-colors w-full sm:w-auto"
               >
                 <Keyboard className="h-4 w-4 mr-2" />
                 {hero.ctaSecondary}

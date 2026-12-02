@@ -1,42 +1,19 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { readSessionCache, writeSessionCache } from './github'
 
-const REPO = 'quangtruong2003/SmoothScroll'
+const REPO = 'VictorCardosoOl/ScrollSuave'
 const STORAGE_KEY = 'gh-stars-v4'
 const TTL_MS = 60 * 60 * 1000
-
-interface CacheEntry {
-  value: number | null
-  ts: number
-}
-
-function readCache(): CacheEntry | null {
-  if (typeof window === 'undefined') return null
-  try {
-    const raw = sessionStorage.getItem(STORAGE_KEY)
-    if (!raw) return null
-    const parsed = JSON.parse(raw) as CacheEntry
-    if (Date.now() - parsed.ts > TTL_MS) return null
-    return parsed
-  } catch {
-    return null
-  }
-}
-
-function writeCache(value: number | null) {
-  try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ value, ts: Date.now() }))
-  } catch {}
-}
 
 export function useGitHubStars(): number | null {
   const [stars, setStars] = useState<number | null>(null)
 
   useEffect(() => {
-    const cached = readCache()
-    if (cached) {
-      if (cached.value !== null) setStars(cached.value)
+    const cached = readSessionCache<number>(STORAGE_KEY, TTL_MS)
+    if (cached !== null) {
+      setStars(cached)
       return
     }
 
@@ -50,10 +27,14 @@ export function useGitHubStars(): number | null {
         const value = typeof d?.stargazers_count === 'number' ? d.stargazers_count : null
         if (value !== null) {
           setStars(value)
-          writeCache(value)
+          writeSessionCache(STORAGE_KEY, value)
         }
       })
-      .catch(() => {})
+      .catch((err) => {
+        if (!controller.signal.aborted && process.env.NODE_ENV !== 'production') {
+          console.warn('[useGitHubStars] Failed to fetch stars:', err)
+        }
+      })
 
     return () => controller.abort()
   }, [])

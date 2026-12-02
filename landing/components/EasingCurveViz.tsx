@@ -38,8 +38,8 @@ export function EasingCurveViz({ viz }: EasingCurveVizProps) {
 
   return (
     <FadeUp>
-      <div className="mb-8 rounded-xl border bg-card p-6">
-        <div className="flex items-center justify-between mb-4">
+      <div className="mb-8 rounded-xl border bg-card p-5 sm:p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 mb-4">
           <h4 className="font-semibold text-foreground">
             {viz?.title ?? 'Easing curves'}
           </h4>
@@ -105,7 +105,7 @@ export function EasingCurveViz({ viz }: EasingCurveVizProps) {
               <button
                 key={curve.id}
                 onClick={() => setActive(active === curve.id ? null : curve.id)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-all border ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium transition-all border ${
                   isSelected
                     ? 'border-foreground/30 bg-primary/10 text-primary'
                     : 'border-border bg-card text-muted-foreground hover:border-foreground/20'

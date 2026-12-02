@@ -148,14 +148,43 @@ pub fn get_settings(state: State<'_, Arc<AppState>>) -> AppSettings {
 /// when the user omitted it) so the UI can show where the file landed.
 #[tauri::command]
 pub fn export_settings(state: State<'_, Arc<AppState>>, path: String) -> Result<String, String> {
-    let path = if path.to_lowercase().ends_with(".json") {
-        path
+    let trimmed = path.trim();
+    if trimmed.is_empty() || trimmed.contains('\0') {
+        return Err("Invalid export path".into());
+    }
+    let normalized = if trimmed.to_lowercase().ends_with(".json") {
+        trimmed.to_string()
     } else {
-        format!("{path}.json")
+        format!("{trimmed}.json")
     };
+    let target = std::path::Path::new(&normalized);
+    if target
+        .components()
+        .any(|c| matches!(c, std::path::Component::ParentDir))
+    {
+        return Err("Export path must not contain parent directory traversal ('..')".into());
+    }
+    let stem = target
+        .file_stem()
+        .and_then(|s| s.to_str())
+        .unwrap_or("");
+    if stem.is_empty() {
+        return Err("Export path must include a valid file name".into());
+    }
+    if let Ok(live_path) = settings::settings_path() {
+        if target == live_path.as_path() {
+            return Err("Cannot export directly over the live application settings file".into());
+        }
+    }
+    if let Ok(meta) = std::fs::symlink_metadata(target) {
+        if meta.is_dir() || meta.file_type().is_symlink() {
+            return Err("Export path must point to a regular file".into());
+        }
+    }
+
     let current = state.settings.read().clone();
-    settings::save_to(std::path::Path::new(&path), &current).map_err(|e| e.to_string())?;
-    Ok(path)
+    settings::save_to(target, &current).map_err(|e| e.to_string())?;
+    Ok(normalized)
 }
 
 /// Outcome of a successful settings save. `hotkey_error` is `Some` when the

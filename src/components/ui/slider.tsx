@@ -22,14 +22,14 @@ const Slider = React.forwardRef<
     {...props}
   >
     <SliderPrimitive.Track className="relative h-2 w-full grow overflow-hidden rounded-full bg-secondary motion-safe:transition-colors group-hover:bg-secondary/80">
-      <SliderPrimitive.Range className="absolute h-full bg-primary motion-safe:transition-all" />
+      <SliderPrimitive.Range className="absolute h-full bg-gradient-to-r from-[#2D2520] to-[#C29A5C] motion-safe:transition-all" />
     </SliderPrimitive.Track>
     <SliderPrimitive.Thumb
       aria-label={ariaLabel}
       className={cn(
         "block h-5 w-5 rounded-full border-2 border-primary bg-background shadow-sm ring-offset-background",
         "motion-safe:transition-transform motion-safe:duration-150",
-        "hover:scale-110 active:scale-125 active:shadow-md",
+        "hover:scale-110 hover:border-[#C29A5C] active:scale-125 active:shadow-md",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         "disabled:pointer-events-none disabled:opacity-50"
       )}

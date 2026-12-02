@@ -67,13 +67,17 @@ impl IpcServer {
     pub async fn run(self: Arc<Self>) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         if self.path.exists() {
             if self.path.is_dir() {
-                let _ = std::fs::remove_dir_all(&self.path);
-            } else {
-                let _ = std::fs::remove_file(&self.path);
+                return Err(format!("IPC socket path {:?} is a directory", self.path).into());
             }
+            let _ = std::fs::remove_file(&self.path);
         }
         if let Some(parent) = self.path.parent() {
             let _ = std::fs::create_dir_all(parent);
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                let _ = std::fs::set_permissions(parent, std::fs::Permissions::from_mode(0o700));
+            }
         }
         let listener = UnixListener::bind(&self.path)?;
         #[cfg(unix)]

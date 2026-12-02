@@ -4,18 +4,21 @@ fn main() {
     tauri_build::build();
 }
 
-/// Bake the build machine's hostname into the binary as a trusted host so
-/// `is_trusted_device()` returns true on the device that produced the build.
-/// An explicit `SMOOTHSCROLL_TRUSTED_HOSTS` env var (comma-separated) still
-/// wins when set. Re-run on every build because hostname is cheap to read.
+/// Bake the build machine's hostname into the binary as a trusted host during
+/// debug builds so `is_trusted_device()` returns true on the developer's machine.
+/// Release builds require an explicit `SMOOTHSCROLL_TRUSTED_HOSTS` env var so CI
+/// runners or release builders are never implicitly baked in as trusted devices.
 fn bake_trusted_host() {
     println!("cargo:rerun-if-env-changed=SMOOTHSCROLL_TRUSTED_HOSTS");
+    println!("cargo:rerun-if-env-changed=PROFILE");
     if std::env::var_os("SMOOTHSCROLL_TRUSTED_HOSTS").is_some() {
         return;
     }
-    if let Ok(host) = hostname::get() {
-        let host = host.to_string_lossy();
-        println!("cargo:rustc-env=SMOOTHSCROLL_TRUSTED_HOSTS={host}");
+    if std::env::var("PROFILE").as_deref() == Ok("debug") {
+        if let Ok(host) = hostname::get() {
+            let host = host.to_string_lossy();
+            println!("cargo:rustc-env=SMOOTHSCROLL_TRUSTED_HOSTS={host}");
+        }
     }
 }
 

@@ -8,12 +8,14 @@ import { localePath, type PageKind } from '@/lib/i18n/routing'
 import { FlagIcon } from './FlagIcon'
 
 const localeLabels: Record<Locale, string> = {
+  pt: 'Português',
   en: 'English',
   vi: 'Tiếng Việt',
   zh: '中文',
 }
 
 const localeShort: Record<Locale, string> = {
+  pt: 'PT',
   en: 'EN',
   vi: 'VI',
   zh: '中',
@@ -22,6 +24,18 @@ const localeShort: Record<Locale, string> = {
 interface LangSwitcherProps {
   pageKind: PageKind
   openUp?: boolean
+}
+
+function saveLocale(loc: Locale) {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.setItem(STORAGE_KEY, loc)
+    }
+  } catch (err) {
+    if (process.env.NODE_ENV !== 'production') {
+      console.warn('[LangSwitcher] Failed to persist locale:', err)
+    }
+  }
 }
 
 export function LangSwitcher({ pageKind, openUp = false }: LangSwitcherProps) {
@@ -52,25 +66,25 @@ export function LangSwitcher({ pageKind, openUp = false }: LangSwitcherProps) {
   return (
     <details ref={detailsRef} className="relative">
       <summary
-        className="flex cursor-pointer list-none items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        aria-label={`Current language: ${localeLabels[locale]}. Open language selection.`}
+        className="flex min-h-[44px] min-w-[44px] cursor-pointer list-none items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        aria-label={`Idioma atual: ${localeLabels[locale]}. Abrir seleção de idioma.`}
       >
         <Globe className="h-4 w-4 sm:hidden" aria-hidden="true" />
         <span className="hidden sm:inline-flex"><FlagIcon lang={locale} /></span>
         <span>{localeShort[locale]}</span>
       </summary>
       <ul
-        aria-label="Language selection"
+        aria-label="Seleção de idioma"
         className={`absolute right-0 z-50 w-40 rounded-md border bg-popover py-1 shadow-md ${openUp ? 'bottom-full mb-1' : 'mt-1'}`}
       >
         {(Object.keys(localeLabels) as Locale[]).map((loc) => (
           <li key={loc}>
             <Link
               href={localePath(loc, pageKind)}
-              className={`flex items-center gap-2.5 px-3 py-1.5 text-sm transition-colors hover:bg-accent ${
+              className={`flex min-h-[44px] items-center gap-2.5 px-3 py-2.5 text-sm transition-colors hover:bg-accent ${
                 loc === locale ? 'font-semibold text-foreground' : 'text-muted-foreground'
               }`}
-              onClick={() => localStorage.setItem(STORAGE_KEY, loc)}
+              onClick={() => saveLocale(loc)}
             >
               <FlagIcon lang={loc} />
               <span>{localeLabels[loc]}</span>

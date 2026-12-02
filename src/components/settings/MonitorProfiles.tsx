@@ -58,7 +58,8 @@ function MonitorProfilesInner() {
   const currentValue = (deviceName: string): string => {
     const mp = monitorProfiles.find((m) => m.device_name === deviceName);
     if (!mp) return "__global__";
-    return mp.profile_id;
+    const exists = profiles.some((p) => p.id === mp.profile_id);
+    return exists ? mp.profile_id : "__global__";
   };
 
   return (

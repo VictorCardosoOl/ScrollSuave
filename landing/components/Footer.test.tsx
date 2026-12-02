@@ -10,8 +10,6 @@ vi.mock('@/lib/i18n/provider', async () => {
   }
 })
 
-vi.mock('./ThemeToggle', () => ({ ThemeToggle: () => null }))
-
 // A test below swaps the shared mock to vi, so pin the default after every test
 // and keep the suite independent of declaration order.
 afterEach(async () => {

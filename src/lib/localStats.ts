@@ -23,7 +23,7 @@ function defaultStats(): LocalStats {
   };
 }
 
-export function loadStats(): LocalStats {
+function loadStats(): LocalStats {
   try {
     const raw = localStorage.getItem(KEY);
     if (!raw) return defaultStats();
@@ -39,7 +39,7 @@ export function loadStats(): LocalStats {
   }
 }
 
-export function saveStats(s: LocalStats): void {
+function saveStats(s: LocalStats): void {
   try {
     localStorage.setItem(KEY, JSON.stringify(s));
   } catch {
@@ -56,12 +56,4 @@ export function bumpSession(): LocalStats {
   };
   saveStats(next);
   return next;
-}
-
-export function resetStats(): void {
-  try {
-    localStorage.removeItem(KEY);
-  } catch {
-    // Ignore.
-  }
 }

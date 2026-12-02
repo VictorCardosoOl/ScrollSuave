@@ -4,24 +4,48 @@ import os
 
 /// Non-actor wrapper for raw socket I/O. Runs on DispatchQueue to avoid blocking the actor.
 private final class SocketIO: @unchecked Sendable {
-    var fd: Int32 = -1
+    private let lock = NSLock()
+    private var _fd: Int32 = -1
     var readBuffer = Data()
     let readQueue = DispatchQueue(label: "com.SmoothScroll.IPCClient.Read", qos: .userInitiated)
     let writeQueue = DispatchQueue(label: "com.SmoothScroll.IPCClient.Write", qos: .userInitiated)
 
+    var fd: Int32 {
+        get { lock.withLock { _fd } }
+        set { lock.withLock { _fd = newValue } }
+    }
+
+    func closeAndReset() {
+        let currentFd = lock.withLock { () -> Int32 in
+            let current = _fd
+            _fd = -1
+            return current
+        }
+        if currentFd >= 0 {
+            Darwin.shutdown(currentFd, SHUT_RDWR)
+            Darwin.close(currentFd)
+        }
+    }
+
     func read() -> Data? {
+        let currentFd = fd
+        guard currentFd >= 0 else { return nil }
         var buffer = [UInt8](repeating: 0, count: 4096)
-        let n = Darwin.read(fd, &buffer, buffer.count)
+        let n = Darwin.read(currentFd, &buffer, buffer.count)
         guard n > 0 else { return nil }
         return Data(bytes: buffer, count: n)
     }
 
     func write(_ data: Data) throws {
+        let currentFd = fd
+        guard currentFd >= 0 else {
+            throw IpcError.message("Not connected")
+        }
         try data.withUnsafeBytes { rawBuf in
             let base = rawBuf.bindMemory(to: UInt8.self).baseAddress!
             var sent = 0
             while sent < data.count {
-                let n = Darwin.write(fd, base.advanced(by: sent), data.count - sent)
+                let n = Darwin.write(currentFd, base.advanced(by: sent), data.count - sent)
                 if n < 0 {
                     throw IpcError.message("write() failed: \(String(cString: strerror(errno)))")
                 }
@@ -123,10 +147,8 @@ actor IPCClient {
             cont.resume(throwing: IpcError.message("Disconnected"))
         }
         pendingRequests.removeAll()
-        if io.fd >= 0 {
-            close(io.fd)
-            io.fd = -1
-        }
+        io.readBuffer.removeAll(keepingCapacity: false)
+        io.closeAndReset()
         notifyConnectionLost()
     }
 

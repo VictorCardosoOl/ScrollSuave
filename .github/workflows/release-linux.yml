@@ -231,12 +231,13 @@ jobs:
           path: src/lib/engine-wasm/
 
       - name: Patch tauri.conf.json for Linux (version + disable updater)
+        env:
+          VERSION: ${{ needs.bump.outputs.version }}
         run: |
-          VERSION="${{ needs.bump.outputs.version }}"
           node -e "
           const fs = require('fs');
           const conf = JSON.parse(fs.readFileSync('src-tauri/tauri.conf.json', 'utf8'));
-          conf.version = '${VERSION}';
+          conf.version = process.env.VERSION;
           conf.plugins.updater.active = false;
           fs.writeFileSync('src-tauri/tauri.conf.json', JSON.stringify(conf, null, 2) + '\n');
           "

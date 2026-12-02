@@ -37,7 +37,7 @@ fn main() {
     };
 
     let initial_rm = platform.accessibility.reduce_motion_enabled();
-    let refresh_hz = platform.display.primary_refresh_rate_hz();
+    let refresh_hz = platform.display.primary_refresh_rate_hz().max(120);
     let frame_ms = 1000.0 / refresh_hz as f64;
     tracing::info!("Display: {refresh_hz}Hz, frame: {frame_ms:.2}ms");
 

@@ -9,7 +9,6 @@ const OUT_DIR = join(__dirname, '..', 'public', 'assets', 'brand-icons')
 
 const ICONS = [
   { slug: 'microsoft-windows', name: 'windows11' },
-  { slug: 'apple', name: 'apple' },
   { slug: 'chrome', name: 'chrome' },
   { slug: 'microsoft-edge', name: 'edge' },
   { slug: 'firefox', name: 'firefox' },
@@ -28,7 +27,6 @@ const ICONS = [
 
 const COLLECTIONS = {
   'microsoft-windows': 'logos',
-  apple: 'logos',
   chrome: 'logos',
   'microsoft-edge': 'logos',
   firefox: 'logos',

@@ -15,7 +15,7 @@ export function BackToHome({ locale, label, className }: BackToHomeProps) {
     <Link
       href={localePath(locale, 'home')}
       className={cn(
-        'inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors',
+        'inline-flex min-h-[44px] items-center gap-1.5 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors',
         className,
       )}
     >

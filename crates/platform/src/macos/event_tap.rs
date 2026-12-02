@@ -423,7 +423,12 @@ unsafe fn install_on_run_loop(
         tap,
     });
     let cb_ptr = Box::into_raw(cb);
-    CALLBACK_PTR.store(cb_ptr, Ordering::SeqCst);
+    let prev_cb = CALLBACK_PTR.swap(cb_ptr, Ordering::SeqCst);
+    if !prev_cb.is_null() {
+        unsafe {
+            drop(Box::from_raw(prev_cb));
+        }
+    }
 
     // Initialize global registry so MacosHotkey can register callbacks before
     // the tap is actually installed (during build()).
@@ -490,9 +495,18 @@ unsafe fn teardown_on_main_thread(source: CFRunLoopSourceRef, done_tx: mpsc::Sen
             CFRunLoopSourceInvalidate(ctx.source);
         }
 
-        // Now that the tap is shut down, clear CALLBACK_PTR so any
-        // hypothetical racing callback sees null and returns early.
-        CALLBACK_PTR.store(std::ptr::null_mut(), Ordering::SeqCst);
+        // Now that the tap is shut down, swap and drop CALLBACK_PTR and release
+        // the underlying CFMachPort and CFRunLoopSource.
+        let old_cb = CALLBACK_PTR.swap(std::ptr::null_mut(), Ordering::SeqCst);
+        if !old_cb.is_null() {
+            unsafe {
+                let cb = Box::from_raw(old_cb);
+                CGEventTapEnable(cb.tap, false);
+                CFMachPortInvalidate(cb.tap);
+                CFRelease(cb.source as CFTypeRef);
+                CFRelease(cb.tap as CFTypeRef);
+            }
+        }
 
         let _ = ctx.done_tx.send(());
     }

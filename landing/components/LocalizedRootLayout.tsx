@@ -1,5 +1,12 @@
+/**
+ * @author Victor Cardoso <https://github.com/VictorCardosoOl>
+ * @provenance vc_f7d89e2a_cunyha_77440146
+ * @brand BRASIL █ ARTE
+ */
+
 import type { ReactNode } from 'react'
 import { LanguageProvider } from '@/lib/i18n/provider'
+import { DevConsoleSignature } from '@/components/DevConsoleSignature'
 import type { Dictionary, Locale } from '@/lib/i18n/dict'
 import { htmlLang } from '@/lib/i18n/routing'
 
@@ -10,25 +17,10 @@ interface LocalizedRootLayoutProps {
 }
 
 export function LocalizedRootLayout({ children, locale, dictionary }: LocalizedRootLayoutProps) {
-  const version = process.env.NEXT_PUBLIC_APP_VERSION || 'latest'
-
   return (
     <html lang={htmlLang(locale)} suppressHydrationWarning>
-      <head>
-        <script
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{
-            __html: `(function(){var v=${JSON.stringify(version)};try{var s=localStorage.getItem('app_version');if(s&&s!==v){localStorage.setItem('app_version',v);if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(function(r){for(var i=0;i<r.length;i++){r[i].unregister()}})}window.location.reload();return}localStorage.setItem('app_version',v)}catch(e){}})()`,
-          }}
-        />
-        {/* Privacy-first analytics: Cookieless, non-blocking telemetry */}
-        <script
-          defer
-          data-domain="smoothscroll.top"
-          src="https://plausible.io/js/script.tagged-events.js"
-        />
-      </head>
-      <body>
+      <body className="min-h-screen bg-background font-sans antialiased">
+        <DevConsoleSignature />
         <LanguageProvider initialLocale={locale} initialDictionary={dictionary}>{children}</LanguageProvider>
       </body>
     </html>

@@ -25,7 +25,9 @@ function initSentry() {
   const dsn = import.meta.env.VITE_SENTRY_DSN as string | undefined;
 
   if (!dsn) {
-    console.debug("[Sentry] Disabled (no VITE_SENTRY_DSN configured)");
+    if (import.meta.env.DEV) {
+      console.debug("[Sentry] Disabled (no VITE_SENTRY_DSN configured)");
+    }
     return;
   }
 
@@ -41,7 +43,9 @@ function initSentry() {
     ],
   });
 
-  console.info("[Sentry] Initialized for crash reporting");
+  if (import.meta.env.DEV) {
+    console.info("[Sentry] Initialized for crash reporting");
+  }
 }
 
 initSentry();

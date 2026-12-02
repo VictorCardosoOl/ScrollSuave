@@ -107,9 +107,14 @@ impl IpcServer {
             let _ = std::fs::remove_file(&self.path);
         }
 
-        // Ensure parent directory exists.
+        // Ensure parent directory exists with owner-only permissions.
         if let Some(parent) = self.path.parent() {
             let _ = std::fs::create_dir_all(parent);
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                let _ = std::fs::set_permissions(parent, std::fs::Permissions::from_mode(0o700));
+            }
         }
 
         let listener = match UnixListener::bind(&self.path) {
@@ -126,9 +131,10 @@ impl IpcServer {
             let _ = std::fs::set_permissions(&self.path, std::fs::Permissions::from_mode(0o600));
         }
 
+        let mut shutdown_rx = self.shutdown_rx.clone();
         loop {
             tokio::select! {
-                _ = self.shutdown_rx.changed() => {
+                _ = shutdown_rx.changed() => {
                     tracing::info!("IPC server shutting down");
                     break;
                 }
@@ -151,6 +157,7 @@ impl IpcServer {
         event_tx: broadcast::Sender<IpcEvent>,
         app_state: Arc<AppState>,
     ) {
+        const MAX_IPC_LINE_BYTES: usize = 64 * 1024;
         let (reader, mut writer) = socket.into_split();
         let mut reader = BufReader::new(reader);
         let mut lines = reader.lines();
@@ -160,6 +167,10 @@ impl IpcServer {
             tokio::select! {
                 line = lines.next_line() => {
                     match line {
+                        Ok(Some(line)) if line.len() > MAX_IPC_LINE_BYTES => {
+                            tracing::warn!(len = line.len(), "IPC payload exceeded maximum frame size; closing client");
+                            break;
+                        }
                         Ok(Some(line)) => {
                             let request: serde_json::Value = match serde_json::from_str(&line) {
                                 Ok(v) => v,
@@ -307,10 +318,9 @@ impl IpcServer {
             }
             "save_settings" => {
                 if let Some(s) = params.as_ref().and_then(|p| p.get("settings")) {
-                    match serde_json::from_value::<smoothscroll_core::settings::AppSettings>(
-                        s.clone(),
-                    ) {
-                        Ok(updated) => {
+                    match smoothscroll_core::settings::migrate_raw_settings(s.clone()) {
+                        Ok((updated, _)) => {
+                            let _ = smoothscroll_core::settings::save(&updated);
                             let settings_json =
                                 serde_json::to_value(&updated).unwrap_or(serde_json::Value::Null);
                             self.app_state.commit_settings(updated);

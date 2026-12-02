@@ -1,0 +1,55 @@
+# Secrets & Environment
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Desktop App, Rust Engine & Upstream Tooling (not needed for landing deployment)
+crates/
+macos/
+src/
+public/
+docs/
+scripts/
+.github/
+.agents/
+.vscode/
+src-tauri/*
+!src-tauri/tauri.conf.json
+
+# Root Desktop Configs & Docs
+Cargo.toml
+Cargo.lock
+rust-toolchain.toml
+index.html
+vite.config.ts
+vitest.config.ts
+tsconfig.json
+tsconfig.node.json
+tailwind.config.js
+postcss.config.js
+eslint.config.mjs
+commitlint.config.js
+AGENTS.md
+CLAUDE.md
+CONTEXT.md
+CHANGELOG.md
+README.md
+VERSION.*
+node_modules/
+
+# Landing Build Caches, Tests & Local Artifacts
+landing/.next/
+landing/out/
+landing/node_modules/
+landing/e2e/
+landing/screenshots/
+landing/__tests__/
+landing/playwright.config.ts
+landing/vitest.config.ts
+landing/.lighthouserc.json
+landing/tsconfig.tsbuildinfo
+landing/GEO-ANALYSIS.md
+portfolio/

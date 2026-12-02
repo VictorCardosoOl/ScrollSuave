@@ -130,12 +130,13 @@ jobs:
           shared-key: build-macos-${{ matrix.target }}
 
       - name: Patch tauri.conf.json for macOS (version + disable updater)
+        env:
+          VERSION: ${{ needs.bump.outputs.version }}
         run: |
-          VERSION="${{ needs.bump.outputs.version }}"
           node -e "
           const fs = require('fs');
           const conf = JSON.parse(fs.readFileSync('src-tauri/tauri.conf.json', 'utf8'));
-          conf.version = '${VERSION}';
+          conf.version = process.env.VERSION;
           conf.plugins.updater.active = false;
           fs.writeFileSync('src-tauri/tauri.conf.json', JSON.stringify(conf, null, 2) + '\n');
           "
@@ -156,11 +157,9 @@ jobs:
         env:
           MARKETING_VERSION: ${{ needs.bump.outputs.version }}
         run: |
-          curl -fsSL https://github.com/yonaskolb/XcodeGen/releases/download/2.45.0/xcodegen.zip -o xcodegen.zip && \
-          unzip -o xcodegen.zip && \
-          chmod +x xcodegen/bin/xcodegen && \
+          brew install xcodegen && \
           cd macos/SmoothScrollMenuBar && \
-          ../../xcodegen/bin/xcodegen generate && \
+          xcodegen generate && \
           xcodebuild -project SmoothScrollMenuBar.xcodeproj -scheme SmoothScrollMenuBar -configuration Release -arch ${{ matrix.arch == 'x64' && 'x86_64' || matrix.arch }} MARKETING_VERSION="$MARKETING_VERSION" CONFIGURATION_BUILD_DIR=build/Release build
 
       - name: Debug app bundle

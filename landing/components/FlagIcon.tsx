@@ -5,6 +5,14 @@ const CLASSES = 'shrink-0 rounded-[1px]'
 
 export function FlagIcon({ lang }: { lang: Locale }) {
   switch (lang) {
+    case 'pt':
+      return (
+        <svg {...COMMON} aria-hidden="true" className={CLASSES}>
+          <rect width="18" height="12" fill="#009c3b" />
+          <polygon points="9,1.5 16,6 9,10.5 2,6" fill="#ffdf00" />
+          <circle cx="9" cy="6" r="2.5" fill="#002776" />
+        </svg>
+      )
     case 'vi':
       return (
         <svg {...COMMON} aria-hidden="true" className={CLASSES}>

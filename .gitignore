@@ -41,10 +41,17 @@ scripts/
 .superpowers/
 .agents/
 
-# Environment
+# Environment & Vercel
 .env
+.env.*
 .env.local
 .env.*.local
+.vercel
+landing/.vercel
+*.pem
+*.key
+*.p12
+*.pfx
 landing/pencil/
 
 .mimosa/

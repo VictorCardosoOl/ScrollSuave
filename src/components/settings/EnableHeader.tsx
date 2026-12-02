@@ -1,6 +1,5 @@
-import { memo, useEffect, useState } from "react";
+import { memo } from "react";
 import { useTranslation } from "react-i18next";
-import { listen } from "@tauri-apps/api/event";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { tauri } from "@/lib/tauri";
@@ -9,28 +8,12 @@ import { ScrollPresets } from "./ScrollPresets";
 
 function EnableHeaderInner() {
   const { t } = useTranslation();
-  const settingsEnabled = useEnabled();
-  const patch = useSettingsStore((s) => s.patch);
-  const [trayEnabled, setTrayEnabled] = useState<boolean>(true);
-
-  useEffect(() => {
-    tauri.getEnabled().then(setTrayEnabled);
-    const unlistenPromise = listen<boolean>("enabled-changed", (event) => {
-      setTrayEnabled(Boolean(event.payload));
-    });
-    return () => {
-      unlistenPromise.then((u) => u()).catch(() => {
-        // ignore
-      });
-    };
-  }, []);
-
-  const enabled = settingsEnabled && trayEnabled;
+  const enabled = useEnabled();
+  const setEnabledFromEvent = useSettingsStore((s) => s.setEnabledFromEvent);
 
   const onToggle = async (next: boolean) => {
-    patch({ enabled: next });
+    setEnabledFromEvent(next);
     await tauri.setEnabled(next);
-    setTrayEnabled(next);
   };
 
   return (

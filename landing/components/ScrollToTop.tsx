@@ -27,7 +27,7 @@ export function ScrollToTop() {
 
   return (
     <motion.div
-      className="fixed bottom-6 right-6 z-40"
+      className="fixed bottom-6 right-6 z-40 mb-[env(safe-area-inset-bottom,0px)]"
       initial={false}
       animate={{ opacity: visible ? 1 : 0, scale: visible ? 1 : 0.8 }}
       transition={{ duration: 0.2 }}
@@ -38,7 +38,7 @@ export function ScrollToTop() {
         size="icon"
         onClick={scrollToTop}
         aria-label="Scroll to top"
-        className="h-10 w-10 rounded-full shadow-lg"
+        className="h-11 w-11 rounded-full shadow-lg"
       >
         <ArrowUp className="h-5 w-5" />
       </Button>

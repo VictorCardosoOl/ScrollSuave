@@ -28,6 +28,9 @@ fn run(state: Arc<AppState>) {
     let mut accumulated = 0.0f64;
 
     loop {
+        if state.engine_shutdown.load(Ordering::Relaxed) {
+            break;
+        }
         thread::sleep(Duration::from_millis(16));
         let s = state.settings.read();
         if !state.enabled.load(Ordering::Relaxed) || !s.edge_scroll_enabled {

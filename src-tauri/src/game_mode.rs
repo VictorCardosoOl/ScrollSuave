@@ -61,6 +61,12 @@ fn run<R: Runtime>(app: AppHandle<R>, state: Arc<AppState>) {
     let mut last_active = false;
 
     loop {
+        if state
+            .engine_shutdown
+            .load(std::sync::atomic::Ordering::Relaxed)
+        {
+            break;
+        }
         thread::sleep(Duration::from_secs(1));
 
         let s = state.settings.read().clone();

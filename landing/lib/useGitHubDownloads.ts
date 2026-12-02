@@ -1,48 +1,24 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { sumReleaseDownloads, type Release } from './github'
+import { readSessionCache, sumReleaseDownloads, writeSessionCache, type Release } from './github'
 
-const REPO = 'quangtruong2003/SmoothScroll'
+const REPO = 'VictorCardosoOl/ScrollSuave'
 const STORAGE_KEY = 'gh-downloads-v1'
 const TTL_MS = 60 * 60 * 1000
-
-interface CacheEntry {
-  value: number
-  ts: number
-}
 
 interface GitHubDownloadsState {
   value: number | null
   loading: boolean
 }
 
-function readCache(): CacheEntry | null {
-  if (typeof window === 'undefined') return null
-  try {
-    const raw = sessionStorage.getItem(STORAGE_KEY)
-    if (!raw) return null
-    const parsed = JSON.parse(raw) as CacheEntry
-    if (Date.now() - parsed.ts > TTL_MS || typeof parsed.value !== 'number') return null
-    return parsed
-  } catch {
-    return null
-  }
-}
-
-function writeCache(value: number) {
-  try {
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ value, ts: Date.now() }))
-  } catch {}
-}
-
 export function useGitHubDownloads(): GitHubDownloadsState {
   const [state, setState] = useState<GitHubDownloadsState>({ value: null, loading: true })
 
   useEffect(() => {
-    const cached = readCache()
-    if (cached) {
-      setState({ value: cached.value, loading: false })
+    const cached = readSessionCache<number>(STORAGE_KEY, TTL_MS)
+    if (cached !== null) {
+      setState({ value: cached, loading: false })
       return
     }
 
@@ -55,10 +31,15 @@ export function useGitHubDownloads(): GitHubDownloadsState {
       .then((releases) => {
         const value = Array.isArray(releases) ? sumReleaseDownloads(releases as Release[]) : null
         setState({ value, loading: false })
-        if (value !== null) writeCache(value)
+        if (value !== null) writeSessionCache(STORAGE_KEY, value)
       })
-      .catch(() => {
-        if (!controller.signal.aborted) setState({ value: null, loading: false })
+      .catch((err) => {
+        if (!controller.signal.aborted) {
+          if (process.env.NODE_ENV !== 'production') {
+            console.warn('[useGitHubDownloads] Failed to fetch downloads:', err)
+          }
+          setState({ value: null, loading: false })
+        }
       })
 
     return () => controller.abort()

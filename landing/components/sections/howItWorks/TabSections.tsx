@@ -34,15 +34,15 @@ export function TabSections({ tabs, dict }: TabSectionsProps) {
   const sections = tabs.sections ?? []
 
   return (
-    <section className="py-16 sm:py-24 px-4 border-t">
+    <section className="py-16 sm:py-24 px-5 sm:px-8 border-t">
       <div className="container max-w-5xl">
         <FadeUp>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+          <h2 className="text-[clamp(1.75rem,4.5vw,2.5rem)] font-bold tracking-tight">
             {tabs.title}
           </h2>
         </FadeUp>
         <FadeUp delay={0.05}>
-          <p className="mt-3 text-lg text-muted-foreground max-w-2xl">
+          <p className="mt-3 text-base sm:text-lg text-muted-foreground max-w-2xl">
             {tabs.subtitle}
           </p>
         </FadeUp>
@@ -58,7 +58,7 @@ export function TabSections({ tabs, dict }: TabSectionsProps) {
                 <a
                   key={section.id}
                   href={`#tab-${section.id}`}
-                  className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
                 >
                   <Icon className="h-3.5 w-3.5" />
                   {section.label}
@@ -138,7 +138,7 @@ function SettingCard({ setting }: { setting: SettingItem }) {
           {setting.range && (
             <>
               <dt className="text-muted-foreground/60 uppercase tracking-wide">
-                Range
+                Intervalo
               </dt>
               <dd className="font-mono text-foreground/90">{setting.range}</dd>
             </>
@@ -146,7 +146,7 @@ function SettingCard({ setting }: { setting: SettingItem }) {
           {setting.defaultValue && (
             <>
               <dt className="text-muted-foreground/60 uppercase tracking-wide">
-                Default
+                Padrão
               </dt>
               <dd className="font-mono text-foreground/90">
                 {setting.defaultValue}

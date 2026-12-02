@@ -3,76 +3,105 @@
 import Link from 'next/link'
 import { DownloadCTA } from '@/components/DownloadCTA'
 import { LogoWall } from '@/components/LogoWall'
-import { HeroBackground3D } from '@/components/sections/HeroBackground3D'
 import { type Dictionary, type Locale } from '@/lib/i18n/dict'
-import { localePath } from '@/lib/i18n/routing'
+
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
 
 interface HeroProps {
   locale: Locale
   dict: { hero?: Dictionary['hero'] }
 }
 
-export function Hero({ locale, dict }: HeroProps) {
-  const h = dict?.hero ?? { eyebrow: '', title: '', titleAccent: '', subtitle: '', cta: 'Download for Windows', trustLine: '', seeHow: '' }
+export function Hero({ dict }: HeroProps) {
+  const h = dict?.hero ?? { eyebrow: '', title: '', titleAccent: '', subtitle: '', cta: 'Baixar para Windows', trustLine: '', seeHow: '' }
 
   return (
-    <section data-hero-layout="editorial-split" className="relative min-h-[100dvh] px-4">
-      <div className="flex min-h-[100dvh] items-center overflow-hidden pt-28 pb-24">
-        <HeroBackground3D />
-        {/* keeps the copy legible over the ribbons and lands the section on the page background */}
+    <section id="hero" data-hero-layout="editorial-split" className="relative min-h-[100dvh] w-full px-5 sm:px-8 lg:px-12 2xl:px-16 3xl:px-24 4xl:px-32 overflow-hidden">
+      <div className="flex min-h-[100dvh] items-center overflow-hidden pt-24 sm:pt-28 pb-16 sm:pb-20 2xl:pt-36 2xl:pb-28 3xl:pt-44 3xl:pb-36 4xl:pt-52 4xl:pb-44">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_50%_at_50%_20%,rgba(200,162,104,0.14)_0%,transparent_70%)]"
+        />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 600"
+          className="pointer-events-none absolute left-1/2 top-16 -translate-x-1/2 w-[1100px] max-w-none opacity-45"
+        >
+          <path
+            d="M 80 460 C 260 120, 940 120, 1120 460"
+            fill="none"
+            stroke="#E5DFD3"
+            strokeWidth="1.25"
+          />
+          <path
+            d="M 180 500 C 340 200, 860 200, 1020 500"
+            fill="none"
+            stroke="#ECE7DC"
+            strokeWidth="1"
+          />
+        </svg>
+        {/* keeps the copy legible over the ambient glow and lands the section on the page background */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_60%_at_50%_42%,hsl(var(--background)/0.72)_0%,hsl(var(--background)/0.35)_55%,hsl(var(--background)/0)_100%)]" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-background" />
-        <div className="container relative z-10">
-          <div data-hero-copy className="mx-auto flex w-full min-w-0 max-w-5xl flex-col items-center gap-6 text-center">
-            <p data-hero-eyebrow className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/40 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground backdrop-blur-sm transition-colors duration-150">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-foreground" />
-              {h.eyebrow}
+        <div className="relative z-10 w-full max-w-[2000px] 3xl:max-w-[2200px] 4xl:max-w-[2400px] mx-auto px-1 sm:px-2">
+          <div data-hero-copy className="mx-auto flex w-full min-w-0 max-w-4xl flex-col items-center gap-5 sm:gap-6 text-center">
+            <p data-hero-eyebrow className="inline-flex items-center gap-2 rounded-full bg-stone-900/[0.04] px-4 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-stone-600 backdrop-blur-sm transition-colors duration-150">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-[#C8A268]" />
+              Motor 120 Hz · Código Aberto
             </p>
 
-            <h1 className="max-w-5xl text-balance text-[clamp(3.25rem,6.5vw,6.25rem)] font-bold leading-[0.98] tracking-tight text-foreground transition-colors duration-150 [color:hsl(var(--foreground))]">
+            <h1
+              data-parallax="-42"
+              data-scroll-velocity
+              className="w-full max-w-4xl text-balance text-[clamp(2.35rem,6.5vw,5.5rem)] font-bold leading-[1.03] tracking-tight text-stone-900 will-change-transform"
+            >
               {h.title}{' '}
-              <span className="italic text-foreground [color:hsl(var(--foreground))]">{h.titleAccent}</span>
+              <span className="font-serif font-normal italic text-stone-900">{h.titleAccent}</span>
             </h1>
 
-            <p className="max-w-[40rem] text-pretty text-lg leading-relaxed text-muted-foreground transition-colors duration-150 sm:text-xl">
+            <p
+              data-parallax="-20"
+              className="max-w-[38rem] text-pretty text-base sm:text-lg leading-relaxed text-stone-600 px-2 sm:px-0 will-change-transform"
+            >
               {h.subtitle}
             </p>
 
-            <div className="mt-1 flex w-full flex-col items-center justify-center gap-3 sm:flex-row">
-              <div data-hero-cta>
+            <div className="mt-2 flex w-full max-w-sm sm:max-w-none flex-col items-stretch sm:items-center justify-center gap-3 sm:flex-row">
+              <div data-hero-cta className="w-full sm:w-auto">
                 <DownloadCTA
-                  label={h.cta ?? 'Download for Windows'}
+                  label={h.cta ?? 'Baixar para Windows'}
                   variant="brand"
                   size="xl"
-                  className="w-full sm:w-auto"
+                  className="w-full sm:w-auto text-base min-h-[48px]"
                 />
               </div>
               <Link
-                data-hero-cta
-                data-hero-secondary-cta
-                href={localePath(locale, 'how-it-works')}
-                className="inline-flex h-12 items-center justify-center rounded-md border border-border bg-background/40 px-7 text-base font-medium backdrop-blur-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                href="#demo"
+                className="inline-flex h-12 min-h-[48px] items-center justify-center rounded-full bg-white/60 px-7 text-sm sm:text-base font-medium text-stone-800 ring-1 ring-stone-900/[0.08] shadow-[0_6px_20px_-10px_rgba(36,30,26,0.12)] backdrop-blur-md transition-all duration-200 hover:bg-white/85 hover:-translate-y-[1px] w-full sm:w-auto"
               >
                 {h.seeHow}
               </Link>
             </div>
 
-            <p className="text-sm text-muted-foreground transition-colors duration-150">{h.trustLine}</p>
-            <div data-hero-social-proof className="mt-2 w-full max-w-3xl">
-              <LogoWall />
+            <div className="inline-flex items-center gap-2 text-xs text-stone-500 pt-1">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`${BASE_PATH}/assets/brand-icons/windows11.svg`}
+                alt="Windows"
+                width={14}
+                height={14}
+                className="h-3.5 w-3.5 object-contain opacity-85"
+              />
+              <span>Desenvolvido exclusivamente para Windows 10 e 11 (64-bit) · Gratuito e sem telemetria</span>
             </div>
           </div>
-        </div>
 
-        <div
-          aria-hidden="true"
-          data-hero-scroll-cue
-          className="absolute bottom-7 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-muted-foreground motion-reduce:hidden"
-        >
-          <span className="flex h-[34px] w-[22px] justify-center rounded-xl border-[1.5px] border-muted-foreground/55 pt-1.5">
-            <span className="h-[7px] w-[3px] animate-hero-wheel rounded-sm bg-foreground" />
-          </span>
-          <span className="text-[0.6875rem] font-medium uppercase tracking-[0.14em]">Scroll</span>
+          <div className="mt-16 sm:mt-20 w-full">
+            <p className="mb-3 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-stone-400">
+              Compatível com seus aplicativos favoritos no Windows
+            </p>
+            <LogoWall />
+          </div>
         </div>
       </div>
     </section>

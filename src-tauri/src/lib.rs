@@ -325,14 +325,23 @@ pub fn run() {
                     state_for_setup.clone(),
                 ));
 
-                // Spawn IPC server on a dedicated tokio runtime.
-                // Tauri v2 doesn't expose its internal runtime for arbitrary async tasks,
-                // so we create a new one on a background thread.
+                // Spawn IPC server and quit watcher on a single dedicated tokio runtime.
+                // Keep `shutdown_tx` alive until a quit signal arrives so `shutdown_rx.changed()`
+                // does not resolve immediately with RecvError on sender drop.
                 let server_for_thread = ipc_server.clone();
+                let app_handle = app.handle().clone();
+                let quit_rx = ipc_server.quit_tx.subscribe();
                 let _server_handle = std::thread::spawn(move || {
+                    let _keep_shutdown_tx_alive = shutdown_tx;
                     let rt = tokio::runtime::Runtime::new()
                         .expect("failed to create IPC tokio runtime");
                     rt.block_on(async move {
+                        tokio::spawn(async move {
+                            let mut quit_rx = quit_rx;
+                            quit_rx.changed().await.ok();
+                            tracing::info!("Quit signal received, exiting app");
+                            app_handle.exit(0);
+                        });
                         if let Err(e) = server_for_thread.run().await {
                             tracing::debug!(error = %e, "IPC server error (non-critical)");
                         }
@@ -340,19 +349,6 @@ pub fn run() {
                 });
 
                 tracing::info!("IPC server spawned at {:?}", socket_path);
-
-                // Monitor quit signal and exit Tauri app when received.
-                let app_handle = app.handle().clone();
-                let quit_rx = ipc_server.quit_tx.subscribe();
-                std::thread::spawn(move || {
-                    let rt = tokio::runtime::Runtime::new().unwrap();
-                    rt.block_on(async move {
-                        let mut quit_rx = quit_rx;
-                        quit_rx.changed().await.ok();
-                        tracing::info!("Quit signal received, exiting app");
-                        app_handle.exit(0);
-                    });
-                });
             }
 
             // Reduce-motion watcher: re-commits settings when OS toggles RM

@@ -50,14 +50,18 @@ function ErrorFallback({ error }: ErrorFallbackProps) {
   };
 
   const handleReport = () => {
+    const stackPreview = (error?.stack ?? t("error_boundary.no_stack")).slice(0, 600);
     const subject = encodeURIComponent(t("error_boundary.email_subject"));
     const body = encodeURIComponent(
       `Error: ${error?.message ?? t("error_boundary.unknown_error")}\n` +
-        `Stack: ${error?.stack ?? t("error_boundary.no_stack")}\n` +
-        `URL: ${window.location.href}\n` +
+        `Stack: ${stackPreview}\n` +
         `User Agent: ${navigator.userAgent}\n`
     );
-    window.open(`mailto:support@smoothscroll.app?subject=${subject}&body=${body}`);
+    window.open(
+      `mailto:contato@scrollsuave.dev?subject=${subject}&body=${body}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
   };
 
   return (

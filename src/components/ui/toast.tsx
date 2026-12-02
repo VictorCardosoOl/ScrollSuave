@@ -1,4 +1,4 @@
-import { type MouseEvent, useRef } from "react";
+import { type KeyboardEvent, type MouseEvent, useRef } from "react";
 import { Toaster as Sonner, toast } from "sonner";
 
 export function Toaster() {
@@ -8,8 +8,7 @@ export function Toaster() {
   // elements carry no id to call `toast.dismiss(id)` with. So the button stays
   // mounted but hidden, and a click anywhere on the toast drives it. `!` beats
   // sonner's own `[data-sonner-toast] [data-close-button] { display: flex }`.
-  const dismissClickedToast = (event: MouseEvent<HTMLDivElement>) => {
-    const target = event.target;
+  const dismissToastFromTarget = (target: EventTarget | null) => {
     if (!(target instanceof Element) || target.closest("button")) return;
 
     const clickedToast = target.closest("[data-sonner-toast]");
@@ -18,8 +17,23 @@ export function Toaster() {
     clickedToast.querySelector<HTMLButtonElement>("[data-close-button]")?.click();
   };
 
+  const dismissClickedToast = (event: MouseEvent<HTMLDivElement>) => {
+    dismissToastFromTarget(event.target);
+  };
+
+  const dismissKeyedToast = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape" || event.key === "Enter" || event.key === " ") {
+      dismissToastFromTarget(event.target);
+    }
+  };
+
   return (
-    <div ref={rootRef} className="contents" onClick={dismissClickedToast}>
+    <div
+      ref={rootRef}
+      className="contents"
+      onClick={dismissClickedToast}
+      onKeyDown={dismissKeyedToast}
+    >
       <Sonner
         closeButton
         position="bottom-right"

@@ -2,6 +2,9 @@ use parking_lot::Mutex;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::atomic::{AtomicU64, Ordering};
+
+static SAVE_COUNTER: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct DailyStats {
@@ -21,13 +24,21 @@ pub struct StatsCollector {
 
 impl StatsCollector {
     pub fn new(save_path: PathBuf) -> Self {
+        let today_str = chrono::Local::now().format("%Y-%m-%d").to_string();
         let stats = if save_path.exists() {
             std::fs::read_to_string(&save_path)
                 .ok()
-                .and_then(|json| serde_json::from_str(&json).ok())
-                .unwrap_or_default()
+                .and_then(|json| serde_json::from_str::<DailyStats>(&json).ok())
+                .filter(|loaded| loaded.date == today_str)
+                .unwrap_or_else(|| DailyStats {
+                    date: today_str.clone(),
+                    ..Default::default()
+                })
         } else {
-            DailyStats::default()
+            DailyStats {
+                date: today_str,
+                ..Default::default()
+            }
         };
         Self {
             today: Mutex::new(stats),
@@ -80,9 +91,16 @@ impl StatsCollector {
             s.clone()
         };
         if let Ok(json) = serde_json::to_string_pretty(&snapshot) {
-            let tmp = self.save_path.with_extension("tmp");
+            let seq = SAVE_COUNTER.fetch_add(1, Ordering::Relaxed);
+            let tmp = self
+                .save_path
+                .with_extension(format!("tmp.{}.{seq}", std::process::id()));
             if std::fs::write(&tmp, &json).is_ok() {
-                let _ = std::fs::rename(&tmp, &self.save_path);
+                if std::fs::rename(&tmp, &self.save_path).is_err() {
+                    let _ = std::fs::remove_file(&tmp);
+                }
+            } else {
+                let _ = std::fs::remove_file(&tmp);
             }
         }
     }

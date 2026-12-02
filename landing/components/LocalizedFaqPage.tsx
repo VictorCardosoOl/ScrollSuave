@@ -24,30 +24,30 @@ export function LocalizedFaqPage({ locale, dictionary: d }: LocalizedFaqPageProp
       <BackgroundDotGrid />
       <Navigation locale={locale} pageKind="faq" />
       <main id="main-content" className="flex-1">
-        <section className="px-4 pt-28 pb-8">
+        <section className="px-5 sm:px-8 pt-28 pb-8">
           <div className="container">
             <div className="mx-auto max-w-3xl">
               <BackToHome locale={locale} label={d.faq?.backToHome ?? 'Back to home'} className="mb-8" />
               <div className="text-center">
-                <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-balance">
+                <h1 className="text-[clamp(2rem,5.5vw,3rem)] font-bold tracking-tight text-balance">
                   {d.faq?.title}
                 </h1>
                 {d.faq?.subtitle && (
-                  <p className="mt-4 text-lg text-muted-foreground text-pretty">{d.faq.subtitle}</p>
+                  <p className="mt-4 text-base sm:text-lg text-muted-foreground text-pretty">{d.faq.subtitle}</p>
                 )}
               </div>
             </div>
           </div>
         </section>
         {questions.length > 8 && (
-          <nav aria-label="All questions" className="px-4 pb-4">
+          <nav aria-label="All questions" className="px-5 sm:px-8 pb-4">
             <div className="container">
               <ul className="mx-auto flex max-w-3xl flex-wrap justify-center gap-2">
                 {questions.map((item, idx) => (
                   <li key={faqAnchorId(item.q, idx)}>
                     <a
                       href={`#${faqAnchorId(item.q, idx)}`}
-                      className="inline-block rounded-full border border-border bg-muted/40 px-3 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                      className="inline-flex min-h-[44px] items-center rounded-full border border-border bg-muted/40 px-3.5 py-2 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                     >
                       {item.q.length > 48 ? `${item.q.slice(0, 48)}…` : item.q}
                     </a>

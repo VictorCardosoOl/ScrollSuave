@@ -1,11 +1,12 @@
 import en from './en.json'
+import pt from './pt.json'
 import vi from './vi.json'
 import zh from './zh.json'
 
-export type Locale = 'en' | 'vi' | 'zh'
+export type Locale = 'en' | 'pt' | 'vi' | 'zh'
 
-export const locales: Locale[] = ['en', 'vi', 'zh']
-export const defaultLocale: Locale = 'en'
+export const locales: Locale[] = ['pt', 'en', 'vi', 'zh']
+export const defaultLocale: Locale = 'pt'
 
 export interface Dictionary {
   nav?: {
@@ -217,7 +218,7 @@ export interface Dictionary {
   }
 }
 
-const dictionaries: Record<Locale, Dictionary> = { en, vi, zh }
+const dictionaries: Record<Locale, Dictionary> = { en, pt, vi, zh }
 
 export function getDictionarySync(locale: Locale): Dictionary {
   return dictionaries[locale] ?? dictionaries[defaultLocale]

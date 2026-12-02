@@ -27,7 +27,7 @@ export function JsonLd({ locale, page, dictionary }: JsonLdProps) {
   const organizationId = `${BASE_URL}/#organization`
   const websiteId = `${BASE_URL}/#website`
   const softwareId = `${BASE_URL}/#software`
-  const releaseUrl = 'https://github.com/quangtruong2003/SmoothScroll/releases/latest'
+  const releaseUrl = 'https://github.com/VictorCardosoOl/ScrollSuave/releases/latest'
   const featureList = (dictionary.features?.items ?? [])
     .map((item) => item.title)
     .filter((title): title is string => Boolean(title))
@@ -47,7 +47,7 @@ export function JsonLd({ locale, page, dictionary }: JsonLdProps) {
     {
       '@type': 'Organization', '@id': organizationId, name: 'SmoothScroll', url: `${BASE_URL}/`,
       logo: { '@type': 'ImageObject', url: `${BASE_URL}/assets/icon-128.png` },
-      sameAs: ['https://github.com/quangtruong2003/SmoothScroll'],
+      sameAs: ['https://github.com/VictorCardosoOl/ScrollSuave'],
     },
     {
       '@type': 'WebSite', '@id': websiteId, url: `${BASE_URL}/`, name: 'SmoothScroll', alternateName: 'Smooth Scroll',
@@ -63,7 +63,7 @@ export function JsonLd({ locale, page, dictionary }: JsonLdProps) {
       applicationCategory: 'UtilitiesApplication', description, url: `${BASE_URL}/`, publisher: { '@id': organizationId },
       isAccessibleForFree: true, downloadUrl: releaseUrl, featureList,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', url: releaseUrl }, softwareVersion: process.env.NEXT_PUBLIC_APP_VERSION || 'latest',
-      screenshot: `${BASE_URL}/assets/screen-poster.webp`, license: 'https://github.com/quangtruong2003/SmoothScroll/blob/master/LICENSE',
+      screenshot: `${BASE_URL}/assets/screen-poster.webp`, license: 'https://github.com/VictorCardosoOl/ScrollSuave/blob/master/LICENSE',
     },
     ...(page === 'home' && faqEntities.length ? [{
       '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: faqEntities,

@@ -1,26 +1,39 @@
 'use client'
 
-import Image from 'next/image'
-import { FadeUp } from '@/components/motion/FadeUp'
-
-const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? ''
+import { BrandIcon } from '@/components/BrandIcon'
 
 interface SolutionBridgeProps {
   dict: { solutionBridge?: { line?: string } }
 }
 
 export function SolutionBridge({ dict }: SolutionBridgeProps) {
+  const line = dict?.solutionBridge?.line ?? ''
+  const words = line.trim().split(/\s+/).filter(Boolean)
+
   return (
-    <section className="py-12 px-4" data-solution-bridge>
-      <div className="container">
-        <FadeUp>
-          <p className="text-3xl sm:text-4xl font-bold text-center leading-snug max-w-3xl mx-auto">
-            <span aria-hidden="true" className="mr-2 inline-flex align-middle">
-              <Image src={`${BASE_PATH}/assets/icon-128.png`} alt="SmoothScroll logo" width={36} height={36} className="h-8 w-8 rounded-lg" />
+    <section className="py-24 sm:py-32 2xl:py-40 3xl:py-48 4xl:py-56 px-5 sm:px-8 lg:px-12 2xl:px-16 3xl:px-24 4xl:px-32" data-solution-bridge>
+      <div className="w-full max-w-[2000px] 3xl:max-w-[2200px] 4xl:max-w-[2400px] mx-auto">
+        <p
+          data-kinetic-words
+          className="max-w-4xl mx-auto text-3xl sm:text-4xl lg:text-[2.75rem] 2xl:text-5xl font-semibold tracking-tight text-center leading-[1.22] text-stone-900"
+        >
+          <span
+            aria-hidden="true"
+            data-kinetic-word
+            className="mr-3 inline-flex align-middle will-change-transform"
+          >
+            <BrandIcon className="h-9 w-9 shrink-0" size={36} />
+          </span>
+          {words.map((word, idx) => (
+            <span
+              key={`${word}-${idx}`}
+              data-kinetic-word
+              className="inline-block mr-[0.26em] will-change-transform"
+            >
+              {word}
             </span>
-            <span>{dict?.solutionBridge?.line ?? ''}</span>
-          </p>
-        </FadeUp>
+          ))}
+        </p>
       </div>
     </section>
   )

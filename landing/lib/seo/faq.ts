@@ -1,7 +1,7 @@
 import type { Dictionary } from '@/lib/i18n/dict'
 
 /** Questions shown on the homepage; the full set lives on /faq/. */
-export const HOME_FAQ_LIMIT = 8
+export const HOME_FAQ_LIMIT = 5
 
 export function faqQuestions(dictionary: Dictionary): { q: string; a: string }[] {
   return (dictionary.faq?.questions ?? []).filter(

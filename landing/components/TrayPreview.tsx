@@ -49,10 +49,11 @@ export function TrayPreview({ locale }: TrayPreviewProps) {
     setAutostart(true)
   }
 
-  const statusOn = enabled && state !== 'closed'
-  const dotClass = state === 'quitting'
-    ? 'tray-status-dot-quitting'
-    : statusOn
+  const statusOn = enabled && state === 'running'
+  const dotClass =
+    state === 'quitting'
+      ? 'tray-status-dot-quitting'
+      : statusOn
       ? 'tray-status-dot-on'
       : 'tray-status-dot-off'
   const textClass = statusOn ? 'tray-status-text-on' : 'tray-status-text-off'
@@ -63,81 +64,62 @@ export function TrayPreview({ locale }: TrayPreviewProps) {
 
   return (
     <div
-      className={`tray-panel-root tray-panel-flex${isQuitting ? ' tray-quitting' : ''}`}
-      data-testid="tray-preview"
+      role="region"
+      aria-label="Prévia da bandeja do sistema"
+      data-testid="tray-preview-card"
+      className="tray-panel-root w-full max-w-[340px] sm:max-w-[360px] mx-auto p-4 sm:p-5 rounded-2xl shadow-xl border border-border/80 bg-card text-card-foreground select-none transition-all duration-200"
     >
-      <div className="tray-header">
-        <span className="tray-header-title">{labels.header}</span>
-        <div className="tray-header-status">
-          <span className={`tray-status-dot ${dotClass}`} aria-hidden />
-          <span className={`tray-status-text ${textClass}`}>{statusText}</span>
+      <div className="flex items-center justify-between pb-3 border-b border-border/50">
+        <div className="flex items-center gap-2">
+          <span className={`h-2.5 w-2.5 rounded-full ${dotClass} transition-colors`} />
+          <span className="font-semibold text-sm">{labels.header}</span>
         </div>
+        <span className={`text-xs font-medium px-2 py-0.5 rounded-full bg-muted ${textClass}`}>
+          {statusText}
+        </span>
       </div>
 
-      {isClosed ? (
-        <button
-          type="button"
-          onClick={handleReopen}
-          className="tray-reopen-button"
-        >
-          {labels.reopen}
-        </button>
-      ) : (
-        <div className="tray-content">
-          <div className="tray-section">
-            <div className="tray-row">
-              <span className="tray-row-app-icon">
-                <Globe className="h-3 w-3" />
-              </span>
-              <span className="tray-row-label">{labels.current_app}</span>
-            </div>
-          </div>
-
-          <div className="tray-divider" />
-
-          <div className="tray-section">
-            <div className="tray-row">
-              <span className="tray-row-icon">
-                <MousePointer2 className="h-4 w-4" />
-              </span>
-              <span className="tray-row-label">{labels.smooth_scrolling}</span>
-              <Switch
-                checked={enabled}
-                onCheckedChange={setEnabled}
-                aria-label={labels.smooth_scrolling}
-                disabled={isQuitting}
-              />
-            </div>
-            <div className="tray-row">
-              <span className="tray-row-icon">
-                <Monitor className="h-4 w-4" />
-              </span>
-              <span className="tray-row-label">{labels.start_with_windows}</span>
-              <Switch
-                checked={autostart}
-                onCheckedChange={setAutostart}
-                aria-label={labels.start_with_windows}
-                disabled={isQuitting}
-              />
-            </div>
-          </div>
-
-          <div className="tray-divider" />
-
-          <div className="tray-section tray-section-last">
-            <button type="button" className={`tray-row tray-row-action tray-row-button border-0 bg-transparent p-0 text-left font-[inherit]${pulseSettings ? ' tray-row-pulse' : ''}`} onClick={() => setPulseSettings(true)}>
-              <span className="tray-row-icon">
-                <Settings className="h-4 w-4" />
-              </span>
-              <span className="tray-row-label">{labels.open_settings}</span></button>
-            <button type="button" className="tray-row tray-row-action tray-row-destructive tray-row-button border-0 bg-transparent p-0 text-left font-[inherit]" onClick={handleQuit}>
-              <span className="tray-row-icon">
-                <Power className="h-4 w-4" />
-              </span>
-              <span className="tray-row-label">{labels.quit}</span></button>
-          </div>
+      <div className="py-3 space-y-3">
+        <div className="flex items-center justify-between min-h-[44px] py-1">
+          <span className="text-sm font-medium">{labels.smooth_scrolling}</span>
+          <Switch
+            checked={enabled}
+            onCheckedChange={setEnabled}
+            disabled={isQuitting || isClosed}
+            aria-label={labels.smooth_scrolling}
+          />
         </div>
-      )}
+
+        <div className="flex items-center justify-between min-h-[44px] py-1">
+          <span className="text-sm font-medium">{labels.start_with_windows}</span>
+          <Switch
+            checked={autostart}
+            onCheckedChange={setAutostart}
+            disabled={isQuitting || isClosed}
+            aria-label={labels.start_with_windows}
+          />
+        </div>
+
+        <div className="pt-2 border-t border-border/50 space-y-1">
+          <button
+            type="button"
+            onClick={() => setPulseSettings(true)}
+            className="flex items-center gap-2.5 w-full px-3 py-2.5 text-xs sm:text-sm font-medium rounded-lg hover:bg-muted transition-colors text-left min-h-[44px]"
+          >
+            <Settings className="h-4 w-4 text-muted-foreground" />
+            <span>{labels.open_settings}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleQuit}
+            className="flex items-center gap-2.5 w-full px-3 py-2.5 text-xs sm:text-sm font-medium rounded-lg text-destructive hover:bg-destructive/10 transition-colors text-left min-h-[44px]"
+          >
+            <Power className="h-4 w-4" />
+            <span>{labels.quit}</span>
+          </button>
+        </div>
+      </div>
     </div>
   )
 }

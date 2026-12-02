@@ -2,57 +2,97 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Local self-hosted editorial fonts (landing/public/fonts) */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('/fonts/instrument-serif-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 5.9% 39.2%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
+    /* Editorial Light Minimalist — warm off-white paper & deep studio ink */
+    --background: 40 33% 97%;
+    --foreground: 28 10% 10%;
+    --card: 40 28% 99%;
+    --card-foreground: 28 10% 10%;
+    --popover: 40 28% 99%;
+    --popover-foreground: 28 10% 10%;
+    --primary: 28 10% 10%;
+    --primary-foreground: 40 33% 97%;
+    --secondary: 38 22% 93%;
+    --secondary-foreground: 28 10% 12%;
+    --muted: 38 20% 93%;
+    --muted-foreground: 30 7% 40%;
+    --accent: 38 24% 91%;
+    --accent-foreground: 28 10% 10%;
     --destructive: 0 84.2% 42%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.5rem;
+    --border: 36 16% 87%;
+    --input: 36 16% 87%;
+    --ring: 28 10% 10%;
+    --radius: 0.75rem;
 
-    --brand-from: 220 90% 65%;
-    --brand-to: 260 80% 70%;
+    --brand-from: 36 42% 56%;
+    --brand-to: 28 24% 32%;
     --surface-elevated: var(--card);
     --ambient-accent: var(--brand-from);
-    --chapter-space: clamp(5rem, 10vw, 9rem);
+    --chapter-space: clamp(5rem, 9vw, 9.5rem);
   }
+}
 
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 4% 70%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-  }
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 @layer base {
@@ -62,19 +102,35 @@
   html {
     @apply bg-background;
     overflow-x: clip;
+    width: 100%;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     @apply text-foreground antialiased;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
     overflow-x: clip;
+    width: 100%;
+    min-width: 320px;
     font-size: 16px;
     line-height: 1.6;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .font-sans {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  }
+  .font-serif {
+    font-family: 'Instrument Serif', Georgia, Cambria, serif;
   }
   .font-display {
-    font-family: ui-sans-serif, system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   }
   h1, h2, h3, h4, h5, h6 {
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
     font-weight: 700;
+  }
+  h1, h2 {
+    letter-spacing: -0.04em;
+    text-wrap: balance;
   }
 }
 
@@ -96,13 +152,38 @@
     border-radius: 4px;
   }
 
-  /* Remove default focus outline for mouse users, keep for keyboard */
   :focus:not(:focus-visible) {
     outline: none;
   }
 }
 
 @layer components {
+  @keyframes logo-marquee {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  .animate-logo-marquee {
+    display: flex;
+    width: max-content;
+    animation: logo-marquee 34s linear infinite;
+    will-change: transform;
+  }
+
+  .group:hover .animate-logo-marquee {
+    animation-play-state: paused;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-logo-marquee {
+      animation: none;
+    }
+  }
+
   .bg-dot-grid::before {
     content: '';
     position: absolute;

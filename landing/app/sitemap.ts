@@ -7,12 +7,17 @@ export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: PageKind[] = ['home', 'how-it-works', 'faq', 'privacy']
-  const localizedPages = locales.flatMap((locale) => pages.map((page) => ({
-    url: absoluteLocaleUrl(locale, page),
-    lastModified: CONTENT_UPDATED,
-    changeFrequency: page === 'home' ? 'weekly' as const : 'monthly' as const,
-    priority: page === 'home' ? 1 : page === 'privacy' ? 0.3 : 0.8,
-  })))
+  const localizedPages = locales.flatMap((locale) =>
+    pages.map((page) => ({
+      url: absoluteLocaleUrl(locale, page),
+      lastModified: CONTENT_UPDATED,
+      changeFrequency: page === 'home' ? ('weekly' as const) : ('monthly' as const),
+      priority: page === 'home' ? 1 : page === 'privacy' ? 0.3 : 0.8,
+    }))
+  )
+  const uniqueLocalizedPages = Array.from(
+    new Map(localizedPages.map((entry) => [entry.url, entry])).values()
+  )
   const intentPages = intentLinks.map(({ slug }) => ({
     url: `${BASE_URL}${intentPath(slug)}`,
     lastModified: INTENT_CONTENT_UPDATED,
@@ -20,5 +25,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  return [...localizedPages, ...intentPages]
+  return [...uniqueLocalizedPages, ...intentPages]
 }

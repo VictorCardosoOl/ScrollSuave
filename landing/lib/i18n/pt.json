@@ -1,0 +1,950 @@
+{
+  "nav": {
+    "github": "GitHub",
+    "stars": "estrelas"
+  },
+  "seo": {
+    "title": "Scroll Suave para Windows | Rolagem Fluida e Precisa",
+    "description": "Software gratuito de rolagem suave para Windows 10 e 11. Rolagem fluida a 120 Hz, perfis por aplicativo e sem telemetria."
+  },
+  "geo": {
+    "title": "O que é o SmoothScroll?",
+    "answer": "O SmoothScroll é um software gratuito de rolagem suave para Windows 10 e 11. Ele transforma o giro do scroll do mouse em uma animação fluida a 120 Hz, permitindo configurar perfis e exclusões para aplicativos específicos. É de código aberto, transparente e construído sem qualquer telemetria.",
+    "evidence": "Mantido por contribuidores · Atualizado recentemente",
+    "faqQuestion": "O que é o SmoothScroll?",
+    "faqAnswer": "O SmoothScroll é um utilitário leve para Windows 10 e 11 que suaviza a rolagem do mouse com curvas de aceleração a 120 Hz e perfis por programa.",
+    "guideLabel": "Veja como o SmoothScroll funciona",
+    "sourceLabel": "Ver código-fonte no GitHub",
+    "releaseLabel": "Ver versão mais recente"
+  },
+  "hero": {
+    "eyebrow": "Para Windows",
+    "title": "Rolagem suave no Windows,",
+    "titleAccent": "finalmente feita da forma certa.",
+    "subtitle": "Um motor de interpolação a 120 Hz para cada giro da roda do mouse, em qualquer aplicativo. Criado para quem percebe a diferença entre uma rolagem suave e travamentos incômodos. Gratuito para Windows 10 e 11.",
+    "cta": "Baixar SmoothScroll para Windows",
+    "trustLine": "Gratuito. Sem telemetria. Código aberto.",
+    "seeHow": "Veja como funciona",
+    "demoPrompt": "Role o cartão abaixo. Depois acione a chave.",
+    "demoToast": "Quer sentir a diferença no seu PC? Baixe agora."
+  },
+  "painPoints": {
+    "title": "A rolagem padrão do Windows é travada",
+    "points": [
+      {
+        "title": "Cada aplicativo tem um comportamento diferente",
+        "description": "O Chrome faz de um jeito, o Edge de outro e o Explorador de Arquivos não suaviza nada. Você fica refém do que cada desenvolvedor decidiu."
+      },
+      {
+        "title": "Softwares de marcas famosas são pesados",
+        "description": "Os utilitários proprietários exigem contas, pesam na memória e só funcionam com mouses específicos da mesma marca."
+      },
+      {
+        "title": "Sistemas anti-cheat costumam bloquear ferramentas",
+        "description": "Muitos utilitários de mouse são detectados indevidamente. O SmoothScroll desativa automaticamente em jogos e apps protegidos."
+      }
+    ]
+  },
+  "solutionBridge": {
+    "line": "Um único motor leve. Todas as janelas. Você escolhe a suavidade."
+  },
+  "features": {
+    "title": "Tudo o que você precisa, sem excessos",
+    "items": [
+      {
+        "title": "Motor baseado em velocidade a 120 Hz",
+        "description": "Cada clique da roda do mouse é transformado em um impulso suave sincronizado com a taxa de atualização do seu monitor."
+      },
+      {
+        "title": "Perfis por monitor",
+        "description": "Seu monitor 4K em casa e o de 1080p no trabalho pedem sensibilidades diferentes. Ajuste a curva exata para cada tela."
+      },
+      {
+        "title": "Perfis individuais por aplicativo",
+        "description": "Deixe o navegador ágil, o VS Code ultra macio e o Photoshop com resposta direta sem aceleração."
+      },
+      {
+        "title": "Suporte aprimorado a apps UWP e WinUI",
+        "description": "Janelas modernas do Windows frequentemente ignoram rolagens sintéticas. Nós garantimos que elas rolem suavemente."
+      },
+      {
+        "title": "Modo Jogo automático",
+        "description": "Detecta automaticamente jogos em tela cheia e desativa a interceptação para garantir latência zero nas suas partidas."
+      },
+      {
+        "title": "Zero telemetria ou rastreamento",
+        "description": "Sem coleta de dados, sem requisições ocultas para servidores externos. Seus movimentos de mouse nunca saem da sua máquina."
+      }
+    ]
+  },
+  "trayPreview": {
+    "title": "Discreto na barra de tarefas",
+    "subtitle": "Um menu prático que faz o essencial: ligar, desligar, abrir configurações ou pausar para o app atual. Simples assim."
+  },
+  "stats": {
+    "title": "Confiado por desenvolvedores e usuários",
+    "githubStars": "Estrelas no GitHub",
+    "downloads": "Downloads realizados",
+    "version": "Versão estável",
+    "fallback": {
+      "stars": "1.2k",
+      "downloads": "15k+",
+      "version": "v1.36.0"
+    }
+  },
+  "indie": {
+    "title": "Projeto independente e transparente",
+    "subtitle": "Focado em performance, código aberto e respeito ao usuário.",
+    "points": [
+      "Código-fonte aberto para auditoria e contribuição",
+      "Zero coleta de dados pessoais ou telemetria",
+      "Sem anúncios, sem versões pagas limitadas",
+      "Desenvolvido com Rust e tecnologias de alta performance"
+    ],
+    "cta": "Conheça o projeto no GitHub"
+  },
+  "install": {
+    "title": "Comece a usar em menos de 1 minuto",
+    "subtitle": "Baixe, execute e sinta a diferença imediatamente.",
+    "tabs": {
+      "windows": {
+        "label": "Windows 10 / 11",
+        "steps": [
+          "Clique no botão de download acima",
+          "Execute o instalador .exe",
+          "O SmoothScroll iniciará na barra de tarefas já funcionando",
+          "Role qualquer página e sinta a maciez imediata"
+        ]
+      }
+    },
+    "filename": "SmoothScrollSetup.exe",
+    "note": {
+      "windows": "Salvo em %LOCALAPPDATA% por padrão"
+    },
+    "cta": "Baixar SmoothScroll para Windows"
+  },
+  "faq": {
+    "title": "Perguntas frequentes",
+    "subtitle": "Tudo o que você precisa saber sobre segurança, instalação e uso.",
+    "seo": {
+      "title": "FAQ - SmoothScroll: Dúvidas frequentes",
+      "description": "Perguntas e respostas sobre o utilitário de rolagem suave para Windows."
+    },
+    "items": [
+      {
+        "question": "O SmoothScroll é realmente gratuito?",
+        "answer": "Sim, totalmente gratuito e de código aberto. Não há cobranças, assinaturas nem recursos bloqueados."
+      },
+      {
+        "question": "Ele afeta meus jogos?",
+        "answer": "Não. O SmoothScroll possui detecção automática de jogos em tela cheia (Modo Jogo), suspendendo o tratamento de rolagem para que você tenha 100% da precisão original do sensor."
+      },
+      {
+        "question": "Funciona com qualquer mouse?",
+        "answer": "Sim! Funciona com qualquer mouse USB, sem fio, Bluetooth ou touchpad conectado ao Windows."
+      },
+      {
+        "question": "Preciso de permissões de administrador?",
+        "answer": "Não para o uso diário padrão. O executável roda como usuário comum com baixíssimo consumo de memória RAM."
+      }
+    ],
+    "viewAll": "Ver todas as perguntas",
+    "backToHome": "Voltar para o início",
+    "questions": [
+      {
+        "q": "Funciona em todos os aplicativos?",
+        "a": "O SmoothScroll intercepta os eventos da roda do mouse no Windows antes de chegarem aos aplicativos, funcionando em praticamente tudo — Chrome, VS Code, Explorador de Arquivos, pacotes Adobe e muito mais."
+      },
+      {
+        "q": "Isso vai gastar a bateria do meu notebook?",
+        "a": "Não. O SmoothScroll consome praticamente zero CPU em repouso e só processa eventos durante a rolagem. A maioria dos usuários não percebe nenhum impacto mensurável na bateria."
+      },
+      {
+        "q": "É seguro? O que o instalador coloca no sistema?",
+        "a": "O instalador para Windows é por usuário, sem exigir privilégios de administrador. Ele instala o app em %LOCALAPPDATA% e o inicia automaticamente. Nenhum serviço, driver ou servidor de rede é instalado."
+      },
+      {
+        "q": "O SmoothScroll é seguro?",
+        "a": "Sim. O SmoothScroll é um executável independente sem serviço, daemon, driver de sistema, conexões ocultas ou telemetria. Você pode conferir tudo lendo o código-fonte no GitHub."
+      },
+      {
+        "q": "Qual a diferença para a rolagem suave nativa do Windows?",
+        "a": "A rolagem nativa do Windows varia de aplicativo para aplicativo e costuma ser inconsistente. O SmoothScroll aplica uma curva unificada e configurável em todo o sistema, com perfis por aplicativo, intensidade ajustável e atalho instantâneo."
+      },
+      {
+        "q": "Funciona com mouses gamer ou de alto DPI?",
+        "a": "Sim. O SmoothScroll respeita o deslocamento real enviado pelo seu hardware e aplica a suavização por cima. Funciona com todos os mouses testados, incluindo modelos gamer e de alta taxa de atualização."
+      },
+      {
+        "q": "Posso desativar para aplicativos específicos?",
+        "a": "Sim. Perfis de exclusão por aplicativo já vêm integrados. Basta abrir o painel na bandeja do sistema e adicionar o programa à lista de exclusões."
+      },
+      {
+        "q": "Quais versões do Windows são suportadas?",
+        "a": "Windows 10 e Windows 11 são totalmente suportados."
+      },
+      {
+        "q": "Existe versão para Linux?",
+        "a": "Ainda não. Atualmente o SmoothScroll suporta Windows 10 e 11. O suporte ao Linux está nos planos e novas versões são anunciadas na página de Releases do GitHub."
+      },
+      {
+        "q": "Como faço para desinstalar?",
+        "a": "Basta encerrar e remover o aplicativo ou usar o desinstalador padrão do Windows — não há drivers nem serviços extras escondidos no sistema."
+      },
+      {
+        "q": "Funciona com aplicativos UWP e WinUI?",
+        "a": "Sim. Aplicativos WinUI ignoram eventos sintéticos de rolagem por padrão; o SmoothScroll possui um modo específico para garantir que a rolagem funcione neles. A opção fica em Configurações → Rolagem."
+      },
+      {
+        "q": "Sistemas anti-cheat podem bloquear o aplicativo?",
+        "a": "O SmoothScroll detecta automaticamente processos elevados (administrador / UAC) e jogos conhecidos, repassando o sinal bruto do mouse sem interferência. Não é necessário configurar nada manualmente."
+      },
+      {
+        "q": "Qual a diferença em relação ao Logi Options+ ou Razer Synapse?",
+        "a": "O SmoothScroll funciona com qualquer mouse reconhecido pelo Windows, não apenas de uma única marca. Ele opera de forma leve no nível da interface do sistema, sem exigir conta nem suites pesadas."
+      },
+      {
+        "q": "Posso inverter a direção da rolagem (rolagem natural)?",
+        "a": "Sim. A opção de inverter a direção pode ser ativada globalmente ou por perfil de aplicativo, permitindo ajustar a sensação exatamente como você preferir."
+      },
+      {
+        "q": "O SmoothScroll é realmente gratuito? Tem alguma pegadinha?",
+        "a": "Sim, é gratuito para uso pessoal, educacional, de pesquisa e interno. Não existe plano pago, anúncios nem recursos bloqueados. O código-fonte está disponível sob a licença FSL-1.1 (que se converte em Apache 2.0 após dois anos de cada lançamento)."
+      },
+      {
+        "q": "Precisa de conta ou coleta algum dado de telemetria?",
+        "a": "Sem conta, sem telemetria e sem analytics invasivo. As configurações ficam armazenadas localmente em %APPDATA%\\SmoothScroll\\settings.json e os logs permanecem apenas no seu computador."
+      },
+      {
+        "q": "Como instalo o SmoothScroll no Windows?",
+        "a": "Baixe o instalador diretamente pelo botão de download desta página ou pela página de Releases no GitHub e execute. A instalação é por usuário, sem precisar de permissão de administrador."
+      },
+      {
+        "q": "O que o tamanho do passo, tempo de animação e curva realmente mudam?",
+        "a": "O tamanho do passo define quantos pixels cada clique da roda percorre; o tempo de animação define quanto dura a desaceleração; e a curva controla a forma do movimento. Ajuste primeiro a distância, depois a duração e por fim a curva."
+      },
+      {
+        "q": "Quais ajustes devo testar primeiro?",
+        "a": "Comece com o padrão (passo de 144 px, animação de 220 ms, curva Quintic Out). Se a página rolar demais por giro, reduza o passo; se parar rápido demais, aumente gradualmente o tempo de animação."
+      },
+      {
+        "q": "Para que servem a aceleração e a proporção cauda/cabeça?",
+        "a": "A aceleração permite que giros rápidos e seguidos acumulem embalo para percorrer páginas longas, respeitando o limite máximo configurado. A proporção cauda/cabeça define o quão longa é a desaceleração final."
+      },
+      {
+        "q": "Funciona com touchpads de precisão?",
+        "a": "Sim. Há uma seção dedicada para dispositivos na janela de configurações, com controle próprio de suavização, multiplicador de pixels e fator de aceleração."
+      },
+      {
+        "q": "Tem suporte a monitores de alta taxa de atualização (120/144 Hz+)?",
+        "a": "Sim. O motor emite movimentos interpolados a 120 Hz, mantendo a rolagem extremamente fluida em telas rápidas. Você também pode criar perfis diferentes para cada monitor."
+      },
+      {
+        "q": "O que são perfis de rolagem e atribuições por aplicativo?",
+        "a": "Perfis são predefinições nomeadas (como Ágil ou Leitura Lenta) com seu próprio passo, tempo e curva. Você pode vincular um perfil a um executável como chrome.exe para que cada programa tenha sua sensação ideal."
+      },
+      {
+        "q": "O que é o atalho global e posso personalizá-lo?",
+        "a": "O atalho padrão Ctrl + Alt + S ativa ou pausa a suavização no sistema inteiro sem tirar as mãos do teclado. Você pode alterá-lo em Comportamento → Combinação de atalho."
+      },
+      {
+        "q": "O zoom com Ctrl + roda do mouse continua funcionando em navegadores e editores?",
+        "a": "Sim. O repasse direto de Ctrl + roda envia o comando original sem atraso para zoom em navegadores, VS Code, Photoshop e Figma, podendo limpar a inércia pendente no instante em que a tecla é pressionada."
+      },
+      {
+        "q": "O SmoothScroll prejudica o desempenho ou FPS em jogos?",
+        "a": "Não. O Modo Jogo pausa automaticamente o motor quando um jogo conhecido está em primeiro plano, devolvendo o sinal puro do mouse. O aplicativo nunca injeta código dentro de processos de jogos."
+      },
+      {
+        "q": "Existe suporte para outros sistemas além do Windows?",
+        "a": "No momento o foco e suporte oficial estão no Windows 10 e Windows 11. Novas plataformas e lançamentos futuros são anunciados na página de Releases do GitHub."
+      },
+      {
+        "q": "O que diferencia o SmoothScroll de outros utilitários gratuitos?",
+        "a": "Funciona com qualquer mouse reconhecido pelo Windows, roda como um executável leve sem drivers nem serviços de fundo, oferece perfis por aplicativo e por monitor com repasse de teclas modificadoras e é 100% livre de telemetria."
+      },
+      {
+        "q": "O SmoothScroll não está suavizando um aplicativo específico — como resolver?",
+        "a": "Verifique três pontos: se o programa não está na lista de aplicativos excluídos, se ele não está rodando como administrador (por segurança o sinal bruto passa direto) e, para apps WinUI, se a opção correspondente está ativa em Configurações → Rolagem."
+      },
+      {
+        "q": "Como faço backup ou transfiro minhas configurações para outro PC?",
+        "a": "Use a opção de Backup e restauração na aba Sobre para exportar todas as configurações em um arquivo JSON e importá-lo em outro computador, sem precisar de conta nem nuvem."
+      },
+      {
+        "q": "Preciso alterar a configuração 'linhas por rolagem' do Windows?",
+        "a": "Não. O SmoothScroll possui controle próprio de tamanho de passo, então você pode manter a configuração padrão do Windows intacta e ajustar tudo direto no aplicativo."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Pare de brigar com a rolagem travada.",
+    "subtitle": "Um clique para baixar. Você vai sentir a diferença nos primeiros 5 segundos.",
+    "description": "Um clique para baixar. Você vai sentir a diferença nos primeiros 5 segundos.",
+    "cta": "Baixar SmoothScroll para Windows",
+    "ctaSub": "Compatível com Windows 10 e 11 (64-bit)."
+  },
+  "privacy": {
+    "title": "Política de Privacidade",
+    "subtitle": "O SmoothScroll não coleta nenhum dado pessoal. Esta página explica detalhadamente o compromisso com a sua privacidade.",
+    "updated": "Atualizado em outubro de 2026",
+    "backToHome": "Voltar para o início",
+    "seo": {
+      "title": "Privacidade | SmoothScroll",
+      "description": "Política de privacidade do SmoothScroll."
+    },
+    "intro": "Esta Política de Privacidade explica quais informações o aplicativo SmoothScroll e este site tratam, por que fazem isso e quais escolhas você possui. Em resumo: o aplicativo foi projetado para funcionar totalmente offline no seu dispositivo. Não mantemos nenhum servidor que receba seus dados pessoais e não coletamos, vendemos nem compartilhamos informações pessoais.",
+    "sections": [
+      {
+        "heading": "Escopo",
+        "paragraphs": [
+          "Esta política se aplica ao aplicativo SmoothScroll para Windows e a este site institucional, independentemente de você tê-lo obtido pelo site oficial ou pelo GitHub. Ela não cobre serviços de terceiros, que possuem políticas próprias (veja \"Serviços de terceiros\" abaixo)."
+        ]
+      },
+      {
+        "heading": "Informações que NÃO coletamos",
+        "paragraphs": [
+          "O aplicativo foi construído para que sua atividade nunca chegue até nós:"
+        ],
+        "bullets": [
+          "Sem conta ou cadastro — o aplicativo funciona imediatamente sem login.",
+          "Sem analytics ou estatísticas de uso — nunca sabemos quais programas você usa, quais arquivos abre ou quais sites visita.",
+          "Sem telemetria ou envio automático de falhas — relatórios de erro nunca são transmitidos em segundo plano.",
+          "Sem anúncios ou rastreadores publicitários.",
+          "Sem cookies de rastreamento definidos por nós — o site é estático e armazena apenas a preferência de idioma localmente."
+        ]
+      },
+      {
+        "heading": "Dados armazenados no seu dispositivo (dados locais)",
+        "paragraphs": [
+          "Como quase todo aplicativo desktop, o SmoothScroll guarda apenas o necessário na sua máquina:"
+        ],
+        "bullets": [
+          "Configurações: suas preferências de rolagem e perfis por aplicativo, salvas em %APPDATA%\\SmoothScroll\\settings.json no Windows.",
+          "Logs: registros locais de diagnóstico gravados em pasta local, que você pode abrir pela aba Sobre."
+        ],
+        "outro": "Esses dados nunca são transmitidos para nós. Você pode visualizar, editar ou apagar tudo a qualquer momento."
+      },
+      {
+        "heading": "Verificação de atualizações",
+        "paragraphs": [
+          "Quando habilitado ou solicitado manualmente, o aplicativo consulta o GitHub (github.com) para verificar se há uma nova versão disponível. Trata-se de uma requisição HTTPS padrão; como em qualquer acesso web, o GitHub recebe seu endereço IP e cabeçalhos técnicos básicos do sistema, sem nenhum dado de uso seu.",
+          "Caso você utilize outra loja ou gerenciador de pacotes como o winget, as atualizações seguem as regras do respectivo distribuidor."
+        ]
+      },
+      {
+        "heading": "Serviços de terceiros",
+        "paragraphs": [
+          "O aplicativo e o site contêm links para serviços externos pontuais. Ao interagir com eles, aplicam-se as políticas de privacidade de cada serviço:"
+        ],
+        "bullets": [
+          "Arquivos e Releases no GitHub — verificação de versões e downloads são servidos diretamente pelo GitHub.",
+          "GitHub Issues — ao reportar um problema ou entrar em contato publicamente via issue, o conteúdo publicado fica visível conforme os termos do GitHub."
+        ]
+      },
+      {
+        "heading": "Logs do servidor de hospedagem",
+        "paragraphs": [
+          "Este é um site estático. O provedor de hospedagem pode processar automaticamente logs técnicos padrão (como endereço IP, navegador e páginas acessadas) exclusivamente para segurança e operação da infraestrutura."
+        ]
+      },
+      {
+        "heading": "Bases legais (LGPD e GDPR)",
+        "paragraphs": [
+          "Como não coletamos nem processamos dados pessoais em servidores próprios, não há tratamento de dados pessoais sob nossa custódia. Os provedores externos citados acima atuam como controladores independentes sob suas próprias políticas."
+        ]
+      },
+      {
+        "heading": "Privacidade de crianças e adolescentes",
+        "paragraphs": [
+          "O aplicativo e o site não coletam dados pessoais de nenhum usuário, incluindo menores de idade, por operarem sem coleta de dados."
+        ]
+      },
+      {
+        "heading": "Segurança dos dados",
+        "paragraphs": [
+          "Como suas configurações permanecem apenas no seu dispositivo, não há banco de dados externo sujeito a vazamentos. O arquivo de preferências local é protegido pelas permissões de usuário do próprio Windows."
+        ]
+      },
+      {
+        "heading": "Transferências internacionais",
+        "paragraphs": [
+          "Os terceiros mencionados (como GitHub e o provedor de hospedagem) operam globalmente e podem processar logs técnicos em outros países sob suas respectivas salvaguardas."
+        ]
+      },
+      {
+        "heading": "Seus direitos",
+        "paragraphs": [
+          "Você possui controle total sobre os arquivos locais descritos acima; removê-los apaga completamente qualquer rastro de configuração do aplicativo no seu computador."
+        ]
+      },
+      {
+        "heading": "Alterações nesta política",
+        "paragraphs": [
+          "Podemos atualizar esta política periodicamente. A data de atualização no topo da página reflete sempre a revisão mais recente."
+        ]
+      },
+      {
+        "heading": "Contato",
+        "paragraphs": [
+          "Dúvidas, sugestões ou solicitações? Envie um e-mail para contato@scrollsuave.dev ou abra uma issue em github.com/VictorCardosoOl/ScrollSuave. Costumamos responder em alguns dias."
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "taglineWindows": "Rolagem suave e fluida para Windows.",
+    "copyright": "© 2026 SmoothScroll. Todos os direitos reservados.",
+    "madeBy": "Desenvolvido com foco em alta performance e experiência do usuário.",
+    "links": {
+      "github": "GitHub",
+      "license": "Licença",
+      "privacy": "Privacidade"
+    },
+    "headings": {
+      "product": "Produto",
+      "guides": "Guias",
+      "project": "Projeto"
+    },
+    "product": {
+      "howItWorks": "Como funciona",
+      "install": "Download",
+      "faq": "Perguntas Frequentes"
+    },
+    "project": {
+      "issues": "Relatar um problema"
+    }
+  },
+  "langSwitcher": {
+    "select": "Selecionar idioma",
+    "en": "English",
+    "pt": "Português",
+    "vi": "Tiếng Việt",
+    "zh": "中文"
+  },
+  "howItWorks": {
+    "seo": {
+      "title": "Como Funciona o SmoothScroll | Guia de Rolagem Suave",
+      "description": "Entenda como o SmoothScroll transforma os eventos da roda do mouse em curvas de aceleração suaves a 120 Hz no Windows."
+    },
+    "hero": {
+      "eyebrow": "Guia Completo",
+      "title": "Como o SmoothScroll",
+      "titleAccent": "realmente funciona",
+      "subtitle": "Entenda a arquitetura por trás da interceptação de eventos e da interpolação suave a 120 Hz no Windows.",
+      "ctaPrimary": "Baixar SmoothScroll",
+      "ctaSecondary": "Ir para atalhos de teclado",
+      "backToHome": "Voltar para o início"
+    },
+    "demo": {
+      "caption": "Cada aba e cada ajuste — gravado em tempo real",
+      "alt": "Demonstração animada da janela de configurações do SmoothScroll: Rolagem, Dispositivos, Avançado, Aplicativos, Modo Jogo, Comportamento e Sobre",
+      "hint": "Dica: cada aba tem sua explicação detalhada logo abaixo.",
+      "placeholder": "Demonstração indisponível. Recarregue a página para tentar novamente."
+    },
+    "bigPicture": {
+      "title": "Visão geral do motor",
+      "subtitle": "Três etapas acontecem a cada giro da roda do mouse — 120 vezes por segundo. Veja o que ocorre em cada estágio.",
+      "steps": [
+        {
+          "title": "1. Interceptar",
+          "description": "Um hook de baixo nível no Windows (WH_MOUSE_LL) captura cada evento bruto da roda antes que qualquer janela o receba."
+        },
+        {
+          "title": "2. Suavizar",
+          "description": "Uma curva de desaceleração — Exponencial, Cúbica, Quíntica ou Linear — interpola o deslocamento ao longo da janela de animação. A aceleração soma embalo quando você gira rápido."
+        },
+        {
+          "title": "3. Emitir",
+          "description": "Eventos sintéticos são enviados a 120 Hz para a janela em foco. Aplicativos excluídos e jogos passam direto, sem interferência."
+        }
+      ]
+    },
+    "tabs": {
+      "title": "Todas as abas do aplicativo",
+      "subtitle": "Abra as Configurações (clique com o botão esquerdo no ícone da bandeja) para acompanhar cada controle.",
+      "tocLabel": "Ir para uma aba",
+      "sections": [
+        {
+          "id": "scroll",
+          "label": "Rolagem",
+          "intro": "Os controles principais da sensação de uso. Seis predefinições prontas resolvem 90% dos casos — ou ajuste manualmente nos controles.",
+          "settings": [
+            {
+              "name": "Ativar",
+              "what": "Chave geral. Desligado = rolagem nativa do Windows; ligado = motor do SmoothScroll.",
+              "why": "Permite testar antes e depois instantaneamente sem desinstalar.",
+              "range": "Ligado / Desligado",
+              "defaultValue": "Ligado",
+              "tip": "Use o atalho global (Ctrl+Alt+S) para alternar sem sair do teclado."
+            },
+            {
+              "name": "Tamanho do passo",
+              "what": "Pixels percorridos a cada clique da roda do mouse.",
+              "why": "Maior = avança mais na página por giro; menor = controle mais fino.",
+              "range": "10–500 px",
+              "defaultValue": "144 px",
+              "tip": "Reduza para 96 px ao revisar código e aumente para 200 px em PDFs longos."
+            },
+            {
+              "name": "Tempo de animação",
+              "what": "Quanto tempo cada movimento de rolagem leva para desacelerar por completo.",
+              "why": "Maior = deslize mais sedoso; menor = resposta mais seca e imediata.",
+              "range": "50–1500 ms",
+              "defaultValue": "220 ms",
+              "tip": "Abaixo de 120 ms fica bem próximo ao nativo; acima de 300 ms fica extremamente suave."
+            },
+            {
+              "name": "Curva suave",
+              "what": "Aplica curva de desaceleração a cada movimento. Desligado = rampa linear.",
+              "why": "A desaceleração progressiva é o que torna a rolagem natural em vez de robótica.",
+              "range": "Ligado / Desligado",
+              "defaultValue": "Ligado"
+            },
+            {
+              "name": "Tipo de curva",
+              "what": "Quatro formatos — Exponential Out, Cubic Out, Quintic Out e Linear.",
+              "why": "Cada curva freia de um jeito. Quintic Out entrega a cauda mais fluida.",
+              "range": "Exponential / Cubic / Quintic / Linear",
+              "defaultValue": "Quintic Out",
+              "tip": "Experimente a Quintic Out se quiser a parada mais suave possível."
+            },
+            {
+              "name": "Inverter direção",
+              "what": "Inverte o sentido da roda do mouse (estilo rolagem natural).",
+              "why": "Útil para quem prefere o sentido invertido ou alterna entre touchpad e mouse.",
+              "range": "Ligado / Desligado",
+              "defaultValue": "Desligado"
+            },
+            {
+              "name": "Suavizar rolagem horizontal",
+              "what": "Aplica suavização na inclinação lateral da roda e em Shift + roda.",
+              "why": "Ideal para planilhas largas, linhas do tempo e editores.",
+              "range": "Ligado / Desligado",
+              "defaultValue": "Ligado"
+            },
+            {
+              "name": "Shift converte em horizontal",
+              "what": "Segurar Shift enquanto gira a roda transforma o movimento em rolagem lateral.",
+              "why": "Prático quando o mouse não possui inclinação lateral.",
+              "range": "Ligado / Desligado",
+              "defaultValue": "Ligado"
+            }
+          ]
+        },
+        {
+          "id": "devices",
+          "label": "Dispositivos",
+          "intro": "Ajustes específicos para touchpads de precisão — separados do comportamento da roda do mouse.",
+          "settings": [
+            {
+              "name": "Suavizar rolagem do touchpad",
+              "what": "Aplica curva de suavização na entrada de alta resolução de touchpads.",
+              "why": "Touchpads emitem variações em pixels que também ficam mais fluídas com inércia.",
+              "range": "Ligado / Desligado",
+              "defaultValue": "Ligado"
+            },
+            {
+              "name": "Multiplicador de pixels",
+              "what": "Escala os deltas brutos do touchpad antes de aplicar a suavização.",
+              "why": "Equilibra a sensibilidade do touchpad com a do mouse.",
+              "range": "0.5–3.0×",
+              "defaultValue": "1.0×"
+            },
+            {
+              "name": "Fator de aceleração",
+              "what": "Impulsiona gestos rápidos com dois dedos. 0 desativa totalmente a aceleração.",
+              "why": "Permite rolar rápido em páginas longas mantendo precisão em gestos curtos.",
+              "range": "0–3",
+              "defaultValue": "1"
+            }
+          ]
+        },
+        {
+          "id": "advanced",
+          "label": "Avançado",
+          "intro": "Ajustes finos do motor físico para personalizar a resposta nos mínimos detalhes.",
+          "settings": [
+            {
+              "name": "Janela de aceleração",
+              "what": "Intervalo de tempo em que giros consecutivos acumulam embalo.",
+              "why": "Permite que giros rápidos avancem mais sem precisar forçar os dedos.",
+              "range": "0–300 ms",
+              "defaultValue": "70 ms",
+              "tip": "Valores maiores acumulam mais velocidade. Defina 0 para desativar."
+            },
+            {
+              "name": "Aceleração máxima",
+              "what": "Limite rígido do multiplicador de velocidade acumulada.",
+              "why": "Evita que a página dispare rápido demais em giros intensos.",
+              "range": "1–20×",
+              "defaultValue": "10×"
+            },
+            {
+              "name": "Proporção cauda/cabeça",
+              "what": "Controla o formato da desaceleração entre o início rápido e o final lento.",
+              "why": "Quanto maior, mais ágil o arranque e mais longa a desaceleração suave.",
+              "range": "1–20",
+              "defaultValue": "3"
+            },
+            {
+              "name": "Repasse direto de Ctrl + roda",
+              "what": "Quando Ctrl está pressionado, envia o giro bruto sem suavização.",
+              "why": "Navegadores, VS Code, Photoshop e Figma usam Ctrl + roda para zoom imediato.",
+              "range": "Ligado / Desligado",
+              "defaultValue": "Ligado"
+            },
+            {
+              "name": "Repasse direto de Alt + roda",
+              "what": "Quando Alt está pressionado, envia o giro bruto sem suavização.",
+              "why": "Editores de vídeo e áudio usam Alt + roda para navegar na linha do tempo.",
+              "range": "Ligado / Desligado",
+              "defaultValue": "Desligado"
+            },
+            {
+              "name": "Limpar inércia ao pressionar modificador",
+              "what": "Interrompe a inércia pendente no instante em que Ctrl ou Alt é pressionado.",
+              "why": "Garante que o zoom responda imediatamente após uma rolagem rápida.",
+              "range": "Ligado / Desligado",
+              "defaultValue": "Ligado"
+            },
+            {
+              "name": "Auto-rolagem nas bordas",
+              "what": "Rola automaticamente quando o cursor entra em uma zona próxima à borda da tela.",
+              "why": "Facilita arrastar e soltar arquivos sem precisar soltar o clique.",
+              "range": "Ligado / Desligado + zona + velocidade",
+              "defaultValue": "Desligado",
+              "tip": "Combine com uma tecla modificadora para evitar ativações acidentais."
+            }
+          ]
+        },
+        {
+          "id": "apps",
+          "label": "Aplicativos",
+          "intro": "Regras por aplicativo. Programas diferentes merecem respostas diferentes.",
+          "settings": [
+            {
+              "name": "Perfis de rolagem",
+              "what": "Predefinições nomeadas (ex.: Ágil, Leitura Lenta) com passo, tempo e curva próprios.",
+              "why": "Evita ter que reajustar os controles globais toda vez que troca de tarefa.",
+              "range": "Ilimitado",
+              "defaultValue": "Nenhum",
+              "tip": "Crie perfis pensando no tipo de uso, como 'Leitura longa' para PDFs e artigos."
+            },
+            {
+              "name": "Atribuições por aplicativo",
+              "what": "Vincula o nome de um processo (como chrome.exe) a um perfil específico.",
+              "why": "O navegador pode deslizar suavemente enquanto editores ficam mais diretos.",
+              "range": "Ilimitado",
+              "defaultValue": "Nenhum"
+            },
+            {
+              "name": "Aplicativos excluídos",
+              "what": "Programas que ignoram o SmoothScroll por completo.",
+              "why": "Algumas ferramentas técnicas preferem o sinal bruto da roda do mouse.",
+              "range": "Ilimitado",
+              "defaultValue": "Nenhum"
+            }
+          ]
+        },
+        {
+          "id": "gamemode",
+          "label": "Modo Jogo",
+          "intro": "Pausa automaticamente a suavização sempre que um jogo conhecido estiver em foco.",
+          "settings": [
+            {
+              "name": "Desativar automaticamente em jogos",
+              "what": "Suspende o motor enquanto qualquer processo da lista de jogos estiver em primeiro plano.",
+              "why": "Jogos exigem leitura instantânea e bruta da roda para trocar armas ou ajustar mira.",
+              "range": "Ligado / Desligado",
+              "defaultValue": "Ligado"
+            },
+            {
+              "name": "Lista de jogos conhecidos",
+              "what": "Lista editável de executáveis que ativam o Modo Jogo.",
+              "why": "Adicione seus jogos favoritos ou remova falsos positivos quando quiser.",
+              "range": "Ilimitado",
+              "defaultValue": "Lista padrão curada"
+            }
+          ]
+        },
+        {
+          "id": "behavior",
+          "label": "Comportamento",
+          "intro": "Como o aplicativo se comporta ao iniciar, na bandeja do sistema e ao usar atalhos.",
+          "settings": [
+            {
+              "name": "Atalho global",
+              "what": "Atalho de sistema para ligar ou pausar a suavização em qualquer janela.",
+              "why": "Alterne o efeito instantaneamente sem abrir a janela de configurações.",
+              "range": "Ligado / Desligado",
+              "defaultValue": "Ligado"
+            },
+            {
+              "name": "Combinação de atalho",
+              "what": "Clique no campo e pressione a combinação desejada.",
+              "why": "Evita conflitos com atalhos de outros softwares que você utiliza.",
+              "range": "Qualquer modificador + tecla",
+              "defaultValue": "Ctrl+Alt+S"
+            },
+            {
+              "name": "Iniciar com o Windows",
+              "what": "Abre o SmoothScroll automaticamente ao entrar no sistema.",
+              "why": "Configure uma vez e tenha rolagem fluida desde o primeiro segundo.",
+              "range": "Ligado / Desligado",
+              "defaultValue": "Desligado"
+            },
+            {
+              "name": "Iniciar minimizado na bandeja",
+              "what": "Inicia em segundo plano sem abrir a janela de configurações na tela.",
+              "why": "Combine com Iniciar com o Windows para uma experiência totalmente discreta.",
+              "range": "Ligado / Desligado",
+              "defaultValue": "Ligado"
+            },
+            {
+              "name": "Respeitar redução de movimento do sistema",
+              "what": "Três modos — Automático (segue o Windows), Sempre instantâneo ou Sempre suave.",
+              "why": "Respeita automaticamente as preferências de acessibilidade do sistema.",
+              "range": "Automático / Instantâneo / Suave",
+              "defaultValue": "Automático"
+            }
+          ]
+        },
+        {
+          "id": "about",
+          "label": "Sobre",
+          "intro": "Versão instalada, atualizações, backup e estatísticas locais do aplicativo.",
+          "settings": [
+            {
+              "name": "Versão e atualizações",
+              "what": "Verifica e instala atualizações assinadas.",
+              "why": "Mantém o motor sempre com as correções mais recentes.",
+              "range": "Manual / Automático",
+              "defaultValue": "Verificação manual"
+            },
+            {
+              "name": "Backup e restauração",
+              "what": "Exporta todas as configurações em JSON e importa em outro PC.",
+              "why": "Transfira seus perfis entre máquinas sem refazer nenhum ajuste.",
+              "range": "Arquivo JSON",
+              "defaultValue": "-"
+            },
+            {
+              "name": "Estatísticas locais",
+              "what": "Sessões e tempo de uso calculados apenas no seu computador.",
+              "why": "Acompanhe seu uso sem nenhum envio de dados para a nuvem.",
+              "range": "-",
+              "defaultValue": "-"
+            },
+            {
+              "name": "Abrir pasta de logs",
+              "what": "Abre %APPDATA%\\SmoothScroll\\logs no Explorador de Arquivos.",
+              "why": "Útil caso queira anexar registros ao relatar um problema.",
+              "range": "-",
+              "defaultValue": "-"
+            },
+            {
+              "name": "Reexecutar assistente inicial",
+              "what": "Reabre o guia rápido em 3 passos.",
+              "why": "Volte para uma base equilibrada caso tenha alterado muitos parâmetros.",
+              "range": "-",
+              "defaultValue": "-"
+            }
+          ]
+        }
+      ]
+    },
+    "shortcuts": {
+      "title": "Atalhos de teclado",
+      "subtitle": "Use estes atalhos em qualquer lugar do Windows ou dentro da janela de configurações, conforme a coluna de escopo.",
+      "tableHeaders": {
+        "action": "Ação",
+        "keys": "Teclas",
+        "scope": "Escopo"
+      },
+      "rows": [
+        {
+          "action": "Ligar / pausar rolagem suave",
+          "keys": "Ctrl + Alt + S",
+          "scope": "Todo o sistema"
+        },
+        {
+          "action": "Abrir janela de configurações",
+          "keys": "Clique esquerdo na bandeja",
+          "scope": "Bandeja do sistema"
+        },
+        {
+          "action": "Abrir menu rápido (Ativar, Configurações, Logs, Sair)",
+          "keys": "Clique direito na bandeja",
+          "scope": "Bandeja do sistema"
+        },
+        {
+          "action": "Mostrar guia rápido de atalhos",
+          "keys": "?",
+          "scope": "Janela de configurações"
+        },
+        {
+          "action": "Mover foco entre controles",
+          "keys": "Tab / Shift + Tab",
+          "scope": "Janela de configurações"
+        },
+        {
+          "action": "Ajustar controle deslizante em foco",
+          "keys": "Setas do teclado",
+          "scope": "Janela de configurações"
+        },
+        {
+          "action": "Alternar chave em foco",
+          "keys": "Espaço",
+          "scope": "Janela de configurações"
+        },
+        {
+          "action": "Fechar diálogo / guia de atalhos",
+          "keys": "Esc",
+          "scope": "Janela de configurações"
+        },
+        {
+          "action": "Zoom direto (sem suavização)",
+          "keys": "Ctrl + roda",
+          "scope": "Qualquer aplicativo"
+        },
+        {
+          "action": "Rolagem horizontal",
+          "keys": "Shift + roda",
+          "scope": "Qualquer aplicativo"
+        }
+      ],
+      "hotkeyNote": "O atalho global pode ser alterado em Comportamento → Combinação de atalho para não colidir com suas outras ferramentas."
+    },
+    "tray": {
+      "title": "Na bandeja do sistema",
+      "subtitle": "O SmoothScroll não ocupa espaço na barra de tarefas — tudo fica acessível pela bandeja.",
+      "leftClick": {
+        "title": "Clique esquerdo no ícone da bandeja",
+        "description": "Abre o painel compacto de controle rápido.",
+        "items": [
+          "Ligar / desligar rolagem suave",
+          "Ativar Iniciar com o Windows",
+          "Ativar Iniciar minimizado",
+          "Abrir configurações completas",
+          "Ir para aplicativos excluídos",
+          "Abrir arquivo de log",
+          "Sair do SmoothScroll"
+        ]
+      },
+      "rightClick": {
+        "title": "Clique direito no ícone da bandeja",
+        "description": "Menu de contexto nativo do Windows (ainda mais rápido).",
+        "items": [
+          "Ativar / Desativar",
+          "Abrir Configurações",
+          "Aplicativos Excluídos",
+          "Abrir Arquivo de Log",
+          "Sair"
+        ]
+      },
+      "perApp": {
+        "title": "Cartão do aplicativo atual",
+        "description": "O painel mostra o programa em foco no momento. Pause a suavização para ele ou aplique um perfil sem precisar abrir as configurações completas."
+      }
+    },
+    "recipes": {
+      "title": "Receitas e dicas práticas",
+      "subtitle": "Combinações testadas para diferentes rotinas de trabalho. Salve em Aplicativos → Perfis.",
+      "items": [
+        {
+          "name": "Leitura longa de artigos e PDFs",
+          "scenario": "Leia documentos e livros sem perder a linha de vista.",
+          "suggestion": "Perfil Leitura Lenta",
+          "settings": [
+            "Tamanho do passo: 80 px",
+            "Tempo de animação: 600 ms",
+            "Curva: Quintic Out",
+            "Aceleração máxima: 4×"
+          ]
+        },
+        {
+          "name": "Programação no VS Code / JetBrains",
+          "scenario": "Navegue pelo código com fluidez sem passar do trecho desejado.",
+          "suggestion": "Padrão + repasse de modificadores",
+          "settings": [
+            "Tamanho do passo: 144 px",
+            "Tempo de animação: 220 ms",
+            "Curva: Quintic Out",
+            "Aceleração máxima: 10×",
+            "Avançado → Repasse Ctrl+roda: LIGADO",
+            "Avançado → Repasse Alt+roda: LIGADO",
+            "Avançado → Limpar inércia no modificador: LIGADO"
+          ]
+        },
+        {
+          "name": "Photoshop / Figma / Illustrator",
+          "scenario": "Zoom frequente com Ctrl+roda e rolagem suave nos painéis de camadas.",
+          "suggestion": "Padrão + repasse de Ctrl ligado",
+          "settings": [
+            "Padrões equilibrados",
+            "Avançado → Repasse Ctrl+roda: LIGADO",
+            "Avançado → Limpar inércia no modificador: LIGADO"
+          ]
+        },
+        {
+          "name": "Premiere / Editores de Áudio",
+          "scenario": "Navegação precisa na linha do tempo usando Alt+roda.",
+          "suggestion": "Padrão + repasse de Alt ligado",
+          "settings": [
+            "Avançado → Repasse Alt+roda: LIGADO",
+            "Aplicativos → atribua o perfil Ágil ao editor"
+          ]
+        },
+        {
+          "name": "Jogos competitivos",
+          "scenario": "Troca de armas e mira telescópica com sinal puro do mouse.",
+          "suggestion": "Modo Jogo automático",
+          "settings": [
+            "Modo Jogo → Desativar em jogos: LIGADO",
+            "Adicione o executável do jogo à lista (ex.: cs2.exe)"
+          ]
+        },
+        {
+          "name": "Notebook na bateria",
+          "scenario": "Economize ainda mais energia com animações curtas.",
+          "suggestion": "Perfil Ágil",
+          "settings": [
+            "Tamanho do passo: 200 px",
+            "Tempo de animação: 200 ms",
+            "Curva: Cubic Out",
+            "Aceleração máxima: 14×",
+            "Comportamento → Reduzir movimento: Automático"
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "O que ele faz (e o que não faz)",
+      "points": [
+        "Lê eventos da roda do mouse na camada de acessibilidade/hook do Windows.",
+        "Não injeta código dentro de outros processos.",
+        "Não instala drivers de kernel, serviços nem daemons ocultos.",
+        "Não faz conexões de rede além da verificação opcional de atualizações no GitHub.",
+        "Configurações ficam salvas localmente em %APPDATA%\\SmoothScroll.",
+        "Logs rotacionam diariamente, são mantidos por 7 dias e nunca saem do dispositivo.",
+        "Código disponível sob licença FSL-1.1 → Apache 2.0 automática após 2 anos."
+      ]
+    },
+    "easingViz": {
+      "title": "Curvas de aceleração",
+      "subtitle": "Clique em uma curva para destacá-la.",
+      "curves": {
+        "exponentialOut": "Exponential Out",
+        "cubicOut": "Cubic Out",
+        "quinticOut": "Quintic Out",
+        "linear": "Linear"
+      }
+    },
+    "finalCta": {
+      "title": "Pronto para sentir a diferença?",
+      "subtitle": "Instale em segundos, ajuste ao seu gosto e aproveite uma navegação impecável.",
+      "cta": "Baixar SmoothScroll"
+    }
+  }
+}

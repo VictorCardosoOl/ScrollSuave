@@ -14,7 +14,7 @@
 
 use parking_lot::Mutex;
 use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::time::Instant;
 
 /// Cache cap. LRU eviction when full. 32 is plenty for a normal user's
@@ -148,7 +148,7 @@ fn strip_data_url_prefix(raw: &str) -> String {
 /// Inline base64 encoder to avoid pulling in the `base64` crate for one
 /// feature. PNG payloads are typically < 16 KB; encode/decode perf is
 /// not on the hot path (called once per foreground switch).
-#[cfg_attr(not(target_os = "macos"), allow(dead_code))]
+#[cfg(any(test, target_os = "macos"))]
 #[allow(clippy::manual_div_ceil)]
 fn base64_encode(bytes: &[u8]) -> String {
     const ALPHA: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -180,13 +180,6 @@ fn base64_encode(bytes: &[u8]) -> String {
         out.push('=');
     }
     out
-}
-
-/// Returns the user's home directory icon for the foreground "Finder" / "Explorer"
-/// pseudo-app where applicable. Currently unused but kept as a stub for
-/// future shell-icon support. Returns None.
-pub fn extract_for_bundle(_bundle_path: &PathBuf) -> Option<String> {
-    None
 }
 
 #[cfg(test)]

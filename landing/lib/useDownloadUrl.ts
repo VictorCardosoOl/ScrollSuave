@@ -17,7 +17,7 @@ export interface DownloadInfo {
   error: string | null
 }
 
-const REPO_BASE = 'https://github.com/quangtruong2003/SmoothScroll/releases'
+const REPO_BASE = 'https://github.com/VictorCardosoOl/ScrollSuave/releases'
 const FALLBACK_URL = `${REPO_BASE}/latest`
 const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? ''
 

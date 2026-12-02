@@ -35,8 +35,8 @@ export function OnboardingWizard({ onClose }: Props) {
     try {
       await tauri.applyOnboardingPreset(state.useCase, state.feel);
       await reload();
-    } catch {
-      // ignore backend failure and close wizard
+    } catch (err) {
+      console.error("applyOnboardingPreset failed:", err);
     }
     onClose();
   };
@@ -46,8 +46,8 @@ export function OnboardingWizard({ onClose }: Props) {
     try {
       await tauri.applyOnboardingPreset("General", "Balanced");
       await reload();
-    } catch {
-      // ignore backend failure and close wizard
+    } catch (err) {
+      console.error("applyOnboardingPreset (default) failed:", err);
     }
     onClose();
   };
@@ -56,8 +56,8 @@ export function OnboardingWizard({ onClose }: Props) {
     try {
       await tauri.skipOnboarding();
       await reload();
-    } catch {
-      // ignore backend failure and close wizard
+    } catch (err) {
+      console.error("skipOnboarding failed:", err);
     }
     onClose();
   };

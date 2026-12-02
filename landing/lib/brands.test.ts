@@ -2,8 +2,12 @@ import { describe, it, expect } from 'vitest'
 import { BRANDS } from './brands'
 
 describe('BRANDS', () => {
-  it('has 16 entries', () => {
-    expect(BRANDS).toHaveLength(16)
+  it('has 15 entries', () => {
+    expect(BRANDS).toHaveLength(15)
+  })
+
+  it('excludes macOS / Apple logo', () => {
+    expect(BRANDS.some((b) => b.slug === 'apple' || b.name.toLowerCase() === 'macos')).toBe(false)
   })
 
   it('every brand src is local (starts with /assets/brand-icons/)', () => {

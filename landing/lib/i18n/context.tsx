@@ -32,8 +32,15 @@ export function LanguageProvider({
   const [dict] = useState<Dictionary>(initialDictionary ?? en)
 
   useEffect(() => {
-    if (locale === defaultLocale) localStorage.removeItem(STORAGE_KEY)
-    else localStorage.setItem(STORAGE_KEY, locale)
+    try {
+      if (typeof window === 'undefined' || !window.localStorage) return
+      if (locale === defaultLocale) window.localStorage.removeItem(STORAGE_KEY)
+      else window.localStorage.setItem(STORAGE_KEY, locale)
+    } catch (err) {
+      if (process.env.NODE_ENV !== 'production') {
+        console.warn('[i18n] localStorage unavailable:', err)
+      }
+    }
   }, [locale])
 
   return <LanguageContext.Provider value={{ locale, setLocale, dict }}>{children}</LanguageContext.Provider>

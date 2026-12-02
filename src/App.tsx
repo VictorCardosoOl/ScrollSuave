@@ -35,7 +35,8 @@ export default function App() {
       .then((granted) => {
         if (!cancelled) dispatch({ type: "ACCESSIBILITY_RESULT", granted });
       })
-      .catch(() => {
+      .catch((err) => {
+        console.warn("accessibilityStatus check failed:", err);
         if (!cancelled) dispatch({ type: "ACCESSIBILITY_RESULT", granted: true });
       });
     return () => {
