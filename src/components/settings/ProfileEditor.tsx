@@ -172,7 +172,7 @@ export function ProfileEditor({ profile, onClose }: Props) {
             >
               <Input
                 id="profile-name"
-                className="w-48"
+                className="w-full sm:w-48"
                 value={draft.name}
                 onChange={(e) => patch({ name: e.target.value })}
               />
@@ -190,7 +190,7 @@ export function ProfileEditor({ profile, onClose }: Props) {
                 min={10}
                 max={500}
                 step={5}
-                className="w-48"
+                className="w-full min-w-[120px] sm:w-48"
                 onValueChange={([v]) => patch({ step_size_px: v })}
               />
             </SettingRow>
@@ -207,7 +207,7 @@ export function ProfileEditor({ profile, onClose }: Props) {
                 min={50}
                 max={1500}
                 step={10}
-                className="w-48"
+                className="w-full min-w-[120px] sm:w-48"
                 onValueChange={([v]) => patch({ animation_time_ms: v })}
               />
             </SettingRow>
@@ -224,7 +224,7 @@ export function ProfileEditor({ profile, onClose }: Props) {
                 min={5}
                 max={50}
                 step={1}
-                className="w-48"
+                className="w-full min-w-[120px] sm:w-48"
                 onValueChange={([v]) => patch({ max_velocity: v })}
               />
             </SettingRow>
@@ -241,7 +241,7 @@ export function ProfileEditor({ profile, onClose }: Props) {
                 min={1}
                 max={20}
                 step={1}
-                className="w-48"
+                className="w-full min-w-[120px] sm:w-48"
                 onValueChange={([v]) => patch({ acceleration_max: v })}
               />
             </SettingRow>
@@ -258,7 +258,7 @@ export function ProfileEditor({ profile, onClose }: Props) {
                 min={1}
                 max={20}
                 step={1}
-                className="w-48"
+                className="w-full min-w-[120px] sm:w-48"
                 onValueChange={([v]) => patch({ tail_to_head_ratio: v })}
               />
             </SettingRow>
@@ -284,7 +284,7 @@ export function ProfileEditor({ profile, onClose }: Props) {
                 value={draft.easing_mode}
                 onValueChange={(v) => patch({ easing_mode: v as EasingMode })}
               >
-                <SelectTrigger id="profile-easing-mode" className="w-48">
+                <SelectTrigger id="profile-easing-mode" className="w-full sm:w-48">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -351,7 +351,7 @@ export function ProfileEditor({ profile, onClose }: Props) {
                 value={draft.wheel_output_mode}
                 onValueChange={(v) => patch({ wheel_output_mode: v as WheelOutputMode })}
               >
-                <SelectTrigger id="profile-wheel-output-mode" className="w-48">
+                <SelectTrigger id="profile-wheel-output-mode" className="w-full sm:w-48">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -405,7 +405,7 @@ export function ProfileEditor({ profile, onClose }: Props) {
                 min={0.25}
                 max={4}
                 step={0.25}
-                className="w-48"
+                className="w-full min-w-[120px] sm:w-48"
                 onValueChange={([v]) => patch({ zoom_sensitivity: v })}
               />
             </SettingRow>

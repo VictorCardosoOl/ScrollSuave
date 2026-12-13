@@ -35,19 +35,20 @@ export function Toaster() {
       onKeyDown={dismissKeyedToast}
     >
       <Sonner
+        theme="light"
         closeButton
         position="bottom-right"
         duration={1500}
         toastOptions={{
           classNames: { closeButton: "!hidden" },
           style: {
-            background: "hsl(var(--background))",
+            background: "hsl(var(--card))",
             color: "hsl(var(--foreground))",
             border: "1px solid hsl(var(--border))",
-            width: "300px",
-            padding: "10px 12px",
+            width: "min(300px, calc(100vw - 2rem))",
+            padding: "10px 14px",
           },
-          className: "text-xs",
+          className: "text-xs shadow-lg",
         }}
       />
     </div>

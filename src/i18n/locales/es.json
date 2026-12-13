@@ -21,7 +21,8 @@
     "advanced_scroll": "Desplazamiento avanzado"
   },
   "sidebar": {
-    "tabs_aria": "Pestañas de configuración"
+    "tabs_aria": "Pestañas de configuración",
+    "brand_subtitle": "Scroll engine"
   },
   "permission": {
     "title": "Se requiere acceso de Accesibilidad",
@@ -142,7 +143,7 @@
     "scroll": {
       "label": "Desplazamiento",
       "title": "Desplazamiento",
-      "description": "Activa el desplazamiento, ajusta tamaño del paso, easing, dirección y apariencia."
+      "description": "Enable smooth scrolling and tune direction, easing curves, and presets."
     },
     "devices": {
       "label": "Dispositivos",
@@ -167,7 +168,7 @@
     "about": {
       "label": "Acerca de",
       "title": "Acerca de",
-      "description": "Versión, actualizaciones y registros."
+      "description": "About Victor Cardoso, Pix support, version, updates, and backup."
     },
     "gamemode": {
       "label": "Modo juego",
@@ -281,7 +282,7 @@
     },
     "theme": {
       "title": "Tema",
-      "desc": "Claro, oscuro o seguir al sistema",
+      "desc": "Light interface",
       "Light": "Claro",
       "Dark": "Oscuro",
       "System": "Sistema"
@@ -457,7 +458,10 @@
     "save": "Guardar",
     "add": "Añadir",
     "close": "Cerrar",
-    "load_failed_generic": "No se pudieron cargar los ajustes. Inténtalo de nuevo."
+    "load_failed_generic": "No se pudieron cargar los ajustes. Inténtalo de nuevo.",
+    "back_to_top": "Back to top",
+    "menu": "Menu",
+    "copied": "Copied"
   },
   "about": {
     "version": "Versión",
@@ -479,11 +483,17 @@
     "beta_badge_tooltip": "Las compilaciones de macOS no están firmadas y están en el canal beta hasta que se configure la firma de código.",
     "show_release_notes": "Mostrar notas de la versión",
     "update_check_failed": "No se pudieron buscar actualizaciones. Inténtalo de nuevo.",
-    "update_install_failed": "No se pudo instalar la actualización. Inténtalo de nuevo."
+    "update_install_failed": "No se pudo instalar la actualización. Inténtalo de nuevo.",
+    "creator_role": "Independent developer · Creator of BRASIL █ ARTE",
+    "creator_bio": "Independent developer passionate about fluid software, clean interfaces, and precision everyday tools. Leading BRASIL █ ARTE, crafting digital experiences focused on performance and visual care.",
+    "creator_github": "GitHub",
+    "creator_email": "Contact",
+    "creator_copy_email": "Copy email",
+    "creator_email_copied": "Email copied to clipboard"
   },
   "support": {
     "title": "Apoya este proyecto",
-    "description": "Gracias por usar SmoothScroll. Si te resulta útil, puedes invitarme a un café:",
+    "description": "Thanks for using SmoothScroll! If it makes your day smoother, you can buy me a coffee via Pix:",
     "buy_me_a_coffee": "Invítame a un café",
     "or_bank_transfer": "O transferencia bancaria directa:",
     "bank_account": "Cuenta",
@@ -495,7 +505,18 @@
     "qr_zoom_title": "Escanea para transferir",
     "qr_alt": "VietQR para transferencia bancaria",
     "donate_button": "Toca aquí para donar",
-    "bank_vietnam": "Banco de Vietnam"
+    "bank_vietnam": "Banco de Vietnam",
+    "pix_label": "Pix",
+    "pix_key_label": "Pix key",
+    "pix_key_type": "Phone",
+    "pix_copy_key": "Copy Pix key",
+    "pix_copy_code": "Pix Copy & Paste",
+    "pix_show_qr": "Show Pix QR Code",
+    "pix_copied_key": "Pix key 11977440146 copied!",
+    "pix_copied_code": "Pix Copy & Paste code copied!",
+    "pix_modal_title": "Buy me a coffee via Pix",
+    "pix_modal_desc": "Scan the QR Code in your banking app or copy the Pix key below.",
+    "pix_qr_alt": "Pix QR Code for key 11977440146"
   },
   "forced_update": {
     "title": "Actualización requerida",

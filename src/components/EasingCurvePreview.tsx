@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 import type { EasingMode } from "@/lib/tauri";
 
 interface EasingCurvePreviewProps {
@@ -37,13 +37,14 @@ export function EasingCurvePreview({
   width = 240,
   height = 80,
 }: EasingCurvePreviewProps) {
+  const gradId = useId();
   const path = useMemo(() => {
     const points: string[] = [];
     for (let i = 0; i <= SAMPLES; i++) {
       const t = i / SAMPLES;
       const f = fraction(t, mode, tailToHeadRatio, enabled);
-      const x = t * (width - 4) + 2;
-      const y = (1 - f) * (height - 4) + 2;
+      const x = t * (width - 8) + 4;
+      const y = (1 - f) * (height - 8) + 4;
       points.push(`${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`);
     }
     return points.join(" ");
@@ -56,31 +57,38 @@ export function EasingCurvePreview({
       viewBox={`0 0 ${width} ${height}`}
       role="img"
       aria-label={`${mode} curve preview`}
-      className="rounded-md border bg-muted/30 text-primary"
+      className="h-auto w-full max-w-[280px] rounded-md border border-foreground/15 bg-[#F4F3F0]/70 text-foreground"
     >
+      <defs>
+        <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#E85D43" />
+          <stop offset="52%" stopColor="#D96B96" />
+          <stop offset="100%" stopColor="#8A7AE8" />
+        </linearGradient>
+      </defs>
       <line
-        x1={2}
-        y1={height - 2}
-        x2={width - 2}
-        y2={height - 2}
+        x1={4}
+        y1={height - 4}
+        x2={width - 4}
+        y2={height - 4}
         stroke="currentColor"
-        strokeOpacity="0.15"
+        strokeOpacity="0.16"
         strokeWidth="1"
       />
       <line
-        x1={2}
-        y1={2}
-        x2={2}
-        y2={height - 2}
+        x1={4}
+        y1={4}
+        x2={4}
+        y2={height - 4}
         stroke="currentColor"
-        strokeOpacity="0.15"
+        strokeOpacity="0.16"
         strokeWidth="1"
       />
       <path
         d={path}
         fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
+        stroke={`url(#${gradId})`}
+        strokeWidth="2.25"
         strokeLinecap="round"
         strokeLinejoin="round"
       />

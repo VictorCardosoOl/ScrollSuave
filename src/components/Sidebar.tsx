@@ -1,124 +1,132 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
+import { motion } from "motion/react";
+import { Coffee, Globe } from "lucide-react";
+import { LANDING_COPY } from "@/lib/landingContent";
 import { cn } from "@/lib/utils";
-import { open } from "@tauri-apps/plugin-shell";
-import {
-  AppWindow,
-  Coffee,
-  Gamepad2,
-  Info,
-  Keyboard,
-  Monitor,
-  Moon,
-  Settings as SettingsIcon,
-  Sliders,
-  Sun,
-  Wrench,
-} from "lucide-react";
 import { useSettingsStore } from "@/stores/settingsStore";
 import { setLanguage, SUPPORTED_LANGS, type Lang } from "@/i18n";
-import { tauri, type ThemeMode } from "@/lib/tauri";
-import { IS_LINUX } from "@/lib/platform";
-import { BMC_URL } from "@/lib/donate";
+import { tauri } from "@/lib/tauri";
 import { FlagIcon } from "@/components/FlagIcon";
 import { Button } from "@/components/ui/button";
+import { FlipLink } from "@/components/ui/FlipLink";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
 } from "@/components/ui/select";
+import { TABS, type TabKey } from "@/components/navTabs";
 
-export type TabKey =
-  | "scroll"
-  | "devices"
-  | "advanced"
-  | "apps"
-  | "gamemode"
-  | "behavior"
-  | "about";
-
-interface TabDef {
-  key: TabKey;
-  labelKey: string;
-  icon: ReactNode;
-}
-
-const ALL_TABS: TabDef[] = [
-  { key: "scroll", labelKey: "tabs.scroll.label", icon: <Sliders className="h-4 w-4" /> },
-  { key: "devices", labelKey: "tabs.devices.label", icon: <Keyboard className="h-4 w-4" /> },
-  { key: "advanced", labelKey: "tabs.advanced.label", icon: <Wrench className="h-4 w-4" /> },
-  { key: "apps", labelKey: "tabs.apps.label", icon: <AppWindow className="h-4 w-4" /> },
-  { key: "gamemode", labelKey: "tabs.gamemode.label", icon: <Gamepad2 className="h-4 w-4" /> },
-  { key: "behavior", labelKey: "tabs.behavior.label", icon: <SettingsIcon className="h-4 w-4" /> },
-  { key: "about", labelKey: "tabs.about.label", icon: <Info className="h-4 w-4" /> },
-];
-
-// Linux: hide apps, gamemode tabs (no foreground app detection, no game process detection)
-const TABS = IS_LINUX
-  ? ALL_TABS.filter((t) => t.key !== "apps" && t.key !== "gamemode")
-  : ALL_TABS;
+export type { TabKey } from "@/components/navTabs";
 
 interface SidebarProps {
   active: TabKey;
   onChange: (key: TabKey) => void;
+  onOpenPix?: () => void;
+  onOpenLanding?: () => void;
   t: (key: string) => string;
 }
 
-export function Sidebar({ active, onChange, t }: SidebarProps) {
+/**
+ * Architectural Editorial Top Navigation Bar (md+):
+ * Inspired by minimalist gallery & editorial mastheads — crisp monochrome mark,
+ * single-row horizontal navigation with obsidian active rule, compact language
+ * selector, and solid obsidian Pix action.
+ */
+export function Sidebar({ active, onChange, onOpenPix, onOpenLanding, t }: SidebarProps) {
   return (
-    <nav
-      aria-label={t("sidebar.tabs_aria")}
-      className="native-sidebar flex h-full w-44 shrink-0 flex-col p-2"
-    >
-      <div className="native-sidebar-list flex flex-col gap-0.5">
-        {TABS.map((tab) => {
-          const isActive = active === tab.key;
-          return (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => onChange(tab.key)}
-              aria-current={isActive ? "page" : undefined}
-              className={cn(
-                "sidebar-item relative flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                isActive
-                  ? "bg-accent text-foreground"
-                  : "text-muted-foreground hover:bg-accent hover:text-foreground",
-              )}
-            >
-              {tab.icon}
-              <span>{t(tab.labelKey)}</span>
-            </button>
-          );
-        })}
+    <header className="sticky top-0 z-30 hidden w-full border-b border-foreground/10 bg-[#F4F3F0]/90 backdrop-blur-md md:block">
+      <div className="mx-auto flex h-16 w-full max-w-cinema items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 xl:px-10 2xl:h-[72px] 2xl:px-14 3xl:h-20 3xl:px-20 4xl:px-24">
+        {/* Monochrome Architectural Brand Mark */}
+        <div className="flex shrink-0 items-center gap-2.5">
+          <div
+            aria-hidden="true"
+            className="flex items-center gap-0.5 text-[#0B0B0C]"
+          >
+            <span className="h-3.5 w-1.5 rounded-full bg-current" />
+            <span className="h-3.5 w-3.5 rounded-full bg-current" />
+          </div>
+          <span className="text-sm font-semibold tracking-[-0.03em] text-foreground">
+            SmoothScroll
+          </span>
+        </div>
+
+        {/* Horizontal Editorial Navigation Links */}
+        <nav
+          aria-label={t("sidebar.tabs_aria")}
+          className="flex min-w-0 items-center gap-0.5 lg:gap-1"
+        >
+          {TABS.map((tab) => {
+            const isActive = active === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                onClick={() => onChange(tab.key)}
+                aria-current={isActive ? "page" : undefined}
+                className={cn(
+                  "group relative flex h-16 shrink-0 items-center px-2 text-xs font-medium tracking-[-0.01em] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring lg:px-3 lg:text-[13px]",
+                  isActive
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <FlipLink text={t(tab.labelKey)} className="whitespace-nowrap" />
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active-underline"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className="bg-editorial-gradient absolute bottom-0 left-2 right-2 h-[2px] lg:left-3 lg:right-3"
+                    aria-hidden="true"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* Right Controls: Landing Switcher + Language + Pix Support */}
+        <SidebarActions
+          t={t}
+          onOpenLanding={onOpenLanding}
+          onPixClick={() => {
+            if (onOpenPix) {
+              onOpenPix();
+            } else {
+              onChange("about");
+            }
+          }}
+        />
       </div>
-      <SidebarFooter t={t} />
-    </nav>
+    </header>
   );
 }
 
-function SidebarFooter({ t }: { t: (key: string) => string }) {
+function SidebarActions({
+  t,
+  onOpenLanding,
+  onPixClick,
+}: {
+  t: (key: string) => string;
+  onOpenLanding?: () => void;
+  onPixClick: () => void;
+}) {
   const settings = useSettingsStore((s) => s.settings);
   const patch = useSettingsStore((s) => s.patch);
-  const [version, setVersion] = useState("");
   const [trusted, setTrusted] = useState(false);
 
   useEffect(() => {
-    void tauri.appVersion().then(setVersion);
-    // Trusted devices (the developer's own builds) hide the donate shortcut.
-    void tauri
-      .isTrustedDevice()
-      .then(setTrusted)
-      .catch(() => {
-        // ignore — show the button when the check is unavailable
-      });
+    if (typeof tauri.isTrustedDevice === "function") {
+      void tauri
+        .isTrustedDevice()
+        .then(setTrusted)
+        .catch(() => {
+          // ignore — show the button when the check is unavailable
+        });
+    }
   }, []);
 
   if (!settings) return null;
-
-  const onThemeChange = (mode: ThemeMode) => {
-    patch({ theme: mode });
-  };
 
   const onLangChange = async (next: Lang) => {
     setLanguage(next);
@@ -132,70 +140,36 @@ function SidebarFooter({ t }: { t: (key: string) => string }) {
 
   const currentLang = settings.language as Lang;
 
-  const handleBuyMeACoffee = () => {
-    void open(BMC_URL).catch(() => {
-      // ignore
-    });
-  };
-
-  const themeOptions: { mode: ThemeMode; icon: ReactNode; labelKey: string }[] = [
-    { mode: "Light", icon: <Sun className="h-3.5 w-3.5" />, labelKey: "settings.theme.Light" },
-    { mode: "System", icon: <Monitor className="h-3.5 w-3.5" />, labelKey: "settings.theme.System" },
-    { mode: "Dark", icon: <Moon className="h-3.5 w-3.5" />, labelKey: "settings.theme.Dark" },
-  ];
-
   return (
-    <div className="mt-auto flex flex-col gap-2 border-t pt-3">
-      {!trusted && (
+    <div className="flex shrink-0 items-center gap-2">
+      {onOpenLanding && (
         <Button
-          className="h-8 w-full gap-1.5 bg-[#FFDD00] px-2 text-xs text-black hover:bg-[#FFDD00]/90"
-          onClick={handleBuyMeACoffee}
-          title={t("support.buy_me_a_coffee")}
+          type="button"
+          variant="outline"
+          size="sm"
+          className="h-9 min-h-[36px] gap-1.5 rounded-md px-2.5 text-xs font-medium"
+          onClick={onOpenLanding}
+          title={LANDING_COPY.nav.backToSite}
         >
-          <Coffee className="h-3.5 w-3.5 shrink-0" />
-          <span className="truncate">{t("support.buy_me_a_coffee")}</span>
+          <Globe className="h-3.5 w-3.5 shrink-0" />
+          <span className="hidden whitespace-nowrap xl:inline">
+            {LANDING_COPY.nav.backToSite}
+          </span>
         </Button>
       )}
-      <div
-        role="radiogroup"
-        aria-label={t("settings.theme.title")}
-        className="flex w-full rounded-md border bg-background p-0.5"
-      >
-        {themeOptions.map(({ mode, icon, labelKey }) => {
-          const isActive = settings.theme === mode;
-          return (
-            <button
-              key={mode}
-              type="button"
-              role="radio"
-              aria-checked={isActive}
-              aria-label={t(labelKey)}
-              title={t(labelKey)}
-              onClick={() => onThemeChange(mode)}
-              className={cn(
-                "flex flex-1 items-center justify-center rounded py-1 transition-all duration-150 ease-out",
-                "outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                isActive
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-accent hover:text-foreground",
-              )}
-            >
-              {icon}
-            </button>
-          );
-        })}
-      </div>
       <Select
         value={currentLang}
-        onValueChange={(v) => onLangChange(v as Lang)}
+        onValueChange={(v) => void onLangChange(v as Lang)}
       >
         <SelectTrigger
           aria-label={t("section.language")}
-          className="w-full h-8 px-2 text-xs"
+          className="h-9 w-auto gap-1.5 rounded-md border-foreground/15 bg-white/80 px-2.5 text-xs hover:border-foreground/35"
         >
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="flex items-center gap-1.5">
             <FlagIcon lang={currentLang} />
-            <span className="truncate">{t(`language.${currentLang}`)}</span>
+            <span className="hidden whitespace-nowrap xl:inline">
+              {t(`language.${currentLang}`)}
+            </span>
           </div>
         </SelectTrigger>
         <SelectContent className="bg-popover backdrop-blur-none">
@@ -209,10 +183,21 @@ function SidebarFooter({ t }: { t: (key: string) => string }) {
           ))}
         </SelectContent>
       </Select>
-      {version && (
-        <div className="px-1 text-center text-[0.77rem] tabular-nums text-muted-foreground">
-          v{version}
-        </div>
+
+      {!trusted && (
+        <Button
+          type="button"
+          variant="default"
+          size="sm"
+          className="h-9 min-h-[36px] gap-1.5 rounded-md px-3 text-xs font-medium"
+          onClick={onPixClick}
+          title={t("support.buy_me_a_coffee")}
+        >
+          <Coffee className="h-3.5 w-3.5 shrink-0" />
+          <span className="hidden whitespace-nowrap lg:inline">
+            {t("support.buy_me_a_coffee")}
+          </span>
+        </Button>
       )}
     </div>
   );

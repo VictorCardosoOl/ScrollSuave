@@ -1,6 +1,7 @@
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, useState } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { SettingsPage } from "./routes/Settings";
+import { LandingPage } from "./routes/LandingPage";
 import { PermissionGate } from "./components/PermissionGate";
 import { TrayPanel } from "./components/TrayPanel";
 import { ForcedUpdateModal } from "./components/ForcedUpdateModal";
@@ -10,8 +11,25 @@ import { checkForUpdate, startPeriodicUpdateCheck } from "./lib/updater";
 import { bootReducer, initialBootState } from "./lib/bootMachine";
 import { useDelayedFlag } from "./lib/useDelayedFlag";
 
+type WebViewMode = "landing" | "app";
+
+function isWebPreview(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    Boolean((window as unknown as { __SMOOTHSCROLL_WEB__?: boolean }).__SMOOTHSCROLL_WEB__)
+  );
+}
+
+function initialWebView(): WebViewMode {
+  if (typeof window === "undefined") return "app";
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("view") === "app") return "app";
+  return isWebPreview() ? "landing" : "app";
+}
+
 export default function App() {
   const [state, dispatch] = useReducer(bootReducer, initialBootState);
+  const [webView, setWebView] = useState<WebViewMode>(initialWebView);
   const showSplash = useDelayedFlag(200);
 
   // 1) Detect window label once.
@@ -105,7 +123,13 @@ export default function App() {
   // 6) Render
   return (
     <ErrorBoundary>
-      <AppContent state={state} showSplash={showSplash} dispatch={dispatch} />
+      <AppContent
+        state={state}
+        showSplash={showSplash}
+        dispatch={dispatch}
+        webView={webView}
+        onSetWebView={setWebView}
+      />
     </ErrorBoundary>
   );
 }
@@ -114,9 +138,17 @@ interface AppContentProps {
   state: ReturnType<typeof bootReducer>;
   showSplash: boolean;
   dispatch: React.Dispatch<Parameters<typeof bootReducer>[1]>;
+  webView: WebViewMode;
+  onSetWebView: (next: WebViewMode) => void;
 }
 
-function AppContent({ state, showSplash, dispatch }: AppContentProps) {
+function AppContent({
+  state,
+  showSplash,
+  dispatch,
+  webView,
+  onSetWebView,
+}: AppContentProps) {
   switch (state.kind) {
     case "init":
     case "checking-accessibility":
@@ -153,7 +185,14 @@ function AppContent({ state, showSplash, dispatch }: AppContentProps) {
       );
 
     case "ready":
-      return <SettingsPage />;
+      if (webView === "landing") {
+        return <LandingPage onOpenApp={() => onSetWebView("app")} />;
+      }
+      return (
+        <SettingsPage
+          onOpenLanding={isWebPreview() ? () => onSetWebView("landing") : undefined}
+        />
+      );
   }
 }
 
@@ -162,7 +201,7 @@ function BootSplash() {
     <div
       role="status"
       aria-live="polite"
-      className="flex h-screen items-center justify-center bg-background"
+      className="flex min-h-[100dvh] items-center justify-center bg-background"
     >
       <div className="flex flex-col items-center gap-3">
         <div

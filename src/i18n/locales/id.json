@@ -21,7 +21,8 @@
     "advanced_scroll": "Scroll lanjutan"
   },
   "sidebar": {
-    "tabs_aria": "Tab pengaturan"
+    "tabs_aria": "Tab pengaturan",
+    "brand_subtitle": "Scroll engine"
   },
   "permission": {
     "title": "Akses Aksesibilitas diperlukan",
@@ -142,7 +143,7 @@
     "scroll": {
       "label": "Gulir",
       "title": "Gulir",
-      "description": "Aktifkan scroll, atur ukuran langkah, easing, arah, dan tampilan."
+      "description": "Enable smooth scrolling and tune direction, easing curves, and presets."
     },
     "devices": {
       "label": "Perangkat",
@@ -167,7 +168,7 @@
     "about": {
       "label": "Tentang",
       "title": "Tentang",
-      "description": "Versi, pembaruan, dan log."
+      "description": "About Victor Cardoso, Pix support, version, updates, and backup."
     },
     "gamemode": {
       "label": "Mode game",
@@ -281,7 +282,7 @@
     },
     "theme": {
       "title": "Tema",
-      "desc": "Terang, gelap, atau ikuti sistem",
+      "desc": "Light interface",
       "Light": "Terang",
       "Dark": "Gelap",
       "System": "Sistem"
@@ -457,7 +458,10 @@
     "save": "Simpan",
     "add": "Tambah",
     "close": "Tutup",
-    "load_failed_generic": "Pengaturan gagal dimuat. Silakan coba lagi."
+    "load_failed_generic": "Pengaturan gagal dimuat. Silakan coba lagi.",
+    "back_to_top": "Back to top",
+    "menu": "Menu",
+    "copied": "Copied"
   },
   "about": {
     "version": "Versi",
@@ -479,11 +483,17 @@
     "beta_badge_tooltip": "Build macOS tidak ditandatangani dan berjalan di kanal beta hingga penandatanganan kode disiapkan.",
     "show_release_notes": "Lihat catatan rilis",
     "update_check_failed": "Gagal memeriksa pembaruan. Silakan coba lagi.",
-    "update_install_failed": "Gagal memasang pembaruan. Silakan coba lagi."
+    "update_install_failed": "Gagal memasang pembaruan. Silakan coba lagi.",
+    "creator_role": "Independent developer · Creator of BRASIL █ ARTE",
+    "creator_bio": "Independent developer passionate about fluid software, clean interfaces, and precision everyday tools. Leading BRASIL █ ARTE, crafting digital experiences focused on performance and visual care.",
+    "creator_github": "GitHub",
+    "creator_email": "Contact",
+    "creator_copy_email": "Copy email",
+    "creator_email_copied": "Email copied to clipboard"
   },
   "support": {
     "title": "Dukung proyek ini",
-    "description": "Terima kasih sudah pakai SmoothScroll. Kalau berguna, kamu bisa traktir saya kopi:",
+    "description": "Thanks for using SmoothScroll! If it makes your day smoother, you can buy me a coffee via Pix:",
     "buy_me_a_coffee": "Traktir kopi",
     "or_bank_transfer": "Atau transfer bank langsung:",
     "bank_account": "Rekening",
@@ -495,7 +505,18 @@
     "qr_zoom_title": "Pindai untuk transfer",
     "qr_alt": "VietQR untuk transfer bank",
     "donate_button": "Ketuk di sini untuk donasi",
-    "bank_vietnam": "Bank Vietnam"
+    "bank_vietnam": "Bank Vietnam",
+    "pix_label": "Pix",
+    "pix_key_label": "Pix key",
+    "pix_key_type": "Phone",
+    "pix_copy_key": "Copy Pix key",
+    "pix_copy_code": "Pix Copy & Paste",
+    "pix_show_qr": "Show Pix QR Code",
+    "pix_copied_key": "Pix key 11977440146 copied!",
+    "pix_copied_code": "Pix Copy & Paste code copied!",
+    "pix_modal_title": "Buy me a coffee via Pix",
+    "pix_modal_desc": "Scan the QR Code in your banking app or copy the Pix key below.",
+    "pix_qr_alt": "Pix QR Code for key 11977440146"
   },
   "forced_update": {
     "title": "Pembaruan diperlukan",

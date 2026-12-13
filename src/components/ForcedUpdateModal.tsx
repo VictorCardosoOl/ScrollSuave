@@ -69,7 +69,7 @@ export function ForcedUpdateModal({ update, currentVersion, canSkip, onSkip }: F
       role="dialog"
       aria-modal="true"
       aria-labelledby="forced-update-title"
-      className="flex h-screen w-screen flex-col justify-between gap-3 bg-background p-3"
+      className="flex min-h-[100dvh] w-full flex-col justify-between gap-3 bg-background p-4 pb-safe"
     >
       <div className="flex w-full flex-1 flex-col space-y-2">
         <div className="space-y-1">

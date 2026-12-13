@@ -21,7 +21,8 @@
     "advanced_scroll": "Erweitertes Scrollen"
   },
   "sidebar": {
-    "tabs_aria": "Einstellungs-Tabs"
+    "tabs_aria": "Einstellungs-Tabs",
+    "brand_subtitle": "Scroll engine"
   },
   "permission": {
     "title": "Bedienungshilfen-Zugriff erforderlich",
@@ -142,7 +143,7 @@
     "scroll": {
       "label": "Scrollen",
       "title": "Scrollen",
-      "description": "Scrollen aktivieren, Schrittgröße, Easing, Richtung und Optik anpassen."
+      "description": "Enable smooth scrolling and tune direction, easing curves, and presets."
     },
     "devices": {
       "label": "Geräte",
@@ -167,7 +168,7 @@
     "about": {
       "label": "Info",
       "title": "Info",
-      "description": "Version, Updates und Logs."
+      "description": "About Victor Cardoso, Pix support, version, updates, and backup."
     },
     "gamemode": {
       "label": "Spielmodus",
@@ -281,7 +282,7 @@
     },
     "theme": {
       "title": "Design",
-      "desc": "Hell, dunkel oder System folgen",
+      "desc": "Light interface",
       "Light": "Hell",
       "Dark": "Dunkel",
       "System": "System"
@@ -457,7 +458,10 @@
     "save": "Speichern",
     "add": "Hinzufügen",
     "close": "Schließen",
-    "load_failed_generic": "Einstellungen konnten nicht geladen werden. Bitte versuchen Sie es erneut."
+    "load_failed_generic": "Einstellungen konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "back_to_top": "Back to top",
+    "menu": "Menu",
+    "copied": "Copied"
   },
   "about": {
     "version": "Version",
@@ -479,11 +483,17 @@
     "beta_badge_tooltip": "macOS-Builds sind unsigniert und laufen auf dem Beta-Kanal, bis Code-Signing eingerichtet ist.",
     "show_release_notes": "Versionshinweise anzeigen",
     "update_check_failed": "Updates konnten nicht geprüft werden. Bitte versuchen Sie es erneut.",
-    "update_install_failed": "Das Update konnte nicht installiert werden. Bitte versuchen Sie es erneut."
+    "update_install_failed": "Das Update konnte nicht installiert werden. Bitte versuchen Sie es erneut.",
+    "creator_role": "Independent developer · Creator of BRASIL █ ARTE",
+    "creator_bio": "Independent developer passionate about fluid software, clean interfaces, and precision everyday tools. Leading BRASIL █ ARTE, crafting digital experiences focused on performance and visual care.",
+    "creator_github": "GitHub",
+    "creator_email": "Contact",
+    "creator_copy_email": "Copy email",
+    "creator_email_copied": "Email copied to clipboard"
   },
   "support": {
     "title": "Dieses Projekt unterstützen",
-    "description": "Danke, dass du SmoothScroll nutzt. Wenn es dir hilft, kannst du mir einen Kaffee ausgeben:",
+    "description": "Thanks for using SmoothScroll! If it makes your day smoother, you can buy me a coffee via Pix:",
     "buy_me_a_coffee": "Einen Kaffee spendieren",
     "or_bank_transfer": "Oder per Banküberweisung:",
     "bank_account": "Kontonummer",
@@ -495,7 +505,18 @@
     "qr_zoom_title": "Zum Überweisen scannen",
     "qr_alt": "VietQR für Banküberweisung",
     "donate_button": "Hier tippen, um zu spenden",
-    "bank_vietnam": "Vietnamesische Bank"
+    "bank_vietnam": "Vietnamesische Bank",
+    "pix_label": "Pix",
+    "pix_key_label": "Pix key",
+    "pix_key_type": "Phone",
+    "pix_copy_key": "Copy Pix key",
+    "pix_copy_code": "Pix Copy & Paste",
+    "pix_show_qr": "Show Pix QR Code",
+    "pix_copied_key": "Pix key 11977440146 copied!",
+    "pix_copied_code": "Pix Copy & Paste code copied!",
+    "pix_modal_title": "Buy me a coffee via Pix",
+    "pix_modal_desc": "Scan the QR Code in your banking app or copy the Pix key below.",
+    "pix_qr_alt": "Pix QR Code for key 11977440146"
   },
   "forced_update": {
     "title": "Update erforderlich",

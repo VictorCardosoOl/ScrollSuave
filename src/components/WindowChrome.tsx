@@ -16,6 +16,12 @@ import { IS_LINUX, IS_MAC } from '@/lib/platform';
  * .hiddenTitle per platform).
  */
 export function WindowChrome() {
+  if (
+    typeof window !== "undefined" &&
+    (window as { __SMOOTHSCROLL_WEB__?: boolean }).__SMOOTHSCROLL_WEB__
+  ) {
+    return null;
+  }
   if (IS_MAC) {
     return <div className="mac-titlebar-overlay" aria-hidden />;
   }

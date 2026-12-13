@@ -71,10 +71,10 @@ export function Stats({ dict }: StatsProps) {
   }, [])
 
   return (
-    <section className="px-4 sm:px-6 py-12 sm:py-16 w-full">
-      <div className="max-w-4xl mx-auto">
+    <section className="w-full px-4 py-12 sm:px-6 sm:py-16 lg:px-8 xl:px-10 2xl:px-14 2xl:py-24 3xl:px-20 3xl:py-28 4xl:px-24">
+      <div className="mx-auto w-full max-w-cinema">
         <FadeUp>
-          <div className="rounded-[28px] border border-stone-200/80 bg-white/85 backdrop-blur-md px-4 py-5 shadow-[0_10px_32px_-16px_rgba(28,25,23,0.08)] flex flex-col sm:flex-row items-stretch justify-between divide-y sm:divide-y-0 sm:divide-x divide-stone-200/80">
+          <div className="rounded-[28px] border border-stone-200/80 bg-white/85 backdrop-blur-md px-4 py-5 2xl:px-8 2xl:py-7 shadow-[0_10px_32px_-16px_rgba(28,25,23,0.08)] flex flex-col sm:flex-row items-stretch justify-between divide-y sm:divide-y-0 sm:divide-x divide-stone-200/80">
             <StatCard
               icon={Star}
               value={liveStars !== null ? formatDownloadCount(liveStars) : fb.stars ?? '1.2k'}

@@ -69,9 +69,9 @@ export function OnboardingWizard({ onClose }: Props) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="onboarding-intro-title"
-        className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-sm"
       >
-        <div className="w-[600px] max-w-[90vw] rounded-xl border border-border bg-background p-8 shadow-2xl">
+        <div className="w-full max-w-[600px] max-h-[90dvh] overflow-y-auto rounded-2xl border border-border bg-card p-6 shadow-2xl sm:p-8">
           <div className="mb-6 flex items-center justify-center">
             <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
               <Sparkles className="h-7 w-7" />
@@ -118,9 +118,9 @@ export function OnboardingWizard({ onClose }: Props) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="onboarding-step-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-sm"
     >
-      <div className="w-[600px] max-w-[90vw] rounded-xl border border-border bg-background p-6 shadow-2xl">
+      <div className="w-full max-w-[600px] max-h-[90dvh] overflow-y-auto rounded-2xl border border-border bg-card p-5 shadow-2xl sm:p-6">
         <header className="mb-4 flex items-center justify-between">
           <h2 id="onboarding-step-title" className="text-lg font-semibold">
             {t(`onboarding.step${state.step}.title`)}

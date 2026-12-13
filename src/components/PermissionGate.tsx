@@ -159,7 +159,7 @@ export function PermissionGate({ onGranted }: { onGranted: () => void }) {
                 {platformStatus.session_type || "unknown"}
               </code>
               {platformStatus.session_type === "wayland" && (
-                <span className="text-amber-600 dark:text-amber-400">
+                <span className="text-amber-700">
                   {"⚠ " + t("permission.wayland_hint")}
                 </span>
               )}
@@ -194,8 +194,8 @@ export function PermissionGate({ onGranted }: { onGranted: () => void }) {
   return (
     <div className="permission-container native-permission-container container max-w-md py-12 space-y-4">
       <div className="permission-header flex items-center gap-3">
-        <div className="permission-badge p-2 rounded-full bg-blue-100 dark:bg-blue-950">
-          <CheckCircle2 className="h-6 w-6 text-blue-600" />
+        <div className="permission-badge rounded-md bg-[#0B0B0C] p-2">
+          <CheckCircle2 className="h-6 w-6 text-white" />
         </div>
         <div>
           <h1 className="permission-title text-xl font-semibold">

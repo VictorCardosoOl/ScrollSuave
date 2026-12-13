@@ -21,7 +21,7 @@ export function ResetButton({ onClick, disabled }: ResetButtonProps) {
         <Button
           variant="ghost"
           size="icon"
-          className="h-6 w-6"
+          className="h-10 w-10 shrink-0 rounded-lg sm:h-8 sm:w-8"
           onClick={onClick}
           disabled={disabled}
         >

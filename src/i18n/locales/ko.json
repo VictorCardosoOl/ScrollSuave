@@ -21,7 +21,8 @@
     "advanced_scroll": "고급 스크롤"
   },
   "sidebar": {
-    "tabs_aria": "설정 탭"
+    "tabs_aria": "설정 탭",
+    "brand_subtitle": "Scroll engine"
   },
   "permission": {
     "title": "접근성 권한 필요",
@@ -142,7 +143,7 @@
     "scroll": {
       "label": "스크롤",
       "title": "스크롤",
-      "description": "스크롤 활성화, 스텝 크기, 이징, 방향, 외관을 조정합니다."
+      "description": "Enable smooth scrolling and tune direction, easing curves, and presets."
     },
     "devices": {
       "label": "장치",
@@ -167,7 +168,7 @@
     "about": {
       "label": "정보",
       "title": "정보",
-      "description": "버전, 업데이트, 로그."
+      "description": "About Victor Cardoso, Pix support, version, updates, and backup."
     },
     "gamemode": {
       "label": "게임 모드",
@@ -281,7 +282,7 @@
     },
     "theme": {
       "title": "테마",
-      "desc": "라이트, 다크 또는 시스템 따름",
+      "desc": "Light interface",
       "Light": "라이트",
       "Dark": "다크",
       "System": "시스템"
@@ -457,7 +458,10 @@
     "save": "저장",
     "add": "추가",
     "close": "닫기",
-    "load_failed_generic": "설정을 불러오지 못했습니다. 다시 시도하세요."
+    "load_failed_generic": "설정을 불러오지 못했습니다. 다시 시도하세요.",
+    "back_to_top": "Back to top",
+    "menu": "Menu",
+    "copied": "Copied"
   },
   "about": {
     "version": "버전",
@@ -479,11 +483,17 @@
     "beta_badge_tooltip": "macOS 빌드는 서명되지 않았으며 코드 서명이 설정될 때까지 베타 채널에서 실행됩니다.",
     "show_release_notes": "릴리스 노트 표시",
     "update_check_failed": "업데이트를 확인하지 못했습니다. 다시 시도하세요.",
-    "update_install_failed": "업데이트를 설치하지 못했습니다. 다시 시도하세요."
+    "update_install_failed": "업데이트를 설치하지 못했습니다. 다시 시도하세요.",
+    "creator_role": "Independent developer · Creator of BRASIL █ ARTE",
+    "creator_bio": "Independent developer passionate about fluid software, clean interfaces, and precision everyday tools. Leading BRASIL █ ARTE, crafting digital experiences focused on performance and visual care.",
+    "creator_github": "GitHub",
+    "creator_email": "Contact",
+    "creator_copy_email": "Copy email",
+    "creator_email_copied": "Email copied to clipboard"
   },
   "support": {
     "title": "이 프로젝트 후원하기",
-    "description": "SmoothScroll을 사용해 주셔서 감사합니다. 도움이 되셨다면 커피 한 잔 사주세요:",
+    "description": "Thanks for using SmoothScroll! If it makes your day smoother, you can buy me a coffee via Pix:",
     "buy_me_a_coffee": "커피 한 잔 사주기",
     "or_bank_transfer": "또는 직접 송금:",
     "bank_account": "계좌",
@@ -495,7 +505,18 @@
     "qr_zoom_title": "스캔하여 송금",
     "qr_alt": "은행 송금용 VietQR",
     "donate_button": "여기를 눌러 후원하기",
-    "bank_vietnam": "베트남 은행"
+    "bank_vietnam": "베트남 은행",
+    "pix_label": "Pix",
+    "pix_key_label": "Pix key",
+    "pix_key_type": "Phone",
+    "pix_copy_key": "Copy Pix key",
+    "pix_copy_code": "Pix Copy & Paste",
+    "pix_show_qr": "Show Pix QR Code",
+    "pix_copied_key": "Pix key 11977440146 copied!",
+    "pix_copied_code": "Pix Copy & Paste code copied!",
+    "pix_modal_title": "Buy me a coffee via Pix",
+    "pix_modal_desc": "Scan the QR Code in your banking app or copy the Pix key below.",
+    "pix_qr_alt": "Pix QR Code for key 11977440146"
   },
   "forced_update": {
     "title": "업데이트 필요",

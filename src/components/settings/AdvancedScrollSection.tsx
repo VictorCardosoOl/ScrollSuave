@@ -40,7 +40,7 @@ function AdvancedScrollSectionInner() {
             min={10}
             max={500}
             step={5}
-            className="w-40"
+            className="w-full min-w-[120px] sm:w-44"
             onValueChange={([v]) => patch({ step_size_px: v })}
           />
           {defaults && (
@@ -63,7 +63,7 @@ function AdvancedScrollSectionInner() {
             min={50}
             max={1500}
             step={10}
-            className="w-40"
+            className="w-full min-w-[120px] sm:w-44"
             onValueChange={([v]) => patch({ animation_time_ms: v })}
           />
           {defaults && (
@@ -86,7 +86,7 @@ function AdvancedScrollSectionInner() {
             min={1}
             max={20}
             step={1}
-            className="w-40"
+            className="w-full min-w-[120px] sm:w-44"
             onValueChange={([v]) => patch({ acceleration_max: v })}
           />
           {defaults && (
@@ -109,7 +109,7 @@ function AdvancedScrollSectionInner() {
             min={5}
             max={50}
             step={1}
-            className="w-40"
+            className="w-full min-w-[120px] sm:w-44"
             onValueChange={([v]) => patch({ max_velocity: v })}
           />
           {defaults && (
@@ -132,7 +132,7 @@ function AdvancedScrollSectionInner() {
             min={1}
             max={20}
             step={1}
-            className="w-40"
+            className="w-full min-w-[120px] sm:w-44"
             onValueChange={([v]) => patch({ tail_to_head_ratio: v })}
           />
           {defaults && (
@@ -152,7 +152,7 @@ function AdvancedScrollSectionInner() {
             value={fields.wheel_output_mode}
             onValueChange={(v) => patch({ wheel_output_mode: v as WheelOutputMode })}
           >
-            <SelectTrigger id="wheel-output-mode" className="w-48">
+            <SelectTrigger id="wheel-output-mode" className="w-full sm:w-52">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

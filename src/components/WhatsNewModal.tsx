@@ -82,12 +82,12 @@ export function WhatsNewModal() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="whatsnew-title"
-      className="fixed inset-0 z-[55] flex items-center justify-center bg-background/80 backdrop-blur"
+      className="fixed inset-0 z-[55] flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-sm"
     >
-      <div className="w-[520px] max-w-[92vw] rounded-xl border border-border bg-background p-6 shadow-2xl">
+      <div className="w-full max-w-[520px] rounded-2xl border border-border bg-card p-5 shadow-2xl sm:p-6">
         <header className="mb-4 flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
               <Sparkles className="h-5 w-5" />
             </div>
             <div>
@@ -103,7 +103,7 @@ export function WhatsNewModal() {
             type="button"
             aria-label={t("whatsnew.dismiss")}
             onClick={dismiss}
-            className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground"
           >
             <X className="h-4 w-4" />
           </button>

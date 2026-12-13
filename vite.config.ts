@@ -13,9 +13,11 @@ export default defineConfig({
   },
   clearScreen: false,
   server: {
-    host: host || false,
-    port: 1420,
+    host: host || "0.0.0.0",
+    port: 3000,
     strictPort: true,
+    allowedHosts: true,
+    hmr: process.env.DISABLE_HMR !== "true",
     watch: {
       ignored: ["**/src-tauri/**"],
     },

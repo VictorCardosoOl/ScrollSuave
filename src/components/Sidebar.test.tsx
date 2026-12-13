@@ -6,67 +6,58 @@ import type { AppSettings } from "@/lib/tauri";
 import { useSettingsStore } from "@/stores/settingsStore";
 
 const mocks = vi.hoisted(() => ({
-  open: vi.fn(),
   isTrustedDevice: vi.fn(),
-}));
-
-vi.mock("@tauri-apps/plugin-shell", () => ({
-  open: mocks.open,
 }));
 
 vi.mock("@/lib/tauri", () => ({
   tauri: {
-    appVersion: vi.fn().mockResolvedValue("0.0.0"),
+    appVersion: vi.fn().mockResolvedValue("1.36.0"),
     isTrustedDevice: mocks.isTrustedDevice,
+    changeLanguage: vi.fn().mockResolvedValue(undefined),
   },
 }));
 
-import { BMC_URL } from "@/lib/donate";
 import { Sidebar } from "./Sidebar";
 
 const t = (key: string) => key;
 
-const settings = { theme: "System", language: "en" } as AppSettings;
+const settings = { theme: "Light", language: "pt-BR" } as AppSettings;
 
 beforeEach(() => {
-  mocks.open.mockReset();
-  mocks.open.mockResolvedValue(undefined);
   mocks.isTrustedDevice.mockReset();
   mocks.isTrustedDevice.mockResolvedValue(false);
   useSettingsStore.setState({ settings, loading: false, error: null });
 });
 
-describe("Sidebar footer donate button", () => {
-  it("renders the Buy Me a Coffee button above the theme switch", async () => {
-    render(<Sidebar active="scroll" onChange={vi.fn()} t={t} />);
+describe("Sidebar light-only navigation & Pix support", () => {
+  it("renders the Pix support button and omits any dark/theme radiogroup", async () => {
+    render(<Sidebar active="scroll" onChange={vi.fn()} onOpenPix={vi.fn()} t={t} />);
     await act(async () => {
       await Promise.resolve();
     });
 
-    const bmc = screen.getByRole("button", { name: "support.buy_me_a_coffee" });
-    expect(bmc.className).toContain("bg-[#FFDD00]");
-    expect(bmc.className).toContain("text-black");
-    const themeGroup = screen.getByRole("radiogroup", { name: "settings.theme.title" });
-    expect(bmc.compareDocumentPosition(themeGroup) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByRole("button", { name: "support.buy_me_a_coffee" })).toBeTruthy();
+    expect(screen.queryByRole("radiogroup")).toBeNull();
   });
 
-  it("hides the Buy Me a Coffee button on trusted devices", async () => {
+  it("hides the Pix support button on trusted devices", async () => {
     mocks.isTrustedDevice.mockResolvedValue(true);
-    render(<Sidebar active="scroll" onChange={vi.fn()} t={t} />);
+    render(<Sidebar active="scroll" onChange={vi.fn()} onOpenPix={vi.fn()} t={t} />);
     await act(async () => {
       await Promise.resolve();
     });
 
     expect(screen.queryByRole("button", { name: "support.buy_me_a_coffee" })).toBeNull();
-    expect(screen.getByRole("radiogroup", { name: "settings.theme.title" })).toBeTruthy();
+    expect(screen.queryByRole("radiogroup")).toBeNull();
   });
 
-  it("opens the SmoothScroll Buy Me a Coffee page", async () => {
+  it("opens the Pix modal when clicking the support button", async () => {
+    const onOpenPix = vi.fn();
     const user = userEvent.setup();
-    render(<Sidebar active="scroll" onChange={vi.fn()} t={t} />);
+    render(<Sidebar active="scroll" onChange={vi.fn()} onOpenPix={onOpenPix} t={t} />);
 
     await user.click(screen.getByRole("button", { name: "support.buy_me_a_coffee" }));
 
-    expect(mocks.open).toHaveBeenCalledWith(BMC_URL);
+    expect(onOpenPix).toHaveBeenCalledTimes(1);
   });
 });

@@ -157,21 +157,21 @@ function GameModeSectionInner() {
             onCheckedChange={(v) => patch({ game_mode_enabled: v })}
           />
         </div>
-        <div className={`rounded p-2 text-sm ${active ? "bg-orange-100 dark:bg-orange-950" : "bg-muted"}`}>
+        <div className={`rounded-xl border px-3 py-2.5 text-sm ${active ? "border-amber-200 bg-amber-50 text-amber-900" : "border-border bg-muted/60 text-muted-foreground"}`}>
           {t("game_mode.status_label")}:{" "}
           {active ? t("game_mode.status_active") : t("game_mode.status_inactive")}
         </div>
         <div className="space-y-2">
           <Label>{t("game_mode.known_games")}</Label>
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap gap-1.5">
             {fields.game_mode_known_apps.map((g) => (
-              <span key={g} className="inline-flex items-center gap-1.5 rounded bg-secondary px-2 py-0.5 text-xs">
+              <span key={g} className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-border bg-secondary/70 px-2.5 py-1 text-xs">
                 <GameIcon name={g} iconUrl={backendIcons[g]} />
                 {g}
                 <button
                   type="button"
                   aria-label={t("app_profiles.remove_aria", { name: g })}
-                  className="text-muted-foreground hover:text-foreground"
+                  className="ml-0.5 inline-flex h-6 w-6 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
                   onClick={() => void removeGame(g)}
                 >
                   ×

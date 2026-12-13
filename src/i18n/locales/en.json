@@ -21,7 +21,8 @@
     "advanced_scroll": "Advanced scroll"
   },
   "sidebar": {
-    "tabs_aria": "Settings tabs"
+    "tabs_aria": "Settings tabs",
+    "brand_subtitle": "Scroll engine"
   },
   "permission": {
     "title": "Accessibility access required",
@@ -142,7 +143,7 @@
     "scroll": {
       "label": "Scroll",
       "title": "Scroll",
-      "description": "Enable scrolling, tune step size, easing, direction, and look."
+      "description": "Enable smooth scrolling and tune direction, easing curves, and presets."
     },
     "devices": {
       "label": "Devices",
@@ -167,7 +168,7 @@
     "about": {
       "label": "About",
       "title": "About",
-      "description": "Version, updates, and logs."
+      "description": "About Victor Cardoso, Pix support, version, updates, and backup."
     },
     "gamemode": {
       "label": "Game mode",
@@ -281,7 +282,7 @@
     },
     "theme": {
       "title": "Theme",
-      "desc": "Light, dark, or follow the system",
+      "desc": "Light interface",
       "Light": "Light",
       "Dark": "Dark",
       "System": "System"
@@ -457,7 +458,10 @@
     "save": "Save",
     "add": "Add",
     "close": "Close",
-    "load_failed_generic": "Failed to load settings. Please try again."
+    "load_failed_generic": "Failed to load settings. Please try again.",
+    "back_to_top": "Back to top",
+    "menu": "Menu",
+    "copied": "Copied"
   },
   "about": {
     "version": "Version",
@@ -479,11 +483,17 @@
     "beta_badge_tooltip": "macOS builds are unsigned and run on the beta channel until code-signing is set up.",
     "show_release_notes": "Show release notes",
     "update_check_failed": "Could not check for updates. Please try again.",
-    "update_install_failed": "Could not install the update. Please try again."
+    "update_install_failed": "Could not install the update. Please try again.",
+    "creator_role": "Independent developer · Creator of BRASIL █ ARTE",
+    "creator_bio": "Independent developer passionate about fluid software, clean interfaces, and precision everyday tools. Leading BRASIL █ ARTE, crafting digital experiences focused on performance and visual care.",
+    "creator_github": "GitHub",
+    "creator_email": "Contact",
+    "creator_copy_email": "Copy email",
+    "creator_email_copied": "Email copied to clipboard"
   },
   "support": {
     "title": "Support this project",
-    "description": "Thanks for using SmoothScroll. If you find it useful, you can buy me a coffee:",
+    "description": "Thanks for using SmoothScroll! If it makes your day smoother, you can buy me a coffee via Pix:",
     "buy_me_a_coffee": "Buy me a coffee",
     "or_bank_transfer": "Or transfer directly:",
     "bank_account": "Account",
@@ -495,7 +505,18 @@
     "qr_zoom_title": "Scan to transfer",
     "qr_alt": "VietQR for bank transfer",
     "donate_button": "Tap here to donate",
-    "bank_vietnam": "Vietnam bank"
+    "bank_vietnam": "Vietnam bank",
+    "pix_label": "Pix",
+    "pix_key_label": "Pix key",
+    "pix_key_type": "Phone",
+    "pix_copy_key": "Copy Pix key",
+    "pix_copy_code": "Pix Copy & Paste",
+    "pix_show_qr": "Show Pix QR Code",
+    "pix_copied_key": "Pix key 11977440146 copied!",
+    "pix_copied_code": "Pix Copy & Paste code copied!",
+    "pix_modal_title": "Buy me a coffee via Pix",
+    "pix_modal_desc": "Scan the QR Code in your banking app or copy the Pix key below.",
+    "pix_qr_alt": "Pix QR Code for key 11977440146"
   },
   "forced_update": {
     "title": "Update required",

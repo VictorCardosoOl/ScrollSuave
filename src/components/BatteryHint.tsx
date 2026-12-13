@@ -65,7 +65,7 @@ export function BatteryHint() {
     <div
       role="status"
       aria-live="polite"
-      className="flex items-center gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300"
+      className="flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-800"
     >
       <BatteryLow className="h-3.5 w-3.5 shrink-0" />
       <span>{t("battery.low_hint")}</span>

@@ -1,26 +1,25 @@
 import type { ThemeMode } from "./tauri";
 
 /**
- * Apply the chosen theme to the document root by toggling the `dark` class
- * that Tailwind's class-based dark mode reads.
+ * Light-only enforcement: SmoothScroll runs exclusively in the Gallery Light
+ * theme, ensuring `.dark` is never active on the document root.
  */
-export function applyTheme(mode: ThemeMode): void {
-  const resolved =
-    mode === "System"
-      ? window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "Dark"
-        : "Light"
-      : mode;
-  document.documentElement.classList.toggle("dark", resolved === "Dark");
+export function applyTheme(mode?: ThemeMode): void {
+  void mode;
+  if (typeof document !== "undefined") {
+    document.documentElement.classList.remove("dark");
+    document.body?.classList.remove("dark");
+  }
 }
 
 /**
- * Subscribe to OS-level theme changes. Returns an unsubscribe function.
- * Caller should call it when their effect cleans up.
+ * Retained as a no-op subscription for compatibility with callers expecting
+ * an unsubscribe function; the app intentionally ignores dark OS preferences.
  */
-export function watchSystemTheme(onChange: () => void): () => void {
-  const mq = window.matchMedia("(prefers-color-scheme: dark)");
-  const handler = () => onChange();
-  mq.addEventListener("change", handler);
-  return () => mq.removeEventListener("change", handler);
+export function watchSystemTheme(onChange?: () => void): () => void {
+  void onChange;
+  applyTheme("Light");
+  return () => {
+    // Light-only app: no system dark-mode listener needed.
+  };
 }

@@ -21,7 +21,8 @@
     "advanced_scroll": "Rolagem avançada"
   },
   "sidebar": {
-    "tabs_aria": "Abas de configurações"
+    "tabs_aria": "Abas de configurações",
+    "brand_subtitle": "Motor de rolagem"
   },
   "permission": {
     "title": "Permissão de Acessibilidade necessária",
@@ -142,7 +143,7 @@
     "scroll": {
       "label": "Rolagem",
       "title": "Rolagem",
-      "description": "Ativar a rolagem, ajustar tamanho do passo, easing, direção e aparência."
+      "description": "Ative a rolagem suave e ajuste direção, curvas de easing e predefinições."
     },
     "devices": {
       "label": "Dispositivos",
@@ -167,7 +168,7 @@
     "about": {
       "label": "Sobre",
       "title": "Sobre",
-      "description": "Versão, atualizações e logs."
+      "description": "Sobre Victor Cardoso, apoio via Pix, versão, atualizações e backup."
     },
     "gamemode": {
       "label": "Modo jogo",
@@ -257,7 +258,7 @@
     },
     "zoom_invert": {
       "title": "Inverter direção do zoom",
-      "desc": "Rolar para cima para缩小ar"
+      "desc": "Rolar para cima para diminuir o zoom"
     },
     "global_hotkey": {
       "title": "Atalho global",
@@ -281,7 +282,7 @@
     },
     "theme": {
       "title": "Tema",
-      "desc": "Claro, escuro ou seguir o sistema",
+      "desc": "Interface clara",
       "Light": "Claro",
       "Dark": "Escuro",
       "System": "Sistema"
@@ -457,7 +458,10 @@
     "save": "Salvar",
     "add": "Adicionar",
     "close": "Fechar",
-    "load_failed_generic": "Não foi possível carregar as configurações. Tente novamente."
+    "load_failed_generic": "Não foi possível carregar as configurações. Tente novamente.",
+    "back_to_top": "Voltar ao topo",
+    "menu": "Menu",
+    "copied": "Copiado"
   },
   "about": {
     "version": "Versão",
@@ -479,11 +483,17 @@
     "beta_badge_tooltip": "As compilações do macOS não são assinadas e rodam no canal beta até que a assinatura de código seja configurada.",
     "show_release_notes": "Mostrar notas de versão",
     "update_check_failed": "Não foi possível verificar atualizações. Tente novamente.",
-    "update_install_failed": "Não foi possível instalar a atualização. Tente novamente."
+    "update_install_failed": "Não foi possível instalar a atualização. Tente novamente.",
+    "creator_role": "Desenvolvedor independente · Criador do BRASIL █ ARTE",
+    "creator_bio": "Desenvolvedor independente apaixonado por software fluido, interfaces limpas e ferramentas de precisão para o dia a dia. À frente do projeto BRASIL █ ARTE, construo experiências digitais focadas em desempenho e cuidado visual.",
+    "creator_github": "GitHub",
+    "creator_email": "Contato",
+    "creator_copy_email": "Copiar e-mail",
+    "creator_email_copied": "E-mail copiado para a área de transferência"
   },
   "support": {
     "title": "Apoie este projeto",
-    "description": "Obrigado por usar o SmoothScroll. Se for útil, você pode me pagar um café:",
+    "description": "Obrigado por usar o SmoothScroll! Se o aplicativo facilita seu dia a dia, você pode me pagar um café pelo Pix:",
     "buy_me_a_coffee": "Pagar um café",
     "or_bank_transfer": "Ou transferência bancária direta:",
     "bank_account": "Conta",
@@ -495,7 +505,18 @@
     "qr_zoom_title": "Escaneie para transferir",
     "qr_alt": "VietQR para transferência bancária",
     "donate_button": "Toque aqui para doar",
-    "bank_vietnam": "Banco do Vietnã"
+    "bank_vietnam": "Banco do Vietnã",
+    "pix_label": "Pix",
+    "pix_key_label": "Chave Pix",
+    "pix_key_type": "Celular",
+    "pix_copy_key": "Copiar chave Pix",
+    "pix_copy_code": "Pix Copia e Cola",
+    "pix_show_qr": "Ver QR Code Pix",
+    "pix_copied_key": "Chave Pix 11977440146 copiada!",
+    "pix_copied_code": "Código Pix Copia e Cola copiado!",
+    "pix_modal_title": "Pagar um café via Pix",
+    "pix_modal_desc": "Escaneie o QR Code no aplicativo do seu banco ou copie a chave Pix abaixo.",
+    "pix_qr_alt": "QR Code Pix para a chave 11977440146"
   },
   "forced_update": {
     "title": "Atualização necessária",

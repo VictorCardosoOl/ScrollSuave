@@ -51,7 +51,7 @@ const config: Config = {
         'screen-4xl': '2560px',
         '3xl-screen': '1920px',
         '4xl-screen': '2560px',
-        cinema: '2200px',
+        cinema: '2400px',
       },
       colors: {
         border: 'hsl(var(--border))',

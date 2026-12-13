@@ -32,21 +32,24 @@ export function Navigation({ locale, pageKind = 'home' }: NavigationProps) {
       const currentScrollY = Math.max(0, window.scrollY)
       const diff = currentScrollY - lastScrollY.current
 
-      if (currentScrollY <= 20) {
+      if (currentScrollY <= 16) {
         setIsVisible(true)
         setIsScrolled(false)
+        lastScrollY.current = currentScrollY
       } else if (isMobileMenuOpen) {
         setIsVisible(true)
         setIsScrolled(true)
-      } else if (diff > SCROLL_THRESHOLD && currentScrollY > 80) {
-        setIsVisible(false)
+        lastScrollY.current = currentScrollY
+      } else if (Math.abs(diff) >= SCROLL_THRESHOLD) {
+        if (diff > 0 && currentScrollY > 72) {
+          setIsVisible(false)
+        } else if (diff < 0) {
+          setIsVisible(true)
+        }
         setIsScrolled(true)
-      } else if (diff < -SCROLL_THRESHOLD) {
-        setIsVisible(true)
-        setIsScrolled(true)
+        lastScrollY.current = currentScrollY
       }
 
-      lastScrollY.current = currentScrollY
       ticking.current = false
     }
 
@@ -59,6 +62,15 @@ export function Navigation({ locale, pageKind = 'home' }: NavigationProps) {
 
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [isMobileMenuOpen])
+
+  useEffect(() => {
+    if (!isMobileMenuOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMobileMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
   }, [isMobileMenuOpen])
 
   useEffect(() => {
@@ -76,14 +88,14 @@ export function Navigation({ locale, pageKind = 'home' }: NavigationProps) {
     <>
       <header
         role="banner"
-        className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top,0px)] transition-all duration-300 ease-in-out will-change-transform ${
+        className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top,0px)] transition-[transform,opacity,background-color,box-shadow,border-color] duration-300 ease-out will-change-transform ${
           isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
         } ${
           isMobileMenuOpen
-            ? 'bg-[#FAF8F4] border-b border-stone-900/[0.08] py-2.5'
+            ? 'bg-[#F4F3F0] border-b border-black/10 py-2.5 shadow-[0_8px_24px_-12px_rgba(11,11,12,0.14)]'
             : isScrolled
-            ? 'bg-[#FAF8F4]/75 backdrop-blur-2xl backdrop-saturate-150 border-b border-stone-900/[0.06] shadow-[0_8px_28px_-16px_rgba(36,30,26,0.08)] py-2.5'
-            : 'bg-transparent py-3.5 sm:py-4'
+            ? 'bg-[#F4F3F0]/95 backdrop-blur-md border-b border-black/10 py-2.5 shadow-[0_8px_24px_-12px_rgba(11,11,12,0.14)]'
+            : 'bg-transparent border-b border-transparent py-3.5 sm:py-4 shadow-none'
         }`}
       >
         <nav
@@ -166,7 +178,7 @@ export function Navigation({ locale, pageKind = 'home' }: NavigationProps) {
         <div
           id="mobile-nav-menu"
           hidden={!isMobileMenuOpen}
-          className={`md:hidden fixed inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-border/80 bg-[#FAF8F4] px-5 py-6 transition-all duration-300 ease-in-out shadow-2xl pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] ${
+          className={`md:hidden fixed inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-black/10 bg-[#F4F3F0] px-5 py-6 transition-all duration-300 ease-in-out shadow-2xl pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] ${
             isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4 pointer-events-none'
           }`}
         >

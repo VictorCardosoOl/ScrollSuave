@@ -6,10 +6,13 @@ import * as Sentry from "@sentry/browser";
 import App from "./App";
 import "./index.css";
 import { initI18n, SUPPORTED_LANGS, type Lang } from "./i18n";
+import { installWebTauriShim } from "./lib/webTauriShim";
 import { tauri } from "./lib/tauri";
 import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { IS_LINUX, IS_MAC, IS_WINDOWS } from "@/lib/platform";
+
+installWebTauriShim();
 
 // Set `body[data-platform]` so the stylesheet can apply platform-native
 // tokens (fonts, colors, panel material, titlebar geometry). Windows

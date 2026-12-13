@@ -193,7 +193,7 @@ export function AppProfileAssignDialog({ alreadyAssignedNames, onAssign }: Props
         </DialogHeader>
 
         {showSuggestion && suggestion && suggestion.category !== "Unknown" && (
-          <div className="rounded-md border border-blue-200 bg-blue-50 p-3 text-sm dark:border-blue-900 dark:bg-blue-950">
+          <div className="rounded-md border border-foreground/15 bg-[#F4F3F0] p-3 text-sm text-foreground">
             <div>
               <strong>
                 {t("profiles.suggest.title", { category: suggestion.category_label })}:

@@ -8,7 +8,7 @@ export function BetaBadge() {
   return (
     <span
       title={t('about.beta_badge_tooltip')}
-      className="inline-flex items-center rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400 ring-1 ring-amber-500/30"
+      className="inline-flex items-center rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-amber-700 ring-1 ring-amber-500/30"
     >
       {t('about.beta_badge_label')}
     </span>

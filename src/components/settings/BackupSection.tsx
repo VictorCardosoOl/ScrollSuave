@@ -127,17 +127,23 @@ export function BackupSection() {
         <p className="text-xs text-muted-foreground">
           {t("backup.description")}
         </p>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap">
           <Button
             variant="outline"
             size="sm"
+            className="w-full sm:w-auto"
             onClick={onExport}
             disabled={!settings}
           >
             <Download className="mr-2 h-3.5 w-3.5" />
             {t("backup.export")}
           </Button>
-          <Button variant="outline" size="sm" onClick={onImportClick}>
+          <Button
+            variant="outline"
+            size="sm"
+            className="w-full sm:w-auto"
+            onClick={onImportClick}
+          >
             <Upload className="mr-2 h-3.5 w-3.5" />
             {t("backup.import")}
           </Button>

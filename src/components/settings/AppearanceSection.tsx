@@ -54,7 +54,7 @@ function AppearanceSectionInner() {
             value={fields.easing_mode}
             onValueChange={(v) => patch({ easing_mode: v as EasingMode })}
           >
-            <SelectTrigger id="easing-mode" className="w-56">
+            <SelectTrigger id="easing-mode" className="w-full sm:w-56">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

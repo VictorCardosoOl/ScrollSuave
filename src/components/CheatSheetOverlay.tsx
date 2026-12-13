@@ -59,7 +59,7 @@ export function CheatSheetOverlay() {
       onClick={() => setOpen(false)}
     >
       <div
-        className="w-[480px] max-w-[90vw] rounded-xl border border-border bg-background p-5 shadow-2xl"
+        className="w-full max-w-[480px] rounded-2xl border border-border bg-card p-5 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <header className="mb-3 flex items-center justify-between">
@@ -72,7 +72,7 @@ export function CheatSheetOverlay() {
           <button
             type="button"
             aria-label={t("common.close")}
-            className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground"
             onClick={() => setOpen(false)}
           >
             <X className="h-4 w-4" />

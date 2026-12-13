@@ -1,6 +1,5 @@
 'use client'
 
-import dynamic from 'next/dynamic'
 import { JsonLd } from '@/app/JsonLd'
 import { BackgroundDotGrid } from '@/components/BackgroundDotGrid'
 import { Navigation } from '@/components/Navigation'
@@ -10,11 +9,6 @@ import { ScrollChoreographyLayer } from '@/components/motion/ScrollChoreographyL
 import { KineticTickerBand } from '@/components/motion/KineticTickerBand'
 import { ScrollPhysicsLab } from '@/components/motion/ScrollPhysicsLab'
 import { ScrollProgressRail } from '@/components/motion/ScrollProgressRail'
-
-const Mouse3DStage = dynamic(
-  () => import('@/components/motion/Mouse3DStage').then((m) => m.Mouse3DStage),
-  { ssr: false }
-)
 import { Hero } from '@/components/sections/Hero'
 import { WhatIsSmoothScroll } from '@/components/sections/WhatIsSmoothScroll'
 import { PainPoints } from '@/components/sections/PainPoints'
@@ -42,7 +36,6 @@ export function LocalizedHomePage({ locale, dictionary: d }: LocalizedHomePagePr
     <SmoothScrollProvider>
       <JsonLd locale={locale} page="home" dictionary={d} />
       <BackgroundDotGrid />
-      <Mouse3DStage />
       <ScrollChoreographyLayer />
       <ScrollProgressRail />
       <Navigation locale={locale} />

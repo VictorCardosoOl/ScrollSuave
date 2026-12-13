@@ -44,7 +44,7 @@ export function ScrollProgressRail() {
         if (!dot) return
         const isActive = idx === activeIdx
         dot.style.transform = isActive ? 'scale(1.4)' : 'scale(1)'
-        dot.style.backgroundColor = isActive ? '#1C1917' : '#D6D3D1'
+        dot.style.backgroundColor = isActive ? '#E85D43' : '#D4D2CC'
       })
     }
 
@@ -55,13 +55,16 @@ export function ScrollProgressRail() {
   return (
     <aside
       aria-label="Navegação rápida por seções"
-      className="fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-center gap-4 rounded-full border border-stone-200/80 bg-[#FAF8F4]/80 px-2.5 py-4 backdrop-blur-md shadow-[0_8px_24px_-12px_rgba(28,25,23,0.12)]"
+      className="fixed right-5 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-center gap-4 rounded-md border border-black/10 bg-[#F4F3F0]/90 px-2.5 py-4 backdrop-blur-md shadow-[0_8px_24px_-12px_rgba(11,11,12,0.12)]"
     >
-      <div className="relative w-[3px] h-20 rounded-full bg-stone-200/90 overflow-hidden">
+      <div className="relative w-[3px] h-20 rounded-full bg-black/15 overflow-hidden">
         <div
           ref={fillRef}
-          className="absolute inset-x-0 top-0 h-full origin-top rounded-full bg-stone-900 will-change-transform"
-          style={{ transform: 'scaleY(0.06)' }}
+          className="absolute inset-x-0 top-0 h-full origin-top rounded-full will-change-transform"
+          style={{
+            transform: 'scaleY(0.06)',
+            backgroundImage: 'linear-gradient(180deg, #E85D43 0%, #D96B96 52%, #8A7AE8 100%)',
+          }}
         />
       </div>
 

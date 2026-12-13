@@ -87,7 +87,7 @@ export function AppShowcase() {
           })}
         </div>
 
-        <div data-parallax="-16" className="max-w-6xl 2xl:max-w-7xl 3xl:max-w-[1520px] mx-auto overflow-hidden rounded-[28px] bg-white/85 backdrop-blur-xl shadow-[0_28px_80px_-32px_rgba(36,30,26,0.18)] ring-1 ring-stone-900/[0.05] will-change-transform">
+        <div data-parallax="-16" className="mx-auto w-full max-w-screen-2xl 3xl:max-w-screen-3xl overflow-hidden rounded-[28px] bg-white/85 backdrop-blur-xl shadow-[0_28px_80px_-32px_rgba(36,30,26,0.18)] ring-1 ring-stone-900/[0.05] will-change-transform">
           <div className="flex items-center justify-between bg-[#F3EFE8]/70 px-4 py-2.5">
             <div className="flex items-center gap-1.5" aria-hidden="true">
               <span className="h-2.5 w-2.5 rounded-full bg-stone-300" />

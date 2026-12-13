@@ -101,7 +101,7 @@ export function HotkeyRecorderInput({
         }
       }}
       className={cn(
-        "inline-flex h-9 min-w-[10rem] items-center justify-center rounded-md border bg-background px-3 text-sm font-mono",
+        "inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border bg-background px-3 text-sm font-mono sm:min-h-[36px] sm:w-auto sm:min-w-[10rem]",
         "outline-none transition-colors",
         "focus-visible:ring-2 focus-visible:ring-ring",
         recording && "ring-2 ring-primary border-primary",

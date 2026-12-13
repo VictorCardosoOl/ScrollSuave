@@ -133,7 +133,7 @@ function BehaviorSectionInner() {
               title={t("settings.hotkey_accelerator.title")}
               description={t("settings.hotkey_accelerator.desc")}
             >
-              <div className="flex flex-col items-end gap-1">
+              <div className="flex w-full flex-col items-stretch gap-1 sm:w-auto sm:items-end">
                 <HotkeyRecorderInput
                   value={fields.hotkey_accelerator}
                   onCommit={onHotkeyCommit}
@@ -179,7 +179,7 @@ function BehaviorSectionInner() {
               patch({ respect_reduce_motion: v as RespectReduceMotion })
             }
           >
-            <SelectTrigger id="reduce-motion" className="w-[200px]">
+            <SelectTrigger id="reduce-motion" className="w-full sm:w-52">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

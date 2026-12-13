@@ -10,7 +10,8 @@ interface ErgonomicCardProps {
 }
 
 /**
- * Airy translucent frosted surface with zero-re-render cursor-tracking champagne sheen.
+ * Architectural pure-white sheet with zero-re-render cursor-tracking
+ * coral-rose-violet chromatic aura sheen.
  */
 export function ErgonomicCard({ children, className, as: Tag = 'div' }: ErgonomicCardProps) {
   const ref = useRef<HTMLDivElement>(null)
@@ -28,7 +29,7 @@ export function ErgonomicCard({ children, className, as: Tag = 'div' }: Ergonomi
       ref={ref as React.RefObject<HTMLDivElement>}
       onPointerMove={handlePointerMove}
       className={cn(
-        'group/ergo relative overflow-hidden rounded-[28px] bg-white/55 backdrop-blur-xl ring-1 ring-stone-900/[0.04] shadow-[0_24px_60px_-32px_rgba(36,30,26,0.12)] transition-all duration-300 hover:bg-white/75 hover:shadow-[0_28px_70px_-30px_rgba(36,30,26,0.16)]',
+        'group/ergo relative overflow-hidden rounded-lg border border-black/10 bg-white/95 shadow-[0_1px_0_rgba(11,11,12,0.04)] transition-all duration-300 hover:border-black/20 hover:bg-white',
         className
       )}
     >
@@ -37,7 +38,7 @@ export function ErgonomicCard({ children, className, as: Tag = 'div' }: Ergonomi
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/ergo:opacity-100"
         style={{
           background:
-            'radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(200,162,104,0.12), transparent 70%)',
+            'radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(232,93,67,0.09), rgba(217,107,150,0.05) 42%, transparent 72%)',
         }}
       />
       <div className="relative z-10">{children}</div>

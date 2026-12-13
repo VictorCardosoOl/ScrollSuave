@@ -75,7 +75,7 @@ function TouchpadSectionInner() {
             min={0.5}
             max={3}
             step={0.1}
-            className="w-40"
+            className="w-full min-w-[120px] sm:w-44"
             value={[fields.touchpad_pixel_multiplier]}
             onValueChange={([v]) => patch({ touchpad_pixel_multiplier: v })}
             disabled={!fields.touchpad_smoothing_enabled}
@@ -99,7 +99,7 @@ function TouchpadSectionInner() {
             min={0}
             max={3}
             step={0.1}
-            className="w-40"
+            className="w-full min-w-[120px] sm:w-44"
             value={[fields.touchpad_acceleration_factor]}
             onValueChange={([v]) => patch({ touchpad_acceleration_factor: v })}
             disabled={!fields.touchpad_smoothing_enabled}

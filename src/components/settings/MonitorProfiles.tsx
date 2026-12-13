@@ -74,9 +74,9 @@ function MonitorProfilesInner() {
         {monitors.map((monitor) => (
           <div
             key={monitor.device_name}
-            className="flex items-center justify-between gap-6 py-3"
+            className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
           >
-            <div className="flex-1 min-w-0">
+            <div className="min-w-0 flex-1">
               <p className="text-sm font-medium">
                 {monitor.friendly_name || monitor.device_name}
               </p>
@@ -88,7 +88,7 @@ function MonitorProfilesInner() {
               value={currentValue(monitor.device_name)}
               onValueChange={(v) => handleChange(monitor.device_name, monitor.friendly_name, v)}
             >
-              <SelectTrigger className="w-[200px]">
+              <SelectTrigger className="w-full sm:w-52">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
