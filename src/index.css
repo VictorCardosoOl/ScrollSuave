@@ -151,6 +151,12 @@
   }
 }
 
+@layer components {
+  .container-custom {
+    @apply mx-auto w-full max-w-[2560px] px-3 sm:px-4 md:px-5 lg:px-6 xl:px-7 2xl:px-8 3xl:px-10;
+  }
+}
+
 /* Fluid editorial scale helpers */
 .heading-display {
   font-size: clamp(1.85rem, 3.4vw, 3.75rem);

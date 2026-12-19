@@ -92,22 +92,22 @@ export function Navigation({ locale, pageKind = 'home' }: NavigationProps) {
           isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
         } ${
           isMobileMenuOpen
-            ? 'bg-[#F4F3F0] border-b border-black/10 py-2.5 shadow-[0_8px_24px_-12px_rgba(11,11,12,0.14)]'
+            ? 'bg-[#F4F3F0] py-2.5 shadow-[0_8px_24px_-12px_rgba(11,11,12,0.14)]'
             : isScrolled
-            ? 'bg-[#F4F3F0]/95 backdrop-blur-md border-b border-black/10 py-2.5 shadow-[0_8px_24px_-12px_rgba(11,11,12,0.14)]'
-            : 'bg-transparent border-b border-transparent py-3.5 sm:py-4 shadow-none'
+            ? 'bg-[#F4F3F0]/95 backdrop-blur-md py-2.5 shadow-[0_8px_24px_-12px_rgba(11,11,12,0.14)]'
+            : 'bg-transparent py-3.5 sm:py-4 shadow-none'
         }`}
       >
         <nav
           role="navigation"
           aria-label="Navegação principal"
-          className="w-full max-w-[2000px] 3xl:max-w-[2200px] 4xl:max-w-[2400px] mx-auto flex items-center justify-between gap-2 sm:gap-4 px-5 sm:px-8 lg:px-12 2xl:px-16 3xl:px-24 4xl:px-32"
+          className="container-custom flex items-center justify-between gap-2 sm:gap-4"
         >
           {/* Logo e Nome da Aplicação */}
           <Link
             href={localePath(locale, 'home')}
             onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center gap-2 sm:gap-2.5 font-bold text-base sm:text-lg 2xl:text-xl shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg px-1 py-1 min-h-[44px]"
+            className="flex items-center gap-2 sm:gap-2.5 font-bold text-base sm:text-lg 2xl:text-xl shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg py-1 min-h-[44px]"
           >
             <BrandIcon className="h-7 w-7 sm:h-8 sm:w-8 shrink-0" />
             <span className="tracking-tight text-foreground">SmoothScroll</span>
@@ -178,11 +178,11 @@ export function Navigation({ locale, pageKind = 'home' }: NavigationProps) {
         <div
           id="mobile-nav-menu"
           hidden={!isMobileMenuOpen}
-          className={`md:hidden fixed inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-black/10 bg-[#F4F3F0] px-5 py-6 transition-all duration-300 ease-in-out shadow-2xl pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] ${
+          className={`md:hidden fixed inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto bg-[#F4F3F0] py-6 transition-all duration-300 ease-in-out shadow-2xl pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] ${
             isMobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4 pointer-events-none'
           }`}
         >
-          <div className="flex flex-col gap-2 text-base font-medium">
+          <div className="container-custom flex flex-col gap-2 text-base font-medium">
             <Link
               href={localePath(locale, 'how-it-works')}
               onClick={() => setIsMobileMenuOpen(false)}

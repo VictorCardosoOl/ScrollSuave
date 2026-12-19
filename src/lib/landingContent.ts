@@ -242,7 +242,12 @@ export const LANDING_COPY = {
   },
   footer: {
     tagline: "Rolagem 120 Hz · Windows · Código Aberto",
-    github: "GitHub",
+    established: "WINDOWS · 120–240 HZ",
+    colophon:
+      "Motor de rolagem fluida desenvolvido de forma independente por Victor Cardoso, unindo física nativa em Rust, silêncio visual e zero telemetria.",
     openApp: "Painel do App",
+    github: "GitHub",
+    pix: "Apoiar via Pix",
+    backToTop: "Voltar ao topo",
   },
 } as const;

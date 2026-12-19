@@ -13,13 +13,14 @@ export default {
     container: {
       center: true,
       padding: {
-        DEFAULT: "1rem",
-        sm: "1.5rem",
-        lg: "2rem",
-        xl: "2.5rem",
-        "2xl": "3.5rem",
-        "3xl": "4.5rem",
-        "4xl": "6rem",
+        DEFAULT: "0.75rem",
+        sm: "1rem",
+        md: "1.25rem",
+        lg: "1.5rem",
+        xl: "1.75rem",
+        "2xl": "2rem",
+        "3xl": "2.5rem",
+        "4xl": "2.5rem",
       },
       screens: {
         sm: "640px",
@@ -41,7 +42,7 @@ export default {
         "screen-2xl": "1536px",
         "screen-3xl": "1920px",
         "screen-4xl": "2560px",
-        cinema: "2400px",
+        cinema: "2560px",
       },
       colors: {
         border: "hsl(var(--border))",

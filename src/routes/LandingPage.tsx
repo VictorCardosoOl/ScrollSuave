@@ -20,10 +20,8 @@ import { ScrollProvider } from "@/components/motion/ScrollContext";
 import { GrainBackground } from "@/components/motion/GrainBackground";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { BackToTop } from "@/components/motion/BackToTop";
-import { ArchiveLine } from "@/components/motion/ArchiveLine";
 import {
   EditorialMaskReveal,
-  ScrollHairlineRule,
   ScrollHighlightText,
 } from "@/components/motion/ScrollEditorial";
 import { EasingCurvePreview } from "@/components/EasingCurvePreview";
@@ -170,7 +168,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
         <section
           ref={heroRef}
           id="hero"
-          className="relative flex min-h-[90dvh] w-full flex-col justify-between overflow-hidden border-b border-foreground/10 bg-[#F4F3F0] 2xl:min-h-[92dvh]"
+          className="relative flex min-h-[90dvh] w-full flex-col justify-between overflow-hidden bg-[#F4F3F0] 2xl:min-h-[92dvh]"
         >
           <motion.img
             src={auraMeshWash}
@@ -187,16 +185,20 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                 "linear-gradient(105deg, rgba(244,243,240,0.92) 0%, rgba(244,243,240,0.66) 44%, rgba(244,243,240,0.16) 100%)",
             }}
           />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(244,243,240,0) 0%, #F4F3F0 100%)",
+            }}
+          />
 
-          <div className="relative z-20 mx-auto flex w-full max-w-cinema flex-1 flex-col justify-between px-4 pb-10 pt-28 sm:px-6 sm:pb-14 sm:pt-32 lg:px-8 lg:pt-36 xl:px-10 2xl:px-14 2xl:pb-16 2xl:pt-44 3xl:px-20 3xl:pb-20 3xl:pt-52 4xl:px-24 4xl:pt-56">
+          <div className="container-custom relative z-20 flex flex-1 flex-col justify-between pb-10 pt-28 sm:pb-14 sm:pt-32 lg:pt-36 2xl:pb-16 2xl:pt-44 3xl:pb-20 3xl:pt-52 4xl:pt-56">
             <div className="space-y-10 2xl:space-y-14">
               {/* Eyebrow & Monumental Display Headline */}
-              <div className="max-w-5xl space-y-6 3xl:max-w-6xl 3xl:space-y-8">
+              <div className="space-y-6 3xl:space-y-8">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="font-mono text-[11px] font-semibold tracking-[0.18em] text-foreground/70 2xl:text-xs">
-                    {LANDING_COPY.hero.index}
-                  </span>
-                  <span aria-hidden="true" className="h-px w-8 bg-foreground/25 2xl:w-12" />
                   <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-foreground/75 2xl:text-xs">
                     {LANDING_COPY.hero.eyebrow}
                   </span>
@@ -218,7 +220,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
               {/* Asymmetric 12-Col Lower Hero Split: Copy + CTAs Left / Editorial Specs Right */}
               <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end 2xl:gap-14">
                 <div className="space-y-6 lg:col-span-7 2xl:space-y-7">
-                  <p className="max-w-[54ch] text-base leading-relaxed text-foreground/75 sm:text-lg 2xl:text-xl 2xl:leading-relaxed">
+                  <p className="max-w-prose text-base leading-relaxed text-foreground/75 sm:text-lg 2xl:text-xl 2xl:leading-relaxed">
                     {LANDING_COPY.hero.subtitle}
                   </p>
 
@@ -252,8 +254,8 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                   </p>
                 </div>
 
-                {/* Unboxed Architectural Spec Columns balancing wide Full HD / 2K / 4K canvas */}
-                <div className="grid grid-cols-1 gap-6 border-t border-foreground/15 pt-6 sm:grid-cols-3 lg:col-span-5 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0 2xl:gap-8 2xl:pl-14">
+                {/* Unboxed Tonal Spec Columns balancing wide Full HD / 2K / 4K canvas */}
+                <div className="grid grid-cols-1 gap-6 rounded-xl bg-white/60 p-6 backdrop-blur-xs sm:grid-cols-3 lg:col-span-5 2xl:gap-8 2xl:p-8">
                   {LANDING_COPY.manifesto.metrics.map((metric) => (
                     <div key={metric.value} className="space-y-1.5">
                       <div className="font-mono text-xl font-semibold tracking-[-0.03em] text-foreground tabular-nums sm:text-2xl 2xl:text-3xl">
@@ -269,7 +271,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
             </div>
 
             {/* Full-Width Cinema Compatible Apps Strip */}
-            <div className="mt-14 border-t border-foreground/15 pt-6 sm:mt-20 2xl:mt-24 2xl:pt-8">
+            <div className="mt-14 pt-6 sm:mt-20 2xl:mt-24 2xl:pt-8">
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
                 <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-foreground/60 2xl:text-xs">
                   {LANDING_COPY.hero.appsLabel}
@@ -289,35 +291,21 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
         {/* 02 · CENTERED EDITORIAL MANIFESTO READING SANCTUARY */}
         <section
           aria-label={LANDING_COPY.manifesto.eyebrow}
-          className="relative z-20 mx-auto w-full max-w-cinema px-4 py-20 sm:px-6 sm:py-28 lg:px-8 xl:px-10 2xl:px-14 2xl:py-36 3xl:px-20 3xl:py-44 4xl:px-24 4xl:py-52"
+          className="container-custom relative z-20 py-20 sm:py-28 2xl:py-36 3xl:py-44 4xl:py-52"
         >
-          <ArchiveLine
-            index={LANDING_COPY.manifesto.index}
-            label={LANDING_COPY.manifesto.eyebrow}
-            className="mb-12 2xl:mb-16 3xl:mb-20"
-          />
-
           <div className="mx-auto max-w-4xl 2xl:max-w-5xl">
             <ScrollHighlightText
               segments={LANDING_COPY.manifesto.segments}
               className="justify-center text-center text-[clamp(1.6rem,3.1vw,3.35rem)] leading-[1.2]"
             />
           </div>
-
-          <ScrollHairlineRule className="mt-14 sm:mt-20 2xl:mt-24 3xl:mt-28" />
         </section>
 
         {/* 03 · INTERACTIVE SCROLL PHYSICS LAB */}
         <section
           id="laboratorio"
-          className="relative z-20 mx-auto w-full max-w-cinema scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 xl:px-10 2xl:px-14 2xl:py-32 3xl:px-20 3xl:py-40 4xl:px-24 4xl:py-48"
+          className="container-custom relative z-20 scroll-mt-20 py-16 sm:py-24 2xl:py-32 3xl:py-40 4xl:py-48"
         >
-          <ArchiveLine
-            index={LANDING_COPY.lab.index}
-            label={LANDING_COPY.lab.eyebrow}
-            className="mb-10 2xl:mb-14"
-          />
-
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-12 2xl:gap-16 3xl:gap-20">
             <div className="space-y-5 lg:col-span-5 2xl:space-y-6">
               <EditorialMaskReveal>
@@ -325,7 +313,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                   {LANDING_COPY.lab.title}
                 </h2>
               </EditorialMaskReveal>
-              <p className="max-w-[48ch] text-sm leading-relaxed text-muted-foreground sm:text-base 2xl:text-lg">
+              <p className="max-w-prose text-sm leading-relaxed text-muted-foreground sm:text-base 2xl:text-lg">
                 {LANDING_COPY.lab.subtitle}
               </p>
 
@@ -354,7 +342,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
             </div>
 
             {/* Interactive Gradient Controls Workbench */}
-            <div className="overflow-hidden rounded-lg border border-foreground/10 bg-white/95 shadow-[0_1px_0_rgba(11,11,12,0.04)] lg:col-span-7">
+            <div className="overflow-hidden rounded-xl bg-white/90 lg:col-span-7">
               <div
                 aria-hidden="true"
                 className="bg-editorial-gradient h-[2px] w-full"
@@ -380,7 +368,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                   </div>
                 </div>
 
-                <div className="space-y-6 border-t border-foreground/10 pt-6 2xl:space-y-7 2xl:pt-8">
+                <div className="space-y-6 rounded-lg bg-[#F4F3F0]/75 p-5 sm:p-6 2xl:space-y-7 2xl:p-7">
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between gap-2 text-xs sm:text-sm 2xl:text-base">
                       <span className="font-medium text-foreground">
@@ -422,7 +410,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                   </div>
                 </div>
 
-                <div className="border-t border-foreground/10 pt-5 2xl:pt-6">
+                <div className="pt-1">
                   <Button
                     type="button"
                     variant="outline"
@@ -442,14 +430,8 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
         {/* 04 · ARCHITECTURAL FEATURES CINEMA BENTO GRID */}
         <section
           id="recursos"
-          className="relative z-20 mx-auto w-full max-w-cinema scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 xl:px-10 2xl:px-14 2xl:py-32 3xl:px-20 3xl:py-40 4xl:px-24 4xl:py-48"
+          className="container-custom relative z-20 scroll-mt-20 py-16 sm:py-24 2xl:py-32 3xl:py-40 4xl:py-48"
         >
-          <ArchiveLine
-            index={LANDING_COPY.features.index}
-            label={LANDING_COPY.features.eyebrow}
-            className="mb-10 2xl:mb-14"
-          />
-
           {/* 12-Col Editorial Split Header: Balances full Cinema width cleanly */}
           <div className="mb-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end 2xl:mb-16 2xl:gap-12">
             <div className="lg:col-span-7">
@@ -474,7 +456,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                 <article
                   key={item.index}
                   className={cn(
-                    "relative overflow-hidden rounded-lg border border-foreground/10 bg-white/95 shadow-[0_1px_0_rgba(11,11,12,0.04)] transition-colors hover:border-foreground/25",
+                    "relative overflow-hidden rounded-xl bg-white/90 transition-colors hover:bg-white",
                     item.featured
                       ? "p-7 sm:p-9 md:col-span-12 lg:col-span-8 lg:flex lg:min-h-[250px] lg:flex-col lg:justify-between 2xl:min-h-[290px] 2xl:p-11 3xl:min-h-[320px] 3xl:p-12"
                       : isClosingBar
@@ -542,9 +524,8 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                     </div>
                     <p
                       className={cn(
-                        "text-sm leading-relaxed text-muted-foreground 2xl:text-[15px] 2xl:leading-relaxed",
-                        item.featured && "max-w-[56ch] text-foreground/75 2xl:text-base",
-                        isClosingBar && "md:max-w-2xl",
+                        "max-w-prose text-sm leading-relaxed text-muted-foreground 2xl:text-[15px] 2xl:leading-relaxed",
+                        item.featured && "text-foreground/75 2xl:text-base",
                       )}
                     >
                       {item.description}
@@ -559,17 +540,11 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
         {/* 05 · CREATOR (VICTOR CARDOSO / BRASIL ARTE) & PIX 11977440146 */}
         <section
           id="criador"
-          className="relative z-20 mx-auto w-full max-w-cinema scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 xl:px-10 2xl:px-14 2xl:py-32 3xl:px-20 3xl:py-40 4xl:px-24 4xl:py-48"
+          className="container-custom relative z-20 scroll-mt-20 py-16 sm:py-24 2xl:py-32 3xl:py-40 4xl:py-48"
         >
-          <ArchiveLine
-            index={LANDING_COPY.creator.index}
-            label={LANDING_COPY.creator.eyebrow}
-            className="mb-10 2xl:mb-14"
-          />
-
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 2xl:gap-8 3xl:gap-10">
             {/* Creator Dossier */}
-            <div className="overflow-hidden rounded-lg border border-foreground/10 bg-white/95 shadow-[0_1px_0_rgba(11,11,12,0.04)] lg:col-span-6">
+            <div className="overflow-hidden rounded-xl bg-white/90 lg:col-span-6">
               <div
                 aria-hidden="true"
                 className="bg-editorial-gradient h-[2px] w-full"
@@ -601,7 +576,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                     </div>
                   </div>
 
-                  <p className="max-w-[58ch] text-sm leading-relaxed text-muted-foreground 2xl:text-[15px] 2xl:leading-relaxed">
+                  <p className="max-w-prose text-sm leading-relaxed text-muted-foreground 2xl:text-[15px] 2xl:leading-relaxed">
                     {LANDING_COPY.creator.bio}
                   </p>
                 </div>
@@ -612,7 +587,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                       href={CREATOR_GITHUB}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex min-h-[56px] items-center justify-between gap-2 rounded-md border border-foreground/15 bg-[#F4F3F0]/65 px-4 py-2.5 text-sm transition-colors hover:border-foreground/45 hover:bg-white"
+                      className="group flex min-h-[56px] items-center justify-between gap-2 rounded-lg bg-[#F4F3F0]/85 px-4 py-2.5 text-sm transition-colors hover:bg-[#ECEAE5]"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <Code2 className="h-4 w-4 shrink-0 text-foreground" />
@@ -632,7 +607,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                       href={CREATOR_REPO}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group flex min-h-[56px] items-center justify-between gap-2 rounded-md border border-foreground/15 bg-[#F4F3F0]/65 px-4 py-2.5 text-sm transition-colors hover:border-foreground/45 hover:bg-white"
+                      className="group flex min-h-[56px] items-center justify-between gap-2 rounded-lg bg-[#F4F3F0]/85 px-4 py-2.5 text-sm transition-colors hover:bg-[#ECEAE5]"
                     >
                       <div className="flex min-w-0 items-center gap-2.5">
                         <Sparkles className="h-4 w-4 shrink-0 text-foreground" />
@@ -649,7 +624,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                     </a>
                   </div>
 
-                  <div className="flex flex-col gap-2.5 rounded-md border border-foreground/15 bg-[#F4F3F0]/65 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-2.5 rounded-lg bg-[#F4F3F0]/85 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex min-w-0 items-center gap-2.5">
                       <Mail className="h-4 w-4 shrink-0 text-foreground" />
                       <div className="min-w-0">
@@ -688,7 +663,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
             </div>
 
             {/* Signature Pix 11977440146 Print Card */}
-            <div className="relative overflow-hidden rounded-lg border border-foreground/15 bg-[#F4F3F0] shadow-[0_1px_0_rgba(11,11,12,0.04)] lg:col-span-6">
+            <div className="relative overflow-hidden rounded-xl bg-[#ECEAE5] lg:col-span-6">
               <img
                 src={auraMeshWash}
                 alt=""
@@ -726,13 +701,13 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                       </span>
                     </div>
                   </div>
-                  <p className="max-w-[54ch] text-sm leading-relaxed text-foreground/75 2xl:text-[15px]">
+                  <p className="max-w-prose text-sm leading-relaxed text-foreground/75 2xl:text-[15px]">
                     {LANDING_COPY.creator.pixDescription}
                   </p>
                 </div>
 
                 <div className="space-y-4">
-                  <div className="flex flex-col gap-2 rounded-md border border-foreground/15 bg-white/95 p-4 sm:flex-row sm:items-center sm:justify-between 2xl:p-5">
+                  <div className="flex flex-col gap-2 rounded-lg bg-white/90 p-4 sm:flex-row sm:items-center sm:justify-between 2xl:p-5">
                     <div>
                       <div className="text-xs text-muted-foreground">
                         {LANDING_COPY.creator.pixKeyLabel}
@@ -782,14 +757,8 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
         {/* 06 · WINGET INSTALL & FAQ */}
         <section
           id="faq"
-          className="relative z-20 mx-auto w-full max-w-cinema scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24 lg:px-8 xl:px-10 2xl:px-14 2xl:py-32 3xl:px-20 3xl:py-40 4xl:px-24 4xl:py-48"
+          className="container-custom relative z-20 scroll-mt-20 py-16 sm:py-24 2xl:py-32 3xl:py-40 4xl:py-48"
         >
-          <ArchiveLine
-            index={LANDING_COPY.install.index}
-            label={LANDING_COPY.install.eyebrow}
-            className="mb-10 2xl:mb-14"
-          />
-
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 2xl:gap-16 3xl:gap-20">
             <div className="space-y-6 lg:col-span-5">
               <EditorialMaskReveal>
@@ -802,7 +771,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                 type="button"
                 onClick={() => void handleCopyWinget()}
                 aria-label={LANDING_COPY.install.copyCommandAria}
-                className="group flex min-h-[56px] w-full max-w-xl items-center justify-between gap-3 rounded-md border border-foreground/15 bg-white/95 px-5 py-3.5 text-left transition-colors hover:border-foreground"
+                className="group flex min-h-[56px] w-full max-w-xl items-center justify-between gap-3 rounded-xl bg-white/90 px-5 py-3.5 text-left transition-colors hover:bg-white"
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <Terminal className="h-4 w-4 shrink-0 text-[#E85D43]" />
@@ -818,11 +787,14 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
               </button>
             </div>
 
-            <div className="divide-y divide-foreground/10 rounded-lg border border-foreground/10 bg-white/95 px-5 sm:px-7 lg:col-span-7 2xl:px-10">
+            <div className="space-y-3 lg:col-span-7">
               {LANDING_COPY.install.faqs.map((faq, idx) => {
                 const isOpen = openFaqIndex === idx;
                 return (
-                  <div key={faq.question} className="py-4 2xl:py-6">
+                  <div
+                    key={faq.question}
+                    className="rounded-xl bg-white/90 px-5 py-4 transition-colors hover:bg-white sm:px-7 2xl:px-8 2xl:py-5"
+                  >
                     <button
                       type="button"
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
@@ -850,7 +822,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
         </section>
 
         {/* FULL-BLEED CINEMA FINAL EDITORIAL CTA BAND */}
-        <section className="relative mt-8 w-full overflow-hidden border-y border-foreground/10 bg-[#F4F3F0] 2xl:mt-14">
+        <section className="relative mt-8 w-full overflow-hidden bg-[#F4F3F0] 2xl:mt-14">
           <img
             src={auraMeshWash}
             alt=""
@@ -861,8 +833,24 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-white/50"
           />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-28"
+            style={{
+              background:
+                "linear-gradient(180deg, #F4F3F0 0%, rgba(244,243,240,0) 100%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
+            style={{
+              background:
+                "linear-gradient(0deg, #F4F3F0 0%, rgba(244,243,240,0) 100%)",
+            }}
+          />
 
-          <div className="relative z-10 mx-auto w-full max-w-cinema px-4 py-20 text-center sm:px-6 sm:py-28 lg:px-8 xl:px-10 2xl:px-14 2xl:py-36 3xl:px-20 3xl:py-44 4xl:px-24">
+          <div className="container-custom relative z-10 py-20 text-center sm:py-28 2xl:py-36 3xl:py-44">
             <div className="mx-auto max-w-3xl space-y-6 2xl:max-w-4xl 2xl:space-y-7">
               <div
                 aria-hidden="true"
@@ -877,7 +865,7 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                   {LANDING_COPY.finalCta.title}
                 </h2>
               </EditorialMaskReveal>
-              <p className="mx-auto max-w-[54ch] text-sm leading-relaxed text-foreground/75 sm:text-base 2xl:text-lg">
+              <p className="mx-auto max-w-prose text-sm leading-relaxed text-foreground/75 sm:text-base 2xl:text-lg">
                 {LANDING_COPY.finalCta.subtitle}
               </p>
               <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row 2xl:gap-4">
@@ -910,25 +898,58 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
         </section>
       </main>
 
-      {/* IRONCLAD LABS–INSPIRED FULL-BLEED GRAINY HORIZON FOOTER */}
-      <footer className="relative w-full overflow-hidden bg-[#F4F3F0]">
-        <div className="relative z-10 mx-auto flex w-full max-w-cinema flex-col items-start justify-between gap-4 px-4 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:px-6 lg:px-8 xl:px-10 2xl:px-14 2xl:py-10 3xl:px-20 4xl:px-24">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      {/* MONUMENTAL EDITORIAL FOOTER (SAISEI COMPOSITION + GRAINY HORIZON WAVE BACKGROUND) */}
+      <footer className="relative flex min-h-[420px] w-full flex-col justify-between overflow-hidden bg-[#F4F3F0] sm:min-h-[480px] lg:min-h-[540px] 2xl:min-h-[620px] 3xl:min-h-[680px]">
+        {/* Preserved Full-Bleed Finely-Grained Chromatic Horizon Wave Background */}
+        <img
+          src={editorialHorizonWave}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom select-none"
+        />
+        {/* Seamless top feathering into #F4F3F0 paper canvas (zero hard dividing line) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-44 sm:h-52"
+          style={{
+            background:
+              "linear-gradient(180deg, #F4F3F0 0%, rgba(244,243,240,0.88) 32%, rgba(244,243,240,0) 100%)",
+          }}
+        />
+        {/* Measured bottom contrast veil so monumental ivory typography stays crisp */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(0deg, rgba(11,11,12,0.58) 0%, rgba(11,11,12,0.28) 44%, rgba(11,11,12,0) 76%)",
+          }}
+        />
+
+        {/* Top Editorial Meta Bar (matches SAISEI top-left brand / top-right metadata strip) */}
+        <div className="container-custom relative z-10 flex flex-wrap items-center justify-between gap-4 pt-8 text-xs sm:pt-10 2xl:pt-12">
+          <div className="flex items-center gap-2.5">
+            <span
+              aria-hidden="true"
+              className="flex items-center gap-0.5 text-[#0B0B0C]"
+            >
+              <span className="h-3.5 w-1.5 rounded-full bg-current" />
+              <span className="h-3.5 w-3.5 rounded-full bg-current" />
+            </span>
             <span className="font-semibold tracking-[-0.02em] text-foreground 2xl:text-sm">
               {LANDING_COPY.brand}
             </span>
-            <span className="font-mono text-[11px] 2xl:text-xs">{LANDING_COPY.version}</span>
-            <span aria-hidden="true" className="text-foreground/30">
-              ·
+            <span className="font-mono text-[11px] text-foreground/60 2xl:text-xs">
+              {LANDING_COPY.version}
             </span>
-            <span className="2xl:text-[13px]">{LANDING_COPY.footer.tagline}</span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 font-mono text-[11px] 2xl:text-xs">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/75 2xl:text-xs">
+            <span>{LANDING_COPY.footer.established}</span>
             <button
               type="button"
               onClick={onOpenApp}
-              className="text-foreground underline-offset-4 hover:underline"
+              className="uppercase text-foreground underline-offset-4 transition-opacity hover:opacity-70 hover:underline"
             >
               {LANDING_COPY.footer.openApp}
             </button>
@@ -936,32 +957,56 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
               href={CREATOR_REPO}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-foreground underline-offset-4 hover:underline"
+              className="uppercase text-foreground underline-offset-4 transition-opacity hover:opacity-70 hover:underline"
             >
               {LANDING_COPY.footer.github}
             </a>
-            <span className="text-foreground">{CREATOR_NAME}</span>
-            <span className="tracking-wider text-[#E85D43]">
-              {CREATOR_STUDIO}
-            </span>
+            <button
+              type="button"
+              onClick={() => setPixOpen(true)}
+              className="uppercase text-foreground underline-offset-4 transition-opacity hover:opacity-70 hover:underline"
+            >
+              {LANDING_COPY.footer.pix}
+            </button>
           </div>
         </div>
 
-        <div className="relative h-40 w-full sm:h-52 md:h-60 2xl:h-72 3xl:h-80 4xl:h-96">
-          <img
-            src={editorialHorizonWave}
-            alt=""
-            aria-hidden="true"
-            className="pointer-events-none h-full w-full object-cover object-bottom select-none"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-20"
-            style={{
-              background:
-                "linear-gradient(180deg, #F4F3F0 0%, rgba(244,243,240,0) 100%)",
-            }}
-          />
+        {/* Lower Monumental Lockup: Oversized Display Wordmark Left + Editorial Colophon Right */}
+        <div className="container-custom relative z-10 pb-20 pt-24 sm:pt-28 2xl:pb-24">
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10 2xl:gap-14">
+            {/* Oversized Monumental Display Wordmark */}
+            <div className="min-w-0 lg:col-span-8 xl:col-span-9">
+              <div
+                aria-hidden="true"
+                className="select-none whitespace-nowrap text-[clamp(2.85rem,11.2vw,5.25rem)] font-semibold leading-[0.86] tracking-[-0.055em] text-[#FAF8F4] drop-shadow-[0_4px_24px_rgba(11,11,12,0.22)] lg:text-[clamp(4.4rem,7.8vw,10.25rem)]"
+              >
+                {LANDING_COPY.brand}
+              </div>
+            </div>
+
+            {/* Right Editorial Colophon & Micro Action (mirrors SAISEI right column) */}
+            <div className="flex flex-col justify-between gap-5 text-[#FAF8F4] lg:col-span-4 xl:col-span-3">
+              <div className="space-y-2.5">
+                <div className="font-mono text-sm font-semibold tracking-[0.14em] text-[#FAF8F4] 2xl:text-base">
+                  {CREATOR_STUDIO}
+                </div>
+                <p className="max-w-prose text-xs leading-relaxed text-[#FAF8F4]/85 sm:text-[13px] 2xl:text-sm">
+                  {LANDING_COPY.footer.colophon}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between gap-4 pt-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#FAF8F4]/85">
+                <span>{CREATOR_NAME}</span>
+                <button
+                  type="button"
+                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                  className="inline-flex items-center gap-1 uppercase text-[#FAF8F4] underline-offset-4 transition-opacity hover:opacity-75 hover:underline"
+                >
+                  <span>{LANDING_COPY.footer.backToTop}</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </footer>
 

@@ -18,7 +18,7 @@ export function FinalCTA({ dict }: FinalCTAProps) {
   }
 
   return (
-    <section className="relative w-full overflow-hidden border-y border-black/10 bg-[#F4F3F0] text-center text-[#0B0B0C]">
+    <section className="relative w-full overflow-hidden bg-[#F4F3F0] text-center text-[#0B0B0C]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={`${BASE_PATH}/assets/images/aura-mesh-wash.jpg`}
@@ -29,6 +29,22 @@ export function FinalCTA({ dict }: FinalCTAProps) {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-white/55"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-24"
+        style={{
+          background:
+            'linear-gradient(180deg, #F4F3F0 0%, rgba(244,243,240,0) 100%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
+        style={{
+          background:
+            'linear-gradient(0deg, #F4F3F0 0%, rgba(244,243,240,0) 100%)',
+        }}
       />
       <div className="relative z-10 mx-auto w-full max-w-cinema px-4 py-20 sm:px-6 sm:py-28 lg:px-8 xl:px-10 2xl:px-14 2xl:py-36 3xl:px-20 3xl:py-44 4xl:px-24">
         <div data-final-cta className="mx-auto max-w-3xl space-y-6 2xl:max-w-4xl">

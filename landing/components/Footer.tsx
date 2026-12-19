@@ -38,10 +38,10 @@ export function Footer({ pageKind = 'home' }: FooterProps) {
   }
 
   return (
-    <footer className="relative z-20 mt-20 w-full overflow-hidden border-t border-black/10 bg-[#F4F3F0] text-[#0B0B0C] sm:mt-28 2xl:mt-36 3xl:mt-44">
-      <div className="mx-auto w-full max-w-cinema px-5 pt-14 sm:px-8 lg:px-12 xl:px-14 2xl:px-20 2xl:pt-20 3xl:px-28 3xl:pt-24 4xl:px-36">
+    <footer className="relative z-20 mt-20 w-full overflow-hidden bg-[#F4F3F0] text-[#0B0B0C] sm:mt-28 2xl:mt-36 3xl:mt-44">
+      <div className="container-custom pt-14 2xl:pt-20 3xl:pt-24">
         {/* 1. Architectural Top Directory */}
-        <div className="grid grid-cols-2 gap-8 border-b border-black/10 pb-12 text-xs sm:grid-cols-3 lg:grid-cols-5">
+        <div className="grid grid-cols-2 gap-8 pb-12 text-xs sm:grid-cols-3 lg:grid-cols-5">
           <div className="flex min-h-[44px] items-center gap-2.5">
             <span aria-hidden="true" className="flex items-center gap-0.5 text-[#0B0B0C]">
               <span className="h-3.5 w-1.5 rounded-full bg-current" />

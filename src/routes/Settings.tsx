@@ -179,7 +179,8 @@ function SettingsWorkspace({ onOpenLanding }: SettingsPageProps) {
       />
 
       {/* Mobile Sticky Top Bar (< 768px, 56px height) */}
-      <header className="sticky top-0 z-30 flex h-14 w-full items-center justify-between gap-2 border-b border-foreground/10 bg-[#F4F3F0]/95 px-4 backdrop-blur-md md:hidden">
+      <header className="sticky top-0 z-30 w-full bg-[#F4F3F0]/95 shadow-[0_8px_20px_-14px_rgba(11,11,12,0.14)] backdrop-blur-md md:hidden">
+        <div className="container-custom flex h-14 items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <span
             aria-hidden="true"
@@ -206,7 +207,7 @@ function SettingsWorkspace({ onOpenLanding }: SettingsPageProps) {
               onClick={onOpenLanding}
               aria-label={LANDING_COPY.nav.backToSite}
               title={LANDING_COPY.nav.backToSite}
-              className="flex h-11 w-11 items-center justify-center rounded-md border border-foreground/15 bg-white text-foreground transition-colors hover:border-[#0B0B0C] hover:bg-[#0B0B0C] hover:text-white active:scale-95 focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex h-11 w-11 items-center justify-center rounded-md bg-white text-foreground transition-colors hover:bg-[#0B0B0C] hover:text-white active:scale-95 focus-visible:ring-2 focus-visible:ring-ring"
             >
               <Globe className="h-4 w-4" />
             </button>
@@ -216,7 +217,7 @@ function SettingsWorkspace({ onOpenLanding }: SettingsPageProps) {
             onClick={() => setPixOpen(true)}
             aria-label={t("support.buy_me_a_coffee")}
             title={t("support.buy_me_a_coffee")}
-            className="flex h-11 w-11 items-center justify-center rounded-md border border-foreground/15 bg-white text-foreground transition-colors hover:border-[#0B0B0C] hover:bg-[#0B0B0C] hover:text-white active:scale-95 focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex h-11 w-11 items-center justify-center rounded-md bg-white text-foreground transition-colors hover:bg-[#0B0B0C] hover:text-white active:scale-95 focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Coffee className="h-4 w-4" />
           </button>
@@ -226,7 +227,7 @@ function SettingsWorkspace({ onOpenLanding }: SettingsPageProps) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-label={menuOpen ? t("common.close") : t("common.menu")}
-            className="flex min-h-[44px] items-center gap-1.5 rounded-md border border-foreground/15 bg-[#0B0B0C] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#222226] active:scale-95 focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex min-h-[44px] items-center gap-1.5 rounded-md bg-[#0B0B0C] px-3.5 text-xs font-medium text-white transition-colors hover:bg-[#222226] active:scale-95 focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span>{t("common.menu")}</span>
             <span
@@ -237,10 +238,11 @@ function SettingsWorkspace({ onOpenLanding }: SettingsPageProps) {
             </span>
           </button>
         </div>
+        </div>
       </header>
 
       {/* Open Fluid Cinema Editorial Workspace */}
-      <main className="main-content mx-auto w-full max-w-cinema flex-1 px-4 py-6 sm:px-6 md:py-10 lg:px-8 xl:px-10 2xl:px-14 2xl:py-14 3xl:px-20 3xl:py-20 4xl:px-24 4xl:py-24">
+      <main className="main-content container-custom flex-1 py-6 md:py-10 2xl:py-14 3xl:py-20 4xl:py-24">
         <motion.div
           key={tab}
           initial={{ opacity: 0, y: 10 }}
@@ -326,10 +328,17 @@ function SettingsWorkspace({ onOpenLanding }: SettingsPageProps) {
         </motion.div>
       </main>
 
-      {/* Architectural Editorial Horizon Footer — Inspired by Ironclad Labs */}
-      <footer className="relative mt-10 w-full overflow-hidden border-t border-foreground/10 bg-[#F4F3F0] 2xl:mt-16">
-        <div className="relative z-10 mx-auto flex w-full max-w-cinema flex-col items-start justify-between gap-2 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:px-6 lg:px-8 xl:px-10 2xl:px-14 2xl:py-8 3xl:px-20 4xl:px-24">
+      {/* Architectural Editorial Horizon Footer */}
+      <footer className="relative mt-10 w-full overflow-hidden bg-[#F4F3F0] 2xl:mt-16">
+        <div className="container-custom relative z-10 flex flex-col items-start justify-between gap-2 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center 2xl:py-8">
           <div className="flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="flex items-center gap-0.5 text-[#0B0B0C]"
+            >
+              <span className="h-3 w-1 rounded-full bg-current" />
+              <span className="h-3 w-3 rounded-full bg-current" />
+            </span>
             <span className="font-semibold tracking-[-0.02em] text-foreground">
               SmoothScroll
             </span>

@@ -35,8 +35,8 @@ interface SidebarProps {
  */
 export function Sidebar({ active, onChange, onOpenPix, onOpenLanding, t }: SidebarProps) {
   return (
-    <header className="sticky top-0 z-30 hidden w-full border-b border-foreground/10 bg-[#F4F3F0]/90 backdrop-blur-md md:block">
-      <div className="mx-auto flex h-16 w-full max-w-cinema items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 xl:px-10 2xl:h-[72px] 2xl:px-14 3xl:h-20 3xl:px-20 4xl:px-24">
+    <header className="sticky top-0 z-30 hidden w-full bg-[#F4F3F0]/92 shadow-[0_8px_24px_-16px_rgba(11,11,12,0.14)] backdrop-blur-md md:block">
+      <div className="container-custom flex h-16 items-center justify-between gap-3 2xl:h-[72px] 3xl:h-20">
         {/* Monochrome Architectural Brand Mark */}
         <div className="flex shrink-0 items-center gap-2.5">
           <div

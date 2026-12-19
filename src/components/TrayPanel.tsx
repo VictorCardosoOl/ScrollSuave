@@ -182,7 +182,13 @@ export function TrayPanel() {
     <div ref={rootRef} className="tray-panel-root tray-panel-flex">
       {/* Header */}
       <div className="tray-header">
-        <span className="tray-header-title">SmoothScroll</span>
+        <span className="tray-header-title inline-flex items-center gap-2">
+          <span aria-hidden="true" className="inline-flex items-center gap-0.5 text-current">
+            <span className="h-3 w-1 rounded-full bg-current" />
+            <span className="h-3 w-3 rounded-full bg-current" />
+          </span>
+          <span>SmoothScroll</span>
+        </span>
         <div className="tray-header-status">
           <span
             className={`tray-status-dot ${enabled ? 'tray-status-dot-on' : 'tray-status-dot-off'}`}

@@ -20,11 +20,11 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   icons: {
     icon: [
-      { url: `${BASE_PATH}/assets/icon.svg?v=2`, type: 'image/svg+xml' },
-      { url: `${BASE_PATH}/assets/icon-128.png?v=2`, type: 'image/png', sizes: '128x128' },
-      { url: `${BASE_PATH}/favicon.ico?v=2`, sizes: 'any' },
+      { url: `${BASE_PATH}/assets/icon.svg?v=3`, type: 'image/svg+xml' },
+      { url: `${BASE_PATH}/assets/icon-128.png?v=3`, type: 'image/png', sizes: '128x128' },
+      { url: `${BASE_PATH}/favicon.ico?v=3`, sizes: 'any' },
     ],
-    apple: `${BASE_PATH}/assets/icon-128.png?v=2`,
+    apple: `${BASE_PATH}/assets/icon-128.png?v=3`,
   },
   other: {
     creator: 'Victor Cardoso',

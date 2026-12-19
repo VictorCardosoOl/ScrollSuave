@@ -18,11 +18,11 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   icons: {
     icon: [
-      { url: '/assets/icon.svg?v=2', type: 'image/svg+xml' },
-      { url: '/assets/icon-128.png?v=2', type: 'image/png', sizes: '128x128' },
-      { url: '/favicon.ico?v=2', sizes: 'any' },
+      { url: '/assets/icon.svg?v=3', type: 'image/svg+xml' },
+      { url: '/assets/icon-128.png?v=3', type: 'image/png', sizes: '128x128' },
+      { url: '/favicon.ico?v=3', sizes: 'any' },
     ],
-    apple: '/assets/icon-128.png?v=2',
+    apple: '/assets/icon-128.png?v=3',
   },
   other: {
     creator: 'Victor Cardoso',

@@ -100,8 +100,8 @@ export function SmartNavbar({
           ? "translate-y-0 opacity-100"
           : "-translate-y-full opacity-0 pointer-events-none",
         showSurface
-          ? "border-b border-foreground/10 bg-[#F4F3F0]/90 backdrop-blur-md shadow-[0_8px_24px_-12px_rgba(11,11,12,0.14)]"
-          : "border-b border-transparent bg-transparent shadow-none",
+          ? "bg-[#F4F3F0]/92 backdrop-blur-md shadow-[0_8px_24px_-12px_rgba(11,11,12,0.12)]"
+          : "bg-transparent shadow-none",
       )}
     >
       {/* Subtle 2px editorial gradient hairline when elevated */}
@@ -113,12 +113,12 @@ export function SmartNavbar({
         )}
       />
 
-      <div className="mx-auto flex h-16 w-full max-w-cinema items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 xl:px-10 2xl:h-[72px] 2xl:px-14 3xl:h-20 3xl:px-20 4xl:px-24">
+      <div className="container-custom flex h-16 items-center justify-between gap-4 2xl:h-[72px] 3xl:h-20">
         {/* Monochrome Brand Mark */}
         <a
           href="#hero"
           onClick={() => setMobileMenuOpen(false)}
-          className="flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-md px-1 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <span
             aria-hidden="true"
@@ -239,9 +239,9 @@ export function SmartNavbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-foreground/10 bg-[#F4F3F0] shadow-[0_16px_32px_-16px_rgba(11,11,12,0.18)] md:hidden"
+            className="overflow-hidden bg-[#F4F3F0] shadow-[0_16px_32px_-16px_rgba(11,11,12,0.18)] md:hidden"
           >
-            <div className="flex flex-col divide-y divide-foreground/10 px-4 py-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))]">
+            <div className="container-custom flex flex-col gap-1 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
               {links.map((item, idx) => (
                 <a
                   key={item.href}
