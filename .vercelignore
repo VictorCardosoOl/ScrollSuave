@@ -6,50 +6,36 @@
 *.p12
 *.pfx
 
-# Desktop App, Rust Engine & Upstream Tooling (anchored to repo root)
+# Desktop Native Crates, Tauri Rust Shell & macOS App
 /crates/
 /macos/
-/src/
-/public/
+/src-tauri/
+/target/
+/Cargo.toml
+/Cargo.lock
+/rust-toolchain.toml
+
+# Legacy Next.js landing folder & local tooling
+/landing/
 /docs/
 /scripts/
 /.github/
 /.agents/
+/.aistudio/
+/.playwright-cli/
 /.vscode/
 /portfolio/
 /node_modules/
-/src-tauri/*
-!/src-tauri/tauri.conf.json
+/dist/
+/public/assets/aistudio/
 
-# Root Desktop Configs & Docs (anchored to repo root)
-/Cargo.toml
-/Cargo.lock
-/rust-toolchain.toml
-/index.html
-/vite.config.ts
-/vitest.config.ts
-/tsconfig.json
-/tsconfig.node.json
-/tailwind.config.js
-/postcss.config.js
-/eslint.config.mjs
-/commitlint.config.js
+# Non-web repo metadata & test configs
 /AGENTS.md
 /CLAUDE.md
 /CONTEXT.md
 /CHANGELOG.md
 /README.md
 /VERSION.*
-
-# Landing Build Caches, Tests & Local Artifacts
-/landing/.next/
-/landing/out/
-/landing/node_modules/
-/landing/e2e/
-/landing/screenshots/
-/landing/__tests__/
-/landing/playwright.config.ts
-/landing/vitest.config.ts
-/landing/.lighthouserc.json
-/landing/tsconfig.tsbuildinfo
-/landing/GEO-ANALYSIS.md
+/commitlint.config.js
+/eslint.config.mjs
+/vitest.config.ts
