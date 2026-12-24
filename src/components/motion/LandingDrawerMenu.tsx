@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Coffee, SlidersHorizontal, X } from "lucide-react";
+import { ArrowUpRight, Download, X } from "lucide-react";
 import { useLenis } from "./ScrollContext";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { LANDING_COPY } from "@/lib/landingContent";
@@ -14,11 +14,10 @@ interface LandingDrawerMenuProps {
   links: readonly SmartNavbarLink[];
   ariaLabel: string;
   closeLabel: string;
-  buyCoffeeLabel: string;
-  openAppLabel: string;
+  downloadLabel: string;
+  downloadHref: string;
+  downloadFilename: string;
   onNavigateLink: (href: string, label: string) => void;
-  onOpenPix: () => void;
-  onOpenApp: () => void;
 }
 
 const EASE_CINEMATIC: [number, number, number, number] = [0.76, 0, 0.24, 1];
@@ -40,11 +39,10 @@ export function LandingDrawerMenu({
   links,
   ariaLabel,
   closeLabel,
-  buyCoffeeLabel,
-  openAppLabel,
+  downloadLabel,
+  downloadHref,
+  downloadFilename,
   onNavigateLink,
-  onOpenPix,
-  onOpenApp,
 }: LandingDrawerMenuProps) {
   const lenis = useLenis();
 
@@ -192,30 +190,15 @@ export function LandingDrawerMenu({
 
             {/* Footer Quick Actions */}
             <div className="space-y-4 border-t border-white/10 pt-5 pb-safe">
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenPix();
-                  }}
-                  className="group flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 text-xs font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/10 active:scale-95"
-                >
-                  <Coffee className="h-3.5 w-3.5" />
-                  <span>{buyCoffeeLabel}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onOpenApp();
-                  }}
-                  className="group flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-white px-4 text-xs font-semibold text-[#050506] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F4F3F0] active:scale-95"
-                >
-                  <SlidersHorizontal className="h-3.5 w-3.5" />
-                  <span>{openAppLabel}</span>
-                </button>
-              </div>
+              <a
+                href={downloadHref}
+                download={downloadFilename}
+                onClick={onClose}
+                className="group flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-white px-4 text-xs font-semibold text-[#050506] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F4F3F0] active:scale-95"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>{downloadLabel}</span>
+              </a>
               <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">
                 <span>{LANDING_COPY.nav.drawerLeftMeta}</span>
                 <span>{LANDING_COPY.nav.drawerRightMeta}</span>

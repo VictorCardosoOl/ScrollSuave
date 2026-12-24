@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { SlidersHorizontal } from "lucide-react";
+import { Download } from "lucide-react";
 import { Magnetic } from "@/components/ui/Magnetic";
 
 interface FloatingCtaProps {
   label: string;
   tooltip: string;
-  onClick: () => void;
+  href: string;
+  downloadFilename: string;
 }
 
 /**
@@ -15,7 +16,7 @@ interface FloatingCtaProps {
  * - Hides automatically near the very bottom so it never collides with `BackToTop`
  * - Wrapped in `<Magnetic strength={0.3}>` with a lateral hover tooltip (`x: 10, scale: 0.95 -> 0, 1`, `0.2s`).
  */
-export function FloatingCta({ label, tooltip, onClick }: FloatingCtaProps) {
+export function FloatingCta({ label, tooltip, href, downloadFilename }: FloatingCtaProps) {
   const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState(false);
 
@@ -60,9 +61,9 @@ export function FloatingCta({ label, tooltip, onClick }: FloatingCtaProps) {
           </AnimatePresence>
 
           <Magnetic strength={0.3}>
-            <button
-              type="button"
-              onClick={onClick}
+            <a
+              href={href}
+              download={downloadFilename}
               onMouseEnter={() => setHovered(true)}
               onMouseLeave={() => setHovered(false)}
               onFocus={() => setHovered(true)}
@@ -70,9 +71,9 @@ export function FloatingCta({ label, tooltip, onClick }: FloatingCtaProps) {
               aria-label={label}
               className="btn-editorial-primary group flex h-12 items-center gap-2 rounded-full bg-[#0B0B0C] px-5 text-xs font-semibold text-white shadow-[0_16px_32px_-10px_rgba(11,11,12,0.38)] transition-all duration-300 hover:-translate-y-0.5 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <SlidersHorizontal className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-12" />
+              <Download className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
               <span>{label}</span>
-            </button>
+            </a>
           </Magnetic>
         </motion.div>
       )}

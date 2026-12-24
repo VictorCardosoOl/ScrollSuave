@@ -24,6 +24,9 @@ export interface LandingPreset {
   ratio: number;
 }
 
+export const WINDOWS_INSTALLER_URL = "/downloads/SmoothScroll_1.36.0_x64-setup.exe";
+export const WINDOWS_INSTALLER_FILENAME = "SmoothScroll_1.36.0_x64-setup.exe";
+
 export const LANDING_COPY = {
   brand: "SmoothScroll",
   version: "v1.36.0",
@@ -40,7 +43,7 @@ export const LANDING_COPY = {
       { href: "#criador", label: "Criador & Pix" },
       { href: "#faq", label: "FAQ" },
     ],
-    openApp: "Abrir App",
+    openApp: "Baixar para Windows",
     backToSite: "Ver Landing Page",
     buyCoffee: "Pagar um café",
   },
@@ -52,8 +55,8 @@ export const LANDING_COPY = {
     subtitle:
       "Elimine os saltos travados da roda do mouse com curvas físicas de precisão a 120–240 Hz, perfis por aplicativo e zero telemetria.",
     primaryCta: "Baixar para Windows",
-    secondaryCta: "Testar App ao Vivo",
-    trustNote: "Windows 10 e 11 (64-bit) · Gratuito · Código aberto no GitHub",
+    secondaryCta: "Testar Física no Navegador",
+    trustNote: "Windows 10 e 11 (64-bit) · Instalador direto (.exe · 5 MB) · Gratuito",
     scrollCueLabel: "Role para sentir a inércia",
     appsLabel: "Funciona com fluidez nos seus aplicativos favoritos",
     apps: [

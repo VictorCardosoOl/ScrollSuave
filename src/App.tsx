@@ -22,14 +22,12 @@ function isWebPreview(): boolean {
 
 function initialWebView(): WebViewMode {
   if (typeof window === "undefined") return "app";
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("view") === "app") return "app";
   return isWebPreview() ? "landing" : "app";
 }
 
 export default function App() {
   const [state, dispatch] = useReducer(bootReducer, initialBootState);
-  const [webView, setWebView] = useState<WebViewMode>(initialWebView);
+  const [webView] = useState<WebViewMode>(initialWebView);
   const showSplash = useDelayedFlag(200);
 
   // 1) Detect window label once.
@@ -128,7 +126,6 @@ export default function App() {
         showSplash={showSplash}
         dispatch={dispatch}
         webView={webView}
-        onSetWebView={setWebView}
       />
     </ErrorBoundary>
   );
@@ -139,7 +136,6 @@ interface AppContentProps {
   showSplash: boolean;
   dispatch: React.Dispatch<Parameters<typeof bootReducer>[1]>;
   webView: WebViewMode;
-  onSetWebView: (next: WebViewMode) => void;
 }
 
 function AppContent({
@@ -147,7 +143,6 @@ function AppContent({
   showSplash,
   dispatch,
   webView,
-  onSetWebView,
 }: AppContentProps) {
   switch (state.kind) {
     case "init":
@@ -186,13 +181,9 @@ function AppContent({
 
     case "ready":
       if (webView === "landing") {
-        return <LandingPage onOpenApp={() => onSetWebView("app")} />;
+        return <LandingPage />;
       }
-      return (
-        <SettingsPage
-          onOpenLanding={isWebPreview() ? () => onSetWebView("landing") : undefined}
-        />
-      );
+      return <SettingsPage />;
   }
 }
 

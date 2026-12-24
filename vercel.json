@@ -7,7 +7,7 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/((?!assets/|fonts/|icon\\.svg|favicon\\.ico).*)",
+      "source": "/((?!assets/|downloads/|fonts/|icon\\.svg|favicon\\.ico).*)",
       "destination": "/index.html"
     }
   ],

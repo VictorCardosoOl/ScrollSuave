@@ -3,8 +3,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import {
-  ArrowRight,
-  ArrowUpRight,
   Check,
   Code2,
   Coffee,
@@ -12,9 +10,9 @@ import {
   Download,
   Mail,
   QrCode,
-  SlidersHorizontal,
   Sparkles,
   Terminal,
+  ArrowUpRight,
 } from "lucide-react";
 import { useCopyFeedback } from "@/hooks/useCopyFeedback";
 import { ScrollProvider, useLenis } from "@/components/motion/ScrollContext";
@@ -35,7 +33,12 @@ import { Magnetic } from "@/components/ui/Magnetic";
 import { Reveal } from "@/components/ui/Reveal";
 import { Slider } from "@/components/ui/slider";
 import { Tilt } from "@/components/ui/Tilt";
-import { LANDING_COPY, type LandingPreset } from "@/lib/landingContent";
+import {
+  LANDING_COPY,
+  WINDOWS_INSTALLER_FILENAME,
+  WINDOWS_INSTALLER_URL,
+  type LandingPreset,
+} from "@/lib/landingContent";
 import {
   CREATOR_EMAIL,
   CREATOR_GITHUB,
@@ -66,19 +69,15 @@ const EditorialFaqAccordion = lazy(
   () => import("@/components/landing/EditorialFaqAccordion"),
 );
 
-interface LandingPageProps {
-  onOpenApp: () => void;
-}
-
-export function LandingPage({ onOpenApp }: LandingPageProps) {
+export function LandingPage() {
   return (
     <ScrollProvider>
-      <LandingContent onOpenApp={onOpenApp} />
+      <LandingContent />
     </ScrollProvider>
   );
 }
 
-function LandingContent({ onOpenApp }: LandingPageProps) {
+function LandingContent() {
   const lenis = useLenis();
   const [pixOpen, setPixOpen] = useState(false);
   const { copied: pixCopied, copy: copyPix } = useCopyFeedback();
@@ -337,10 +336,9 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
         ariaLabel={LANDING_COPY.nav.ariaLabel}
         menuLabel={LANDING_COPY.nav.menuLabel}
         closeLabel={LANDING_COPY.nav.closeLabel}
-        buyCoffeeLabel={LANDING_COPY.nav.buyCoffee}
-        openAppLabel={LANDING_COPY.nav.openApp}
-        onOpenPix={() => setPixOpen(true)}
-        onOpenApp={onOpenApp}
+        downloadLabel={LANDING_COPY.hero.primaryCta}
+        downloadHref={WINDOWS_INSTALLER_URL}
+        downloadFilename={WINDOWS_INSTALLER_FILENAME}
       />
 
       <main id="main-content" className="flex-1">
@@ -439,28 +437,12 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                         className="group gap-2 transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] 2xl:px-7"
                       >
                         <a
-                          href={CREATOR_REPO}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href={WINDOWS_INSTALLER_URL}
+                          download={WINDOWS_INSTALLER_FILENAME}
                         >
                           <Download className="h-4 w-4 shrink-0" />
                           <span>{LANDING_COPY.hero.primaryCta}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-75 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                         </a>
-                      </Button>
-                    </Magnetic>
-
-                    <Magnetic strength={0.18}>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="lg"
-                        className="group gap-2 bg-white/80 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] 2xl:px-7"
-                        onClick={onOpenApp}
-                      >
-                        <SlidersHorizontal className="h-4 w-4 shrink-0" />
-                        <span>{LANDING_COPY.hero.secondaryCta}</span>
-                        <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
                       </Button>
                     </Magnetic>
                   </div>
@@ -691,15 +673,18 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                     <div className="pt-1">
                       <Magnetic strength={0.18}>
                         <Button
-                          type="button"
+                          asChild
                           variant="outline"
                           size="sm"
                           className="group w-full gap-2 bg-white/85 transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] sm:w-auto"
-                          onClick={onOpenApp}
                         >
-                          <SlidersHorizontal className="h-3.5 w-3.5" />
-                          <span>{LANDING_COPY.lab.openFullSettings}</span>
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                          <a
+                            href={WINDOWS_INSTALLER_URL}
+                            download={WINDOWS_INSTALLER_FILENAME}
+                          >
+                            <Download className="h-3.5 w-3.5" />
+                            <span>{LANDING_COPY.hero.primaryCta}</span>
+                          </a>
                         </Button>
                       </Magnetic>
                     </div>
@@ -725,7 +710,6 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
             title={LANDING_COPY.features.title}
             subtitle={LANDING_COPY.features.subtitle}
             items={LANDING_COPY.features.items}
-            onOpenApp={onOpenApp}
           />
         </Suspense>
 
@@ -1100,27 +1084,12 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
                       className="group gap-2 transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] 2xl:px-7"
                     >
                       <a
-                        href={CREATOR_REPO}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={WINDOWS_INSTALLER_URL}
+                        download={WINDOWS_INSTALLER_FILENAME}
                       >
                         <Download className="h-4 w-4" />
                         <span>{LANDING_COPY.finalCta.primaryCta}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 opacity-75 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </a>
-                    </Button>
-                  </Magnetic>
-                  <Magnetic strength={0.18}>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="lg"
-                      className="group gap-2 bg-white/90 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] 2xl:px-7"
-                      onClick={onOpenApp}
-                    >
-                      <SlidersHorizontal className="h-4 w-4" />
-                      <span>{LANDING_COPY.finalCta.secondaryCta}</span>
-                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </Button>
                   </Magnetic>
                 </div>
@@ -1183,13 +1152,13 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/75 2xl:text-xs">
             <span>{LANDING_COPY.footer.established}</span>
-            <button
-              type="button"
-              onClick={onOpenApp}
+            <a
+              href={WINDOWS_INSTALLER_URL}
+              download={WINDOWS_INSTALLER_FILENAME}
               className="uppercase text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <FlipLink text={LANDING_COPY.footer.openApp} />
-            </button>
+              <FlipLink text={LANDING_COPY.hero.primaryCta} />
+            </a>
             <a
               href={CREATOR_REPO}
               target="_blank"
@@ -1247,9 +1216,10 @@ function LandingContent({ onOpenApp }: LandingPageProps) {
 
       <PixSupportModal open={pixOpen} onClose={() => setPixOpen(false)} />
       <FloatingCta
-        label={LANDING_COPY.nav.openApp}
-        tooltip={LANDING_COPY.hero.secondaryCta}
-        onClick={onOpenApp}
+        label={LANDING_COPY.hero.primaryCta}
+        tooltip={LANDING_COPY.hero.trustNote}
+        href={WINDOWS_INSTALLER_URL}
+        downloadFilename={WINDOWS_INSTALLER_FILENAME}
       />
       <BackToTop />
     </div>

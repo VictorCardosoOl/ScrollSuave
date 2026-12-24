@@ -29,13 +29,16 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
     if (prefersReduced) return;
 
     const instance = new Lenis({
-      duration: 1.18,
+      lerp: 0.085,
+      duration: 1.35,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.35,
+      syncTouch: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.4,
+      autoRaf: false,
     });
 
     setLenis(instance);
@@ -43,17 +46,16 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
     const onScroll = () => ScrollTrigger.update();
     instance.on("scroll", onScroll);
 
-    let rafId = 0;
-    const raf = (time: number) => {
-      instance.raf(time);
-      rafId = requestAnimationFrame(raf);
+    const tick = (time: number) => {
+      instance.raf(time * 1000);
     };
-    rafId = requestAnimationFrame(raf);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     ScrollTrigger.refresh();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      gsap.ticker.remove(tick);
       instance.off("scroll", onScroll);
       instance.destroy();
       setLenis(null);

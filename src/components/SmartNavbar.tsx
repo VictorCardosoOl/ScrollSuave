@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import {
-  Coffee,
+  Download,
   Menu,
-  SlidersHorizontal,
   X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -27,10 +26,9 @@ export interface SmartNavbarProps {
   ariaLabel: string;
   menuLabel: string;
   closeLabel: string;
-  buyCoffeeLabel: string;
-  openAppLabel: string;
-  onOpenPix: () => void;
-  onOpenApp: () => void;
+  downloadLabel: string;
+  downloadHref: string;
+  downloadFilename: string;
 }
 
 /**
@@ -46,10 +44,9 @@ export function SmartNavbar({
   ariaLabel,
   menuLabel,
   closeLabel,
-  buyCoffeeLabel,
-  openAppLabel,
-  onOpenPix,
-  onOpenApp,
+  downloadLabel,
+  downloadHref,
+  downloadFilename,
 }: SmartNavbarProps) {
   const lenis = useLenis();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -214,27 +211,16 @@ export function SmartNavbar({
           {/* Right Actions + Mobile/Quick Menu Pill */}
           <div className="flex items-center gap-2">
             <div className="hidden items-center gap-2 md:flex">
-              <Magnetic strength={0.18}>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  className="h-9 min-h-[36px] gap-1.5 bg-white/80 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
-                  onClick={onOpenPix}
-                >
-                  <Coffee className="h-3.5 w-3.5 shrink-0" />
-                  <span>{buyCoffeeLabel}</span>
-                </Button>
-              </Magnetic>
               <Magnetic strength={0.2}>
                 <Button
-                  type="button"
+                  asChild
                   size="sm"
                   className="h-9 min-h-[36px] gap-1.5 transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
-                  onClick={onOpenApp}
                 >
-                  <SlidersHorizontal className="h-3.5 w-3.5 shrink-0" />
-                  <span>{openAppLabel}</span>
+                  <a href={downloadHref} download={downloadFilename}>
+                    <Download className="h-3.5 w-3.5 shrink-0" />
+                    <span>{downloadLabel}</span>
+                  </a>
                 </Button>
               </Magnetic>
             </div>
@@ -280,11 +266,10 @@ export function SmartNavbar({
         links={links}
         ariaLabel={ariaLabel}
         closeLabel={closeLabel}
-        buyCoffeeLabel={buyCoffeeLabel}
-        openAppLabel={openAppLabel}
+        downloadLabel={downloadLabel}
+        downloadHref={downloadHref}
+        downloadFilename={downloadFilename}
         onNavigateLink={(href) => scrollToHref(href)}
-        onOpenPix={onOpenPix}
-        onOpenApp={onOpenApp}
       />
     </>
   );

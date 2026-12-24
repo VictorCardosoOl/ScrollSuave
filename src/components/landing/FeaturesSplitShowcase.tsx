@@ -24,7 +24,6 @@ interface FeaturesSplitShowcaseProps {
   title: string;
   subtitle: string;
   items: readonly LandingFeature[];
-  onOpenApp: () => void;
 }
 
 /**
@@ -41,7 +40,6 @@ export default function FeaturesSplitShowcase({
   title,
   subtitle,
   items,
-  onOpenApp,
 }: FeaturesSplitShowcaseProps) {
   const lenis = useLenis();
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -385,11 +383,10 @@ export default function FeaturesSplitShowcase({
             >
               <Reveal variant="translate" delay={(idx % 3) * 95}>
                 <Tilt maxTilt={2.5}>
-                  <button
-                    type="button"
-                    onClick={onOpenApp}
+                  <div
+                    onClick={() => scrollToCard(idx)}
                     className={cn(
-                      "group relative flex min-h-[215px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-white/80 bg-white/75 p-7 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_12px_30px_-16px_rgba(11,11,12,0.08)] ring-1 ring-black/[0.06] backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/90 hover:ring-black/[0.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-9 2xl:min-h-[250px] 2xl:p-11",
+                      "group relative flex min-h-[215px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-white/80 bg-white/75 p-7 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_12px_30px_-16px_rgba(11,11,12,0.08)] ring-1 ring-black/[0.06] backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/90 hover:ring-black/[0.13] sm:p-9 2xl:min-h-[250px] 2xl:p-11",
                     )}
                   >
                     {item.featured && (
@@ -446,7 +443,7 @@ export default function FeaturesSplitShowcase({
                         {item.description}
                       </p>
                     </div>
-                  </button>
+                  </div>
                 </Tilt>
               </Reveal>
             </article>
