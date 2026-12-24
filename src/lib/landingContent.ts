@@ -5,6 +5,9 @@ export interface LandingFeature {
   title: string;
   description: string;
   featured?: boolean;
+  stageMetric: string;
+  stageMode: EasingMode;
+  stageRatio: number;
 }
 
 export interface LandingFaqItem {
@@ -26,8 +29,11 @@ export const LANDING_COPY = {
   version: "v1.36.0",
   nav: {
     ariaLabel: "Navegação principal da landing page",
+    skipToContent: "Pular para o conteúdo principal",
     menuLabel: "Menu",
-    closeLabel: "Fechar menu",
+    closeLabel: "Fechar",
+    drawerLeftMeta: "MOTOR 120–240 HZ",
+    drawerRightMeta: "WINDOWS 10 / 11",
     links: [
       { href: "#laboratorio", label: "Laboratório" },
       { href: "#recursos", label: "Recursos" },
@@ -48,6 +54,7 @@ export const LANDING_COPY = {
     primaryCta: "Baixar para Windows",
     secondaryCta: "Testar App ao Vivo",
     trustNote: "Windows 10 e 11 (64-bit) · Gratuito · Código aberto no GitHub",
+    scrollCueLabel: "Role para sentir a inércia",
     appsLabel: "Funciona com fluidez nos seus aplicativos favoritos",
     apps: [
       "Google Chrome",
@@ -91,6 +98,25 @@ export const LANDING_COPY = {
     msUnit: "ms",
     pxUnit: "px",
     openFullSettings: "Abrir painel completo de ajustes",
+    sandbox: {
+      eyebrow: "Teste Tátil Comparativo · Use a Roda do Mouse Aqui",
+      simulateBtn: "Simular Impulso",
+      nativeLabel: "Windows Padrão",
+      nativeMeta: "Saltos secos · 3 linhas",
+      smoothLabel: "SmoothScroll Ativo",
+      smoothMeta: "Interpolação contínua",
+      hint: "Passe o cursor sobre o comparador e gire a roda do mouse (ou clique em Simular Impulso).",
+      sampleLines: [
+        "01 · Captura bruta do entalhe mecânico (WM_MOUSEWHEEL)",
+        "02 · Subdivisão temporal sincronizada ao VSync (120–240 Hz)",
+        "03 · Curva de desaceleração progressiva sem perda de precisão",
+        "04 · Preservação intacta dos gestos nativos do touchpad",
+        "05 · Desativação instantânea em tela cheia (0 ms Modo Jogo)",
+        "06 · Perfis independentes por aplicativo e monitor externo",
+        "07 · Execução silenciosa em Rust nativo na bandeja do sistema",
+        "08 · Zero telemetria, zero conta em nuvem, 100% código aberto",
+      ],
+    },
     presets: [
       {
         id: "default",
@@ -137,6 +163,10 @@ export const LANDING_COPY = {
   features: {
     index: "04",
     eyebrow: "Arquitetura & Precisão",
+    focusBadge: "EM FOCO",
+    engineTag: "RUST · 120–240 HZ",
+    stageWindowTitle: "SmoothScroll Engine · Telemetria",
+    stageProgressLabel: "Sincronia de Rolagem",
     title: "Desenhado para desaparecer no seu fluxo de trabalho.",
     subtitle:
       "Escrito em Rust nativo para latência mínima e consumo irrisório de CPU — cada detalhe pensado para monitores de alta taxa de atualização.",
@@ -147,36 +177,54 @@ export const LANDING_COPY = {
         description:
           "Sincronização precisa com a taxa de atualização do monitor, transformando cada entalhe físico da roda do mouse em movimento contínuo sem engasgos.",
         featured: true,
+        stageMetric: "240 Hz · VSync",
+        stageMode: "ExponentialOut",
+        stageRatio: 4.5,
       },
       {
         index: "02",
         title: "Perfis por aplicativo e monitor",
         description:
           "Defina suavidade diferente para navegador, editor de código ou apps de design — e desative automaticamente onde preferir rolagem nativa.",
+        stageMetric: "Perfis · Multi-App",
+        stageMode: "CubicOut",
+        stageRatio: 3,
       },
       {
         index: "03",
         title: "Roda horizontal e zoom suave",
         description:
           "Suavize rolagem lateral, remapeie Shift + roda e ganhe zoom fluido com Ctrl + roda no Figma, Photoshop e planilhas.",
+        stageMetric: "2D + Zoom Fluido",
+        stageMode: "QuinticOut",
+        stageRatio: 4,
       },
       {
         index: "04",
         title: "Modo Jogo inteligente",
         description:
           "Detecta títulos em tela cheia automaticamente e pausa a interceptação para manter 0 ms de latência extra nas partidas.",
+        stageMetric: "0.0 ms · Bypass",
+        stageMode: "Linear",
+        stageRatio: 1,
       },
       {
         index: "05",
         title: "Zero telemetria, 100% local",
         description:
           "Nenhuma coleta de dados, nenhuma conta obrigatória e backup instantâneo em JSON local para levar suas configurações para outra máquina.",
+        stageMetric: "100% Local · JSON",
+        stageMode: "CubicOut",
+        stageRatio: 2.8,
       },
       {
         index: "06",
         title: "Código aberto e transparente",
         description:
           "Motor auditável, leve na bandeja do sistema e distribuído gratuitamente para toda a comunidade Windows.",
+        stageMetric: "Rust · Open Source",
+        stageMode: "ExponentialOut",
+        stageRatio: 4.2,
       },
     ] satisfies LandingFeature[],
   },

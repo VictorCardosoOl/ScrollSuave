@@ -7,7 +7,7 @@ interface FlipLinkProps {
 }
 
 const DURATION = 0.25;
-const STAGGER = 0.022;
+const STAGGER = 0.025;
 
 /**
  * Editorial character-by-character vertical flip hover micro-interaction.

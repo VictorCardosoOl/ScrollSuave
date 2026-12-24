@@ -64,9 +64,10 @@ struct Axis {
     discrete_remainder: i32,
     /// In-flight windows for the Windows timing; empty on the legacy timing.
     windows: WindowGlide,
-    /// GSAP critically-damped spring state (remaining distance & current velocity in px/ms).
+    /// GSAP critically-damped spring state (remaining distance, velocity & captured duration).
     gsap_remaining_px: f64,
     gsap_vel_px_per_ms: f64,
+    gsap_duration_ms: f64,
 }
 
 impl Axis {
@@ -89,6 +90,7 @@ impl Axis {
         self.windows.reset();
         self.gsap_remaining_px = 0.0;
         self.gsap_vel_px_per_ms = 0.0;
+        self.gsap_duration_ms = 0.0;
     }
 
     fn has_pending(&self) -> bool {
@@ -96,8 +98,8 @@ impl Axis {
             || self.clamp_carry_pulses != 0
             || !self.discrete_notches.is_empty()
             || !self.windows.is_empty()
-            || self.gsap_remaining_px.abs() >= 0.05
-            || self.gsap_vel_px_per_ms.abs() >= 0.001
+            || self.gsap_remaining_px.abs() >= 0.45
+            || self.gsap_vel_px_per_ms.abs() >= 0.025
     }
 
     fn flush_instant(&mut self) -> i32 {
@@ -191,7 +193,7 @@ impl Axis {
                     .feed(amount, gap_ms as f64, payout_params(easing));
             }
             EngineTiming::Gsap => {
-                self.feed_gsap(amount);
+                self.feed_gsap(amount, easing.animation_time_ms.max(10) as f64);
             }
             EngineTiming::Legacy => {
                 self.add_pending(amount, easing);
@@ -221,7 +223,7 @@ impl Axis {
                     .feed(amount, gap_ms as f64, payout_params(easing));
             }
             EngineTiming::Gsap => {
-                self.feed_gsap(amount);
+                self.feed_gsap(amount, easing.animation_time_ms.max(10) as f64);
             }
             EngineTiming::Legacy => {
                 self.add_pending(amount, easing);
@@ -349,24 +351,37 @@ impl Axis {
         emitted * EMIT_UNIT
     }
 
-    fn feed_gsap(&mut self, amount_px: f64) {
+    fn feed_gsap(&mut self, amount_px: f64, duration_ms: f64) {
         if amount_px == 0.0 {
             return;
         }
+        self.gsap_duration_ms = duration_ms;
         // Soft hydraulic reversal: when reversing direction mid-glide, absorb a cushioned
         // fraction (20%) of the old remaining travel instead of a hard instant stop,
-        // and seed a gentle initial velocity in the new direction.
+        // and seed an immediate responsive launch velocity in the new direction.
         if self.gsap_remaining_px != 0.0 && self.gsap_remaining_px.signum() != amount_px.signum() {
             let cushion = (self.gsap_remaining_px * 0.20).clamp(-45.0, 45.0);
             self.gsap_remaining_px = amount_px + cushion;
             if self.gsap_remaining_px.signum() != amount_px.signum() {
                 self.gsap_remaining_px = amount_px * 0.75;
             }
-            self.gsap_vel_px_per_ms = 0.0;
+            let sign = self.gsap_remaining_px.signum();
+            let rem = self.gsap_remaining_px.abs();
+            self.gsap_vel_px_per_ms = sign * (rem * 0.0085).min(2.8);
             self.unit_accum = 0.0;
             return;
         }
         self.gsap_remaining_px += amount_px;
+        // Eliminate first-frame zero-velocity lag: seed a crisp initial launch speed
+        // (< 8ms tactile trackpad-grade response on Frame 1) while preserving C1
+        // velocity continuity when already gliding faster during multi-notch spins.
+        let sign = self.gsap_remaining_px.signum();
+        let rem = self.gsap_remaining_px.abs();
+        let current_v = (self.gsap_vel_px_per_ms * sign).max(0.0);
+        let min_launch_v = (rem * 0.0095).min(3.2);
+        if current_v < min_launch_v {
+            self.gsap_vel_px_per_ms = sign * min_launch_v;
+        }
     }
 
     /// Physical critically-damped spring integrator (GSAP ScrollSmoother physics).
@@ -380,9 +395,16 @@ impl Axis {
             }
         }
 
-        if self.gsap_remaining_px.abs() < 0.05 && self.gsap_vel_px_per_ms.abs() < 0.001 {
+        if self.gsap_remaining_px.abs() < 0.45 && self.gsap_vel_px_per_ms.abs() < 0.025 {
             self.gsap_remaining_px = 0.0;
             self.gsap_vel_px_per_ms = 0.0;
+            if self.clamp_carry_pulses != 0 {
+                let emitted = self
+                    .clamp_carry_pulses
+                    .clamp(PULSE_CLAMP_MIN, PULSE_CLAMP_MAX);
+                self.clamp_carry_pulses -= emitted;
+                return emitted * EMIT_UNIT;
+            }
             return 0;
         }
 
@@ -393,11 +415,12 @@ impl Axis {
         let v0 = (self.gsap_vel_px_per_ms * sign).max(0.0);
 
         // Dynamic velocity-aware damping:
-        // - Small single-notch step (~180px): 15% tighter spring (scale ~0.85) for crisp line reading
-        // - High-momentum multi-notch spin (>600px): up to 18% longer silkier glide (scale ~1.18)
+        // - Small single-notch step (~156px): tighter spring for crisp line reading
+        // - High-momentum multi-notch spin (>600px): subtly silkier glide while always
+        //   converging well inside a < 1s tail budget (zero wasted sub-pixel wake frames).
         let momentum_ratio = ((x0 - 185.0) / 700.0).clamp(-0.25, 1.0);
-        let dynamic_scale = 0.90 + 0.28 * momentum_ratio;
-        let base_tau = (duration_ms.max(80.0)) / 5.5;
+        let dynamic_scale = 0.86 + 0.14 * momentum_ratio;
+        let base_tau = (duration_ms.max(10.0)) / 6.5;
         let tau = base_tau * dynamic_scale;
         let omega = 1.0 / tau;
         let exp_term = (-omega * dt_ms).exp();
@@ -422,7 +445,7 @@ impl Axis {
             self.gsap_vel_px_per_ms = v1;
         }
 
-        if self.gsap_remaining_px.abs() < 0.05 && self.gsap_vel_px_per_ms.abs() < 0.001 {
+        if self.gsap_remaining_px.abs() < 0.45 && self.gsap_vel_px_per_ms.abs() < 0.025 {
             emitted_px += self.gsap_remaining_px;
             self.gsap_remaining_px = 0.0;
             self.gsap_vel_px_per_ms = 0.0;
@@ -431,6 +454,9 @@ impl Axis {
         let wheel_units = (emitted_px / BASE_STEP_PX) * WHEEL_DELTA as f64;
         if self.unit_accum != 0.0 && self.unit_accum.signum() != wheel_units.signum() {
             self.unit_accum = 0.0;
+        }
+        if self.clamp_carry_pulses != 0 && self.clamp_carry_pulses.signum() != (wheel_units as i32).signum() && wheel_units.abs() > 0.5 {
+            self.clamp_carry_pulses = 0;
         }
         self.unit_accum += wheel_units / EMIT_UNIT as f64;
 
@@ -441,15 +467,16 @@ impl Axis {
             fresh = self.unit_accum.trunc() as i32;
             self.unit_accum -= fresh as f64;
         }
-        // Continuous sub-pixel preservation: keep fractional `self.unit_accum` across
-        // same-direction gestures instead of zeroing it out at gesture end.
-        pulses += fresh;
+        pulses = pulses.saturating_add(fresh);
 
+        // Cap post-spring carry backlog (~0.5s at 120fps) so a synthetic 64-notch/64ms
+        // free-spin stress burst cannot leave seconds of queued output after input stops.
+        const MAX_GSAP_CARRY_PULSES: i32 = PULSE_CLAMP_MAX * 60;
         if pulses == 0 {
             return 0;
         }
         let emitted = pulses.clamp(PULSE_CLAMP_MIN, PULSE_CLAMP_MAX);
-        self.clamp_carry_pulses = pulses.saturating_sub(emitted);
+        self.clamp_carry_pulses = (pulses - emitted).clamp(-MAX_GSAP_CARRY_PULSES, MAX_GSAP_CARRY_PULSES);
         emitted * EMIT_UNIT
     }
 
@@ -696,7 +723,14 @@ impl SmoothScrollEngine {
             },
             SmoothingStrategy::Continuous => match settings.engine_timing {
                 EngineTiming::Windows => axis_state.step_windows(dt_ms),
-                EngineTiming::Gsap => axis_state.step_gsap(dt_ms, settings.animation_time_ms as f64),
+                EngineTiming::Gsap => {
+                    let dur = if axis_state.gsap_duration_ms > 0.0 {
+                        axis_state.gsap_duration_ms
+                    } else {
+                        settings.animation_time_ms as f64
+                    };
+                    axis_state.step_gsap(dt_ms, dur)
+                }
                 EngineTiming::Legacy => axis_state.step_continuous(dt_ms),
             },
             SmoothingStrategy::DiscreteNotchPreserving if settings.instant_mode => {

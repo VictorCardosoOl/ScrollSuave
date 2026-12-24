@@ -9,6 +9,7 @@
 
 #![cfg(windows)]
 
+use super::directui_scroll::DirectUiScrollDispatcher;
 use super::horizontal_scroll::HorizontalScrollDispatcher;
 use crate::traits::{EmissionContext, SemanticWheelEmitter};
 use crate::types::{
@@ -336,7 +337,23 @@ impl SemanticWheelEmitter for WindowsWheelEmitter {
                 HorizontalScrollDispatcher::dispatch_semantic(pulse.units, context)
             }
             WheelTransport::Native => {
-                let plan = plan_native_inputs(&pulse, physical_modifiers())
+                let physical = physical_modifiers();
+                let captured = pulse.sequence.semantic.modifiers.without_cmd();
+                let unmodified_continuous_vertical =
+                    pulse.sequence.semantic.axis == WheelAxis::Vertical
+                        && pulse.sequence.strategy == SmoothingStrategy::Continuous
+                        && !captured.ctrl
+                        && !captured.shift
+                        && !captured.alt
+                        && !physical.ctrl
+                        && !physical.shift
+                        && !physical.alt;
+                if unmodified_continuous_vertical
+                    && DirectUiScrollDispatcher::try_dispatch_vertical(pulse.units, &context)
+                {
+                    return Ok(());
+                }
+                let plan = plan_native_inputs(&pulse, physical)
                     .map_err(|error| PlatformError::Os(format!("semantic plan: {error:?}")))?;
                 send_planned_inputs(&plan)
             }

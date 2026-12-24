@@ -567,21 +567,28 @@ pub fn quit_app<R: tauri::Runtime>(app: AppHandle<R>) {
 }
 
 fn open_path(path: &std::path::Path) -> std::io::Result<()> {
+    let canonical = path.canonicalize()?;
+    if !canonical.exists() {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::NotFound,
+            "target path does not exist",
+        ));
+    }
     #[cfg(windows)]
     {
         std::process::Command::new("explorer.exe")
-            .arg(path)
+            .arg(&canonical)
             .spawn()?;
     }
     #[cfg(target_os = "macos")]
     {
-        std::process::Command::new("open").arg(path).spawn()?;
+        std::process::Command::new("open").arg(&canonical).spawn()?;
     }
     #[cfg(target_os = "linux")]
     {
-        std::process::Command::new("xdg-open").arg(path).spawn()?;
+        std::process::Command::new("xdg-open").arg(&canonical).spawn()?;
     }
-    let _ = path;
+    let _ = canonical;
     Ok(())
 }
 

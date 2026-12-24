@@ -12,7 +12,6 @@ import { TABS } from "@/components/navTabs";
 import { WindowChrome } from "@/components/WindowChrome";
 import { ScrollProvider, useLenis } from "@/components/motion/ScrollContext";
 import { GrainBackground } from "@/components/motion/GrainBackground";
-import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { BackToTop } from "@/components/motion/BackToTop";
 import { StaggeredMenu } from "@/components/motion/StaggeredMenu";
 import { EnableHeader } from "@/components/settings/EnableHeader";
@@ -24,7 +23,6 @@ import { ExcludedAppsSection } from "@/components/settings/AppProfilesSection";
 import { ProfilesSection } from "@/components/settings/ProfilesSection";
 import { MonitorProfiles } from "@/components/settings/MonitorProfiles";
 import { BehaviorSection } from "@/components/settings/BehaviorSection";
-import { GameModeSection } from "@/components/settings/GameModeSection";
 import { AboutSection } from "@/components/settings/AboutSection";
 import { SupportSection } from "@/components/settings/SupportSection";
 import { PixSupportModal } from "@/components/settings/PixSupportModal";
@@ -166,7 +164,6 @@ function SettingsWorkspace({ onOpenLanding }: SettingsPageProps) {
   return (
     <div className="main-root relative flex min-h-[100dvh] w-full flex-col bg-background text-foreground">
       <GrainBackground />
-      <ScrollProgress />
       <WindowChrome />
 
       {/* Desktop & Tablet Architectural Horizontal Top Navigation Bar (md+) */}
@@ -291,16 +288,6 @@ function SettingsWorkspace({ onOpenLanding }: SettingsPageProps) {
               <ProfilesSection />
               <MonitorProfiles />
               <ExcludedAppsSection />
-            </TabContent>
-          )}
-
-          {tab === "gamemode" && (
-            <TabContent
-              index={activeNumber}
-              title={t("tabs.gamemode.title")}
-              description={t("tabs.gamemode.description")}
-            >
-              <GameModeSection />
             </TabContent>
           )}
 

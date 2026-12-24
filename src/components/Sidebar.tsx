@@ -172,7 +172,11 @@ function SidebarActions({
             </span>
           </div>
         </SelectTrigger>
-        <SelectContent className="bg-popover backdrop-blur-none">
+        <SelectContent
+          position="popper"
+          sideOffset={6}
+          className="z-[9995] max-h-[280px] bg-popover backdrop-blur-none"
+        >
           {SUPPORTED_LANGS.map((l) => (
             <SelectItem key={l} value={l}>
               <div className="flex items-center gap-2">

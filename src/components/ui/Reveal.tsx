@@ -10,7 +10,7 @@ if (HAS_MATCH_MEDIA) {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-export type RevealVariant = "translate" | "clip" | "blur" | "chars";
+export type RevealVariant = "translate" | "clip" | "blur" | "words" | "chars";
 
 interface RevealProps {
   children: ReactNode;
@@ -20,6 +20,12 @@ interface RevealProps {
   className?: string;
 }
 
+/**
+ * Apple / macOS-inspired GSAP ScrollTrigger `<Reveal>` primitive:
+ * - Zero bounce; smooth exponential deceleration (`expo.out` / `power3.out`, matching `cubic-bezier(0.22, 1, 0.36, 1)`)
+ * - Subtle short displacements (`24px–32px`) paired with gentle scale (`0.96 -> 1`)
+ * - GPU-only properties (`transform`, `opacity`, `filter`) + strict `prefers-reduced-motion` bypass.
+ */
 export function Reveal({
   children,
   variant = "translate",
@@ -42,17 +48,17 @@ export function Reveal({
         if (!inner) return;
         gsap.fromTo(
           inner,
-          { yPercent: 105, opacity: 0.01 },
+          { yPercent: 100, opacity: 0 },
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.75,
+            duration: 0.85,
             delay: delaySec,
-            ease: "power3.out",
+            ease: "expo.out",
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: el,
-              start: "top 96%",
+              start: "top 89%",
               once: true,
             },
           },
@@ -63,18 +69,43 @@ export function Reveal({
       if (variant === "blur") {
         gsap.fromTo(
           el,
-          { opacity: 0, scale: 1.03, filter: "blur(8px)" },
+          { opacity: 0, y: 20, scale: 0.965, filter: "blur(6px)" },
           {
             opacity: 1,
+            y: 0,
             scale: 1,
             filter: "blur(0px)",
-            duration: 0.8,
+            duration: 0.85,
             delay: delaySec,
-            ease: "power3.out",
+            ease: "expo.out",
             clearProps: "transform,opacity,filter",
             scrollTrigger: {
               trigger: el,
-              start: "top 96%",
+              start: "top 89%",
+              once: true,
+            },
+          },
+        );
+        return;
+      }
+
+      if (variant === "words") {
+        const words = el.querySelectorAll("[data-reveal-word]");
+        if (words.length === 0) return;
+        gsap.fromTo(
+          words,
+          { yPercent: 95, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.75,
+            delay: delaySec,
+            stagger: 0.045,
+            ease: "expo.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 89%",
               once: true,
             },
           },
@@ -87,18 +118,18 @@ export function Reveal({
         if (chars.length === 0) return;
         gsap.fromTo(
           chars,
-          { yPercent: 110, opacity: 0 },
+          { yPercent: 100, opacity: 0 },
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.65,
+            duration: 0.7,
             delay: delaySec,
             stagger: 0.02,
-            ease: "power3.out",
+            ease: "expo.out",
             clearProps: "transform,opacity",
             scrollTrigger: {
               trigger: el,
-              start: "top 96%",
+              start: "top 89%",
               once: true,
             },
           },
@@ -106,19 +137,21 @@ export function Reveal({
         return;
       }
 
+      // Default Apple subtle reveal: short 28px lift + scale 0.96 -> 1
       gsap.fromTo(
         el,
-        { opacity: 0, y: 24 },
+        { opacity: 0, y: 28, scale: 0.965 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.7,
+          scale: 1,
+          duration: 0.82,
           delay: delaySec,
           ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: el,
-            start: "top 96%",
+            start: "top 90%",
             once: true,
           },
         },
@@ -130,8 +163,23 @@ export function Reveal({
 
   if (variant === "clip") {
     return (
-      <div ref={containerRef} className={cn("overflow-hidden", className)}>
+      <div ref={containerRef} className={cn("overflow-hidden pb-1", className)}>
         <div data-reveal-inner>{children}</div>
+      </div>
+    );
+  }
+
+  if (variant === "words" && typeof children === "string") {
+    const tokens = children.trim().split(/\s+/);
+    return (
+      <div ref={containerRef} className={cn("inline-flex flex-wrap gap-x-[0.26em]", className)}>
+        {tokens.map((word, index) => (
+          <span key={`${word}-${index}`} className="inline-block overflow-hidden pb-0.5">
+            <span data-reveal-word className="inline-block">
+              {word}
+            </span>
+          </span>
+        ))}
       </div>
     );
   }

@@ -15,57 +15,6 @@ import { Switch } from '@/components/ui/switch';
 import { CurrentAppCard } from './tray/CurrentAppCard';
 import { ProfilePill } from './tray/ProfilePill';
 
-interface MenuItemProps {
-  icon?: React.ReactNode;
-  label: string;
-  toggle?: boolean;
-  checked?: boolean;
-  onToggle?: (v: boolean) => void;
-  onClick?: () => void;
-  variant?: 'default' | 'destructive' | 'muted';
-}
-
-function MenuItem({
-  icon,
-  label,
-  toggle,
-  checked,
-  onToggle,
-  onClick,
-  variant = 'default',
-}: MenuItemProps) {
-  const rowClass = `tray-row ${variant === 'destructive' ? 'tray-row-destructive' : ''}`;
-
-  if (toggle !== undefined) {
-    const isOn = checked ?? false;
-    return (
-      <div className={rowClass}>
-        {icon && <span className="tray-row-icon">{icon}</span>}
-        <span className="tray-row-label">{label}</span>
-        <Switch checked={isOn} onCheckedChange={(v) => onToggle?.(v)} />
-      </div>
-    );
-  }
-
-  return (
-    <div
-      className={`${rowClass} tray-row-action`}
-      onClick={onClick}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onClick?.();
-        }
-      }}
-      role="button"
-      tabIndex={0}
-    >
-      {icon && <span className="tray-row-icon">{icon}</span>}
-      <span className="tray-row-label">{label}</span>
-    </div>
-  );
-}
-
 export function TrayPanel() {
   const { t } = useTranslation();
   const { ctx, loaded: fgLoaded, refresh } = useForegroundApp();
@@ -155,9 +104,12 @@ export function TrayPanel() {
 
   const handleSetEnabled = useCallback(async (v: boolean) => {
     setEnabledState(v);
-    await tauri.setEnabled(v).catch(() => {
-      // ignore
-    });
+    try {
+      await tauri.setEnabled(v);
+    } catch (err) {
+      setEnabledState(!v);
+      console.error("setEnabled failed", err);
+    }
   }, []);
 
   const handleOpenSettings = useCallback(async () => {
@@ -179,66 +131,74 @@ export function TrayPanel() {
   }, []);
 
   return (
-    <div ref={rootRef} className="tray-panel-root tray-panel-flex">
+    <div
+      ref={rootRef}
+      className="tray-panel-root flex w-[280px] flex-col overflow-hidden bg-[#F4F3F0] text-foreground select-none"
+    >
+      {/* Top 2px editorial gradient hairline */}
+      <div aria-hidden="true" className="bg-editorial-gradient h-[2px] w-full shrink-0" />
+
       {/* Header */}
-      <div className="tray-header">
-        <span className="tray-header-title inline-flex items-center gap-2">
-          <span aria-hidden="true" className="inline-flex items-center gap-0.5 text-current">
+      <div className="flex items-center justify-between border-b border-foreground/10 bg-white/80 px-3.5 py-2.5">
+        <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-[-0.02em] text-foreground">
+          <span aria-hidden="true" className="inline-flex items-center gap-0.5 text-[#0B0B0C]">
             <span className="h-3 w-1 rounded-full bg-current" />
             <span className="h-3 w-3 rounded-full bg-current" />
           </span>
           <span>SmoothScroll</span>
         </span>
-        <div className="tray-header-status">
+        <div
+          className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] ${
+            enabled
+              ? 'border-[#0B0B0C]/15 bg-[#0B0B0C] text-white'
+              : 'border-foreground/15 bg-white text-muted-foreground'
+          }`}
+        >
           <span
-            className={`tray-status-dot ${enabled ? 'tray-status-dot-on' : 'tray-status-dot-off'}`}
-            aria-hidden
+            className={`h-1.5 w-1.5 rounded-full ${enabled ? 'bg-[#E85D43]' : 'bg-foreground/30'}`}
+            aria-hidden="true"
           />
-          <span
-            className={`tray-status-text ${enabled ? 'tray-status-text-on' : 'tray-status-text-off'}`}
-          >
-            {enabled ? t('tray.status_on') : t('tray.status_off')}
-          </span>
+          <span>{enabled ? t('tray.status_on') : t('tray.status_off')}</span>
         </div>
       </div>
 
       {/* Content */}
-      <div className="tray-content">
+      <div className="flex flex-col gap-2.5 p-3">
         {/* Current foreground app */}
         {!IS_LINUX && (
-          <div className="tray-section">
+          <div className="flex flex-col gap-2 rounded-lg border border-foreground/10 bg-white/90 p-2.5">
             <CurrentAppCard ctx={ctx} refresh={refresh} />
             <ProfilePill ctx={ctx} />
           </div>
         )}
 
-        {/* Toggles */}
-        <div className="tray-section">
-          <MenuItem
-            label={t('tray.smooth_scrolling')}
-            toggle
-            checked={enabled}
-            onToggle={handleSetEnabled}
-            icon={<MousePointer2 className="h-4 w-4" />}
-          />
+        {/* Smooth scrolling toggle */}
+        <div className="flex items-center justify-between gap-2 rounded-lg border border-foreground/10 bg-white/90 px-3 py-2">
+          <div className="flex min-w-0 items-center gap-2 text-xs font-medium text-foreground">
+            <MousePointer2 className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            <span className="truncate">{t('tray.smooth_scrolling')}</span>
+          </div>
+          <Switch checked={enabled} onCheckedChange={handleSetEnabled} />
         </div>
 
-        {/* Divider */}
-        <div className="tray-divider" />
-
         {/* Actions */}
-        <div className="tray-section tray-section-last">
-          <MenuItem
-            label={t('tray.open_settings')}
+        <div className="flex flex-col gap-1 border-t border-foreground/10 pt-2">
+          <button
+            type="button"
             onClick={handleOpenSettings}
-            icon={<Settings className="h-4 w-4" />}
-          />
-          <MenuItem
-            label={t('tray.quit')}
+            className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-xs font-medium text-foreground transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Settings className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+            <span className="truncate">{t('tray.open_settings')}</span>
+          </button>
+          <button
+            type="button"
             onClick={handleQuit}
-            variant="destructive"
-            icon={<Power className="h-4 w-4" />}
-          />
+            className="flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-xs font-medium text-destructive transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Power className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{t('tray.quit')}</span>
+          </button>
         </div>
       </div>
     </div>

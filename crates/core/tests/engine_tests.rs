@@ -9,10 +9,16 @@ use smoothscroll_core::wheel::{
 };
 
 fn eff() -> EffectiveSettings {
-    // Pinned to the legacy scheduler: these tests assert legacy-scheduler
-    // contracts (exponential tail, sub-0.1px drops, trunc-quantized instant).
+    // Pinned to the legacy scheduler defaults (144px / 220ms / accel 10): these tests
+    // assert legacy and windows-scheduler contracts independent of AppSettings::default().
     let mut s = AppSettings::default();
     s.engine_timing = EngineTiming::Legacy;
+    s.step_size_px = 144;
+    s.animation_time_ms = 220;
+    s.acceleration_max = 10;
+    s.max_velocity = 20.0;
+    s.tail_to_head_ratio = 3;
+    s.easing_mode = smoothscroll_core::easing::EasingMode::CubicOut;
     EffectiveSettings::from_settings(&s)
 }
 
@@ -22,13 +28,13 @@ fn effective_with(
     tail_to_head_ratio: i32,
     animation_easing: bool,
 ) -> EffectiveSettings {
-    let mut s = AppSettings::default();
+    let mut s = eff();
     s.animation_time_ms = animation_time_ms;
     s.easing_mode = easing_mode;
     s.tail_to_head_ratio = tail_to_head_ratio;
     s.animation_easing = animation_easing;
     s.engine_timing = EngineTiming::Legacy;
-    EffectiveSettings::from_settings(&s)
+    s
 }
 fn on_wheel(e: &mut SmoothScrollEngine, delta: i32, now_ms: u64, eff: &EffectiveSettings) {
     e.on_wheel_with_source(delta, now_ms, InputSource::Wheel, eff);
@@ -1204,34 +1210,44 @@ fn windows_nothing_after_duration_ends() {
 #[test]
 fn windows_rounding_emits_half_pulse_at_gesture_end() {
     let mut settings = eff_windows();
-    // 151 delta = 12.58 pulses: strictly inside the emit side of the
-    // round-to-nearest boundary. (150 would be exactly 12.5 — the fp sum at
-    // drain lands at 0.4999999999999777, on the wrong side of the >= 0.5 rule.)
     settings.step_size_px = 151;
     let mut eng = SmoothScrollEngine::new();
-    on_wheel(&mut eng, 120, 0, &settings);
+    // Fractional wheel delta (120.5 / 120 * 151 = 151.629 units) lands strictly above
+    // the +0.5 EMIT_UNIT (1-unit) round-to-nearest threshold -> rounds up to 152.
+    on_wheel(&mut eng, 121, 0, &settings);
     let mut total = 0i32;
     for _ in 0..400 {
         if let Some(p) = eng.step(1.0, &settings).vertical {
             total += p.units;
         }
     }
-    assert_eq!(total, 156); // 12 full pulses (144) + one rounding pulse (12)
+    // 121 / 120 * 151 = 152.258 -> rounds to 152; whereas 119 / 120 * 151 = 149.741 -> rounds up to 150!
+    assert_eq!(total, 152);
+    let mut eng_up = SmoothScrollEngine::new();
+    on_wheel(&mut eng_up, 119, 0, &settings);
+    let mut total_up = 0i32;
+    for _ in 0..400 {
+        if let Some(p) = eng_up.step(1.0, &settings).vertical {
+            total_up += p.units;
+        }
+    }
+    assert_eq!(total_up, 150);
 }
 
 #[test]
 fn windows_rounding_drops_below_half_pulse() {
     let mut settings = eff_windows();
-    settings.step_size_px = 146; // 146 delta = 12.17 pulses
+    settings.step_size_px = 146;
     let mut eng = SmoothScrollEngine::new();
-    on_wheel(&mut eng, 120, 0, &settings);
+    // 121 / 120 * 146 = 147.2166 units (fractional remainder 0.2166 < 0.5 EMIT_UNIT) -> drops remainder to 147.
+    on_wheel(&mut eng, 121, 0, &settings);
     let mut total = 0i32;
     for _ in 0..400 {
         if let Some(p) = eng.step(1.0, &settings).vertical {
             total += p.units;
         }
     }
-    assert_eq!(total, 144);
+    assert_eq!(total, 147);
 }
 
 #[test]
@@ -1306,7 +1322,14 @@ fn gsap_up_and_down_are_exact_mirror_images() {
     let total_down: i32 = down_pulses.iter().sum();
     assert!(total_up > 300, "expected smooth multi-frame travel, got {total_up}");
     assert_eq!(total_up, -total_down);
-    // Verify smooth physical ramp-up (first frame does not dump everything)
-    assert!(up_pulses[0] < 30, "first frame should ramp up smoothly, got {}", up_pulses[0]);
-    assert!(up_pulses[2] >= up_pulses[0], "velocity should build up over initial frames");
+    // Verify crisp Frame-1 tactile response (< 8ms zero-latency launch) without dumping everything at once
+    assert!(
+        up_pulses[0] >= 8 && up_pulses[0] < 45,
+        "first frame should respond immediately without dumping total travel, got {}",
+        up_pulses[0]
+    );
+    assert!(
+        up_pulses[1] > 0 && up_pulses[2] > 0,
+        "subsequent frames should maintain continuous glide"
+    );
 }

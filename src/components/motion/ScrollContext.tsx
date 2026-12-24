@@ -29,36 +29,19 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
     if (prefersReduced) return;
 
     const instance = new Lenis({
-      duration: 1.4,
+      duration: 1.18,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.35,
     });
 
     setLenis(instance);
 
     const onScroll = () => ScrollTrigger.update();
     instance.on("scroll", onScroll);
-
-    ScrollTrigger.scrollerProxy(document.documentElement, {
-      scrollTop(value?: number) {
-        if (arguments.length && typeof value === "number") {
-          instance.scrollTo(value, { immediate: true });
-        }
-        return instance.scroll;
-      },
-      getBoundingClientRect() {
-        return {
-          top: 0,
-          left: 0,
-          width: window.innerWidth,
-          height: window.innerHeight,
-        };
-      },
-    });
 
     let rafId = 0;
     const raf = (time: number) => {

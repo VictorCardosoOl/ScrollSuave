@@ -75,7 +75,7 @@ describe("ProfileEditor dirty preset confirmation", () => {
     render(<ProfileEditor profile={profile} onClose={vi.fn()} />);
 
     const popover = await openDirtyPresetPopover(user);
-    await user.click(within(popover).getByRole("button", { name: "presets.snappy" }));
+    await user.click(within(popover).getByRole("button", { name: "presets.fast" }));
 
     expect(screen.getByText("profiles.apply_preset_confirm_title")).toBeInTheDocument();
     expect(screen.getByText("profiles.apply_preset_confirm_body")).toBeInTheDocument();
@@ -90,7 +90,7 @@ describe("ProfileEditor dirty preset confirmation", () => {
     render(<ProfileEditor profile={profile} onClose={vi.fn()} />);
 
     const popover = await openDirtyPresetPopover(user);
-    await user.click(within(popover).getByRole("button", { name: "presets.snappy" }));
+    await user.click(within(popover).getByRole("button", { name: "presets.fast" }));
     await user.click(screen.getByRole("button", { name: "profiles.apply_preset_confirm" }));
     await user.click(screen.getByRole("button", { name: "common.save" }));
 
@@ -100,7 +100,7 @@ describe("ProfileEditor dirty preset confirmation", () => {
       animation_time_ms,
       max_velocity,
       acceleration_max,
-    } = PRESETS.snappy;
+    } = PRESETS.fast;
     expect(mocks.updateProfile).toHaveBeenCalledWith({
       ...profile,
       step_size_px,

@@ -2,14 +2,94 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmoothScroll — Rolagem Suave 120–240 Hz para Windows</title>
+    <meta
+      name="description"
+      content="Elimine os saltos travados da roda do mouse no Windows com curvas físicas de precisão a 120–240 Hz, motor nativo em Rust, perfis por aplicativo e zero telemetria."
+    />
+    <link rel="canonical" href="https://scrollsuave.vercel.app/" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg?v=3" />
     <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
     <link rel="apple-touch-icon" href="/icon.svg?v=3" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://scrollsuave.vercel.app/" />
+    <meta property="og:title" content="SmoothScroll — Rolagem Suave 120–240 Hz para Windows" />
+    <meta
+      property="og:description"
+      content="Rolagem sedosa estilo macOS no Windows 10 e 11 com motor nativo em Rust, modo GSAP padrão, perfis por aplicativo e 100% gratuito."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SmoothScroll — Rolagem Suave 120–240 Hz para Windows" />
+    <meta
+      name="twitter:description"
+      content="Elimine os saltos travados da roda do mouse no Windows com física de 120–240 Hz e zero telemetria."
+    />
+
+    <!-- Author Provenance -->
     <meta name="creator" content="Victor Cardoso" />
     <meta name="developer" content="Victor Cardoso (https://github.com/VictorCardosoOl)" />
     <meta name="x-author-signature" content="vc_f7d89e2a_cunyha_77440146" />
-    <title>SmoothScroll</title>
+
+    <!-- Structured Data (SEO & AI Answer Engines) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SmoothScroll",
+        "operatingSystem": "Windows 10, Windows 11",
+        "applicationCategory": "UtilitiesApplication",
+        "softwareVersion": "1.36.0",
+        "url": "https://scrollsuave.vercel.app/",
+        "downloadUrl": "https://github.com/VictorCardosoOl/ScrollSuave/releases",
+        "author": {
+          "@type": "Person",
+          "name": "Victor Cardoso",
+          "url": "https://github.com/VictorCardosoOl"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        },
+        "description": "Motor nativo em Rust para rolagem suave a 120–240 Hz no Windows, com perfis por aplicativo, curva GSAP calibrada e zero telemetria."
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "O SmoothScroll funciona em monitores 144 Hz e 240 Hz?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. O motor em Rust adapta o ritmo de quadros à taxa de atualização real do seu monitor, mantendo a animação estável em 60 Hz, 120 Hz, 144 Hz e 240 Hz."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ele funciona com touchpad além do mouse?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim — o SmoothScroll detecta a origem do evento e mantém os gestos nativos do touchpad de precisão intactos enquanto suaviza apenas a roda do mouse."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O aplicativo é realmente gratuito e sem anúncios?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim, 100% gratuito, código aberto e sem telemetria."
+            }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

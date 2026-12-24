@@ -92,11 +92,11 @@ fn tail_to_head_ratio_clamps_to_one_through_twenty() {
 }
 
 #[test]
-fn unknown_language_falls_back_to_en() {
+fn unknown_language_falls_back_to_pt_br() {
     let mut s = AppSettings::default();
     s.language = "klingon".to_string();
     s.clamp();
-    assert_eq!(s.language, "en");
+    assert_eq!(s.language, "pt-BR");
 }
 
 #[test]
@@ -148,7 +148,7 @@ fn missing_fields_in_json_use_defaults() {
     let json = r#"{ "step_size_px": 200 }"#;
     let s: AppSettings = serde_json::from_str(json).unwrap();
     assert_eq!(s.step_size_px, 200);
-    assert_eq!(s.animation_time_ms, 220);
+    assert_eq!(s.animation_time_ms, 520);
     assert!(s.enabled);
 }
 

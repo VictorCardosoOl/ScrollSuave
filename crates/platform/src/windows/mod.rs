@@ -4,6 +4,7 @@
 
 mod accessibility;
 mod autostart;
+mod directui_scroll;
 mod display;
 pub mod fullscreen;
 mod horizontal_scroll;
@@ -40,6 +41,7 @@ pub use window_geom::WindowsWindowGeometry;
 
 pub fn build() -> Result<Platform> {
     horizontal_scroll::HorizontalScrollDispatcher::initialize()?;
+    let _ = directui_scroll::DirectUiScrollDispatcher::initialize();
     let wheel_emitter: Arc<WindowsWheelEmitter> = Arc::new(WindowsWheelEmitter);
     Ok(Platform {
         mouse_hook: Arc::new(WindowsMouseHook::new()),

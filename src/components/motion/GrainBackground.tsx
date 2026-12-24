@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 
 /**
- * Archival paper grain & warm-chromatic diffused atmospheric wash:
- * - Procedural 128x128 Canvas PNG data-URL noise (zero SVG feTurbulence).
- * - Static hardware-light radial gradient washes (coral-apricot & lilac mist)
- *   for an organic risograph-inspired editorial finish without compositor lag.
+ * Tactile Editorial Atmosphere (`GrainBackground`):
+ * - Low-cost 128x128 monochrome PNG data-URL film grain (`opacity-[0.05]`, `mix-blend-multiply`)
+ *   animated in 4 discrete steps (`2s steps(4) infinite`) — zero SVG `<feTurbulence>`.
+ * - Dual volumetric corner orbs (`55vw–60vw`, `blur-[120px] md:blur-[180px]`, `opacity-[0.05]`)
+ *   breathing slowly on 8s and 10s GPU cycles.
  */
 export function GrainBackground() {
   const [grainUrl, setGrainUrl] = useState<string>("");
@@ -25,7 +26,7 @@ export function GrainBackground() {
         data[i] = v;
         data[i + 1] = v;
         data[i + 2] = v;
-        data[i + 3] = 34;
+        data[i + 3] = 42;
       }
       ctx.putImageData(img, 0, 0);
       setGrainUrl(canvas.toDataURL("image/png"));
@@ -39,26 +40,18 @@ export function GrainBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background"
     >
-      {/* Subtle upper-right warm coral & peach atmospheric bloom */}
+      {/* Volumetric Orb 1 — Upper-right warm coral/rose bloom (8s cycle) */}
       <div
-        className="absolute -right-[14vw] -top-[16vw] h-[58vw] w-[58vw] max-h-[760px] max-w-[760px] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(232, 93, 67, 0.11) 0%, rgba(217, 107, 150, 0.06) 38%, rgba(244, 243, 240, 0) 70%)",
-        }}
+        className="animate-orb-8s absolute -right-[14vw] -top-[16vw] h-[58vw] w-[58vw] max-h-[820px] max-w-[820px] rounded-full bg-[#E85D43]/[0.055] blur-[120px] md:blur-[180px]"
       />
-      {/* Subtle mid-left lilac-violet atmospheric mist */}
+      {/* Volumetric Orb 2 — Lower-left violet/lilac mist (10s cycle) */}
       <div
-        className="absolute -left-[18vw] top-[28vh] h-[52vw] w-[52vw] max-h-[680px] max-w-[680px] rounded-full"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(138, 122, 232, 0.09) 0%, rgba(217, 107, 150, 0.04) 44%, rgba(244, 243, 240, 0) 72%)",
-        }}
+        className="animate-orb-10s absolute -bottom-[16vw] -left-[16vw] h-[54vw] w-[54vw] max-h-[760px] max-w-[760px] rounded-full bg-[#8A7AE8]/[0.055] blur-[120px] md:blur-[180px]"
       />
 
       {grainUrl && (
         <div
-          className="absolute inset-0 opacity-[0.048]"
+          className="animate-grain-noise absolute -inset-[12%] opacity-[0.05] mix-blend-multiply will-change-transform"
           style={{
             backgroundImage: `url(${grainUrl})`,
             backgroundRepeat: "repeat",

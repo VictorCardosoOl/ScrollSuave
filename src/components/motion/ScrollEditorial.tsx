@@ -35,7 +35,8 @@ function ScrollWord({
   progress,
   reducedMotion,
 }: ScrollWordProps) {
-  const opacity = useTransform(progress, [start, end], [0.2, 1]);
+  const opacity = useTransform(progress, [start, end], [0.16, 1]);
+  const y = useTransform(progress, [start, end], [6, 0]);
   const accentReveal = useTransform(progress, [start, end], [0, 1]);
 
   if (reducedMotion) {
@@ -53,8 +54,8 @@ function ScrollWord({
 
   if (accent) {
     return (
-      <span className="relative inline-block">
-        <span className="text-foreground/20">{word}</span>
+      <motion.span style={{ y }} className="relative inline-block will-change-transform">
+        <span className="text-foreground/18">{word}</span>
         <motion.span
           aria-hidden="true"
           style={{ opacity: accentReveal }}
@@ -67,14 +68,14 @@ function ScrollWord({
           style={{ scaleX: accentReveal, opacity: accentReveal }}
           className="bg-editorial-gradient pointer-events-none absolute inset-x-0 -bottom-0.5 h-[2px] origin-left rounded-full will-change-transform"
         />
-      </span>
+      </motion.span>
     );
   }
 
   return (
     <motion.span
-      style={{ opacity }}
-      className="inline-block text-foreground will-change-[opacity]"
+      style={{ opacity, y }}
+      className="inline-block text-foreground will-change-[transform,opacity]"
     >
       {word}
     </motion.span>

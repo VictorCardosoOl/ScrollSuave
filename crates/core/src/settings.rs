@@ -272,9 +272,9 @@ impl ScrollProfile {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ModifierPassthrough {
-    #[serde(default = "default_true")]
+    #[serde(default = "default_false")]
     pub ctrl: bool,
-    #[serde(default = "default_true")]
+    #[serde(default = "default_false")]
     pub alt: bool,
     #[serde(default = "default_true")]
     pub clear_inertia_on_press: bool,
@@ -291,8 +291,8 @@ fn default_false() -> bool {
 impl Default for ModifierPassthrough {
     fn default() -> Self {
         Self {
-            ctrl: true,
-            alt: true,
+            ctrl: false,
+            alt: false,
             clear_inertia_on_press: true,
         }
     }
@@ -434,14 +434,14 @@ impl Default for AppSettings {
         Self {
             settings_schema_version: CURRENT_SETTINGS_SCHEMA_VERSION,
             enabled: true,
-            step_size_px: 100,
-            animation_time_ms: 500,
+            step_size_px: 156,
+            animation_time_ms: 520,
             animation_time_enabled: true,
-            acceleration_max: 4,
-            max_velocity: 14.0,
-            tail_to_head_ratio: 3,
+            acceleration_max: 8,
+            max_velocity: 24.0,
+            tail_to_head_ratio: 4,
             animation_easing: true,
-            easing_mode: EasingMode::CubicOut,
+            easing_mode: EasingMode::ExponentialOut,
             horizontal_smoothness: false,
             shift_wheel_behavior: ShiftWheelBehavior::Preserve,
             wheel_output_mode: WheelOutputMode::SmoothPulses,
@@ -456,7 +456,7 @@ impl Default for AppSettings {
             hotkey_accelerator: "Ctrl+Alt+S".to_string(),
             show_tray_icon_state: true,
             excluded_apps: Vec::new(),
-            engine_timing: EngineTiming::default(),
+            engine_timing: EngineTiming::Gsap,
             discrete_wheel_apps: Vec::new(),
             profiles: Vec::new(),
             app_profiles: HashMap::new(),
@@ -1084,10 +1084,10 @@ pub fn migrate_raw_settings(
         {
             modifiers
                 .entry("ctrl".to_string())
-                .or_insert_with(|| serde_json::json!(true));
+                .or_insert_with(|| serde_json::json!(false));
             modifiers
                 .entry("alt".to_string())
-                .or_insert_with(|| serde_json::json!(true));
+                .or_insert_with(|| serde_json::json!(false));
         }
 
         root.insert(

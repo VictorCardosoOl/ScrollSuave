@@ -4,6 +4,7 @@ import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import Lenis from "lenis";
 import { X } from "lucide-react";
 import { useLenis } from "@/components/motion/ScrollContext";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { cn } from "@/lib/utils";
 
 interface ContentModalProps {
@@ -109,9 +110,9 @@ export function ContentModal({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
+            transition={{ duration: 0.4, ease: "easeInOut" }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0B0B0C]/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/85 backdrop-blur-xs"
           />
 
           {/* Sheet */}
@@ -127,7 +128,7 @@ export function ContentModal({
               opacity: 0,
               y: 28,
               scale: 0.98,
-              transition: { duration: 0.35, ease: "easeInOut" },
+              transition: { duration: 0.4, ease: "easeInOut" },
             }}
             drag="y"
             dragConstraints={{ top: 0, bottom: 0 }}
@@ -154,14 +155,16 @@ export function ContentModal({
                   </p>
                 )}
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label={closeLabel}
-                className="group flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-foreground/15 bg-background text-muted-foreground transition-colors hover:border-foreground hover:bg-[#0B0B0C] hover:text-white focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <X className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
-              </button>
+              <Magnetic strength={0.25}>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label={closeLabel}
+                  className="group flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-foreground/15 bg-background text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground hover:bg-[#0B0B0C] hover:text-white active:scale-95 focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <X className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90" />
+                </button>
+              </Magnetic>
             </header>
 
             <div

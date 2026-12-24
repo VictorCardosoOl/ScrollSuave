@@ -5,8 +5,9 @@
   "identifier": "com.smoothscroll.app",
   "build": {
     "frontendDist": "../dist",
-    "beforeDevCommand": "npm run dev",
-    "beforeBuildCommand": "npm run build"
+    "devUrl": "http://localhost:3000",
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build"
   },
   "app": {
     "windows": [
@@ -38,12 +39,12 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset: https://asset.localhost https://img.vietqr.io; connect-src 'self' ipc: http://ipc.localhost https://*.ingest.sentry.io https://sentry.io"
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: asset: https://asset.localhost; connect-src 'self' ipc: http://ipc.localhost"
     }
   },
   "bundle": {
     "active": true,
-    "createUpdaterArtifacts": true,
+    "createUpdaterArtifacts": false,
     "targets": [
       "nsis",
       "msi",
@@ -66,19 +67,17 @@
     "windows": {
       "wix": {
         "language": [
-          "en-US",
-          "vi-VN",
-          "zh-CN"
+          "pt-BR",
+          "en-US"
         ]
       },
       "nsis": {
-        "displayLanguageSelector": true,
+        "displayLanguageSelector": false,
         "installerIcon": "icons/icon.ico",
         "installMode": "currentUser",
         "languages": [
-          "English",
-          "Vietnamese",
-          "SimpChinese"
+          "PortugueseBR",
+          "English"
         ]
       },
       "certificateThumbprint": null,
@@ -117,7 +116,7 @@
   },
   "plugins": {
     "updater": {
-      "active": true,
+      "active": false,
       "endpoints": [
         "https://github.com/VictorCardosoOl/ScrollSuave/releases/latest/download/latest.json"
       ],

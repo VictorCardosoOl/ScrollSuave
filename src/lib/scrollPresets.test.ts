@@ -38,11 +38,11 @@ const EXPECTED_VALUES: Record<PresetKey, Record<string, unknown>> = {
     engine_timing: "windows",
   },
   gsap: {
-    step_size_px: 185,
-    animation_time_ms: 680,
-    max_velocity: 22,
-    acceleration_max: 10,
-    tail_to_head_ratio: 5,
+    step_size_px: 156,
+    animation_time_ms: 520,
+    max_velocity: 24,
+    acceleration_max: 8,
+    tail_to_head_ratio: 4,
     animation_easing: true,
     easing_mode: "ExponentialOut",
     engine_timing: "gsap",
@@ -65,13 +65,9 @@ describe("scrollPresets", () => {
 
   it("preset_order_stable", () => {
     expect(ORDER).toEqual([
-      "slow",
-      "default",
-      "fast",
-      "snappy",
-      "mac_like",
       "gsap",
-      "linear",
+      "fast",
+      "mac_like",
     ]);
   });
 
