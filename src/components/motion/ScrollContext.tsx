@@ -28,16 +28,16 @@ export function ScrollProvider({ children }: { children: ReactNode }) {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
+    // True GSAP ScrollSmoother-style exponential inertia:
+    // Omit `lerp` so Lenis uses `duration` + `expo.out` easing instead of linear lerp.
     const instance = new Lenis({
-      lerp: 0.085,
-      duration: 1.35,
+      duration: 1.55,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
-      syncTouch: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.4,
+      wheelMultiplier: 0.95,
+      touchMultiplier: 1.45,
       autoRaf: false,
     });
 

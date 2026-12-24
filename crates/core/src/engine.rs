@@ -98,8 +98,8 @@ impl Axis {
             || self.clamp_carry_pulses != 0
             || !self.discrete_notches.is_empty()
             || !self.windows.is_empty()
-            || self.gsap_remaining_px.abs() >= 0.45
-            || self.gsap_vel_px_per_ms.abs() >= 0.025
+            || self.gsap_remaining_px.abs() >= 0.15
+            || self.gsap_vel_px_per_ms.abs() >= 0.01
     }
 
     fn flush_instant(&mut self) -> i32 {
@@ -395,7 +395,7 @@ impl Axis {
             }
         }
 
-        if self.gsap_remaining_px.abs() < 0.45 && self.gsap_vel_px_per_ms.abs() < 0.025 {
+        if self.gsap_remaining_px.abs() < 0.15 && self.gsap_vel_px_per_ms.abs() < 0.01 {
             self.gsap_remaining_px = 0.0;
             self.gsap_vel_px_per_ms = 0.0;
             if self.clamp_carry_pulses != 0 {
@@ -415,12 +415,11 @@ impl Axis {
         let v0 = (self.gsap_vel_px_per_ms * sign).max(0.0);
 
         // Dynamic velocity-aware damping:
-        // - Small single-notch step (~156px): tighter spring for crisp line reading
-        // - High-momentum multi-notch spin (>600px): subtly silkier glide while always
-        //   converging well inside a < 1s tail budget (zero wasted sub-pixel wake frames).
+        // - Small single-notch step (~156px): silky exponential tail for effortless reading
+        // - High-momentum multi-notch spin (>600px): rich cinematic glide with zero harsh stop
         let momentum_ratio = ((x0 - 185.0) / 700.0).clamp(-0.25, 1.0);
-        let dynamic_scale = 0.86 + 0.14 * momentum_ratio;
-        let base_tau = (duration_ms.max(10.0)) / 6.5;
+        let dynamic_scale = 0.90 + 0.18 * momentum_ratio;
+        let base_tau = (duration_ms.max(10.0)) / 5.4;
         let tau = base_tau * dynamic_scale;
         let omega = 1.0 / tau;
         let exp_term = (-omega * dt_ms).exp();
@@ -445,7 +444,7 @@ impl Axis {
             self.gsap_vel_px_per_ms = v1;
         }
 
-        if self.gsap_remaining_px.abs() < 0.45 && self.gsap_vel_px_per_ms.abs() < 0.025 {
+        if self.gsap_remaining_px.abs() < 0.15 && self.gsap_vel_px_per_ms.abs() < 0.01 {
             emitted_px += self.gsap_remaining_px;
             self.gsap_remaining_px = 0.0;
             self.gsap_vel_px_per_ms = 0.0;
